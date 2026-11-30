@@ -12,7 +12,7 @@ const steps = [
   { n: "06", verb: "Ship", note: "Handoff, then\nmeasure impact", Icon: Rocket },
 ];
 
-/* "How I think": six process steps in one glass strip, with a return arrow back to the start.
+/* "How I think": six process steps in one card, with a note that the cycle repeats.
    Steps stagger in and a light sweeps across the first time the strip scrolls into view. */
 export const ProcessStrip = () => {
   const ref = useRef<HTMLDivElement>(null);
@@ -42,52 +42,54 @@ export const ProcessStrip = () => {
   return (
     <div ref={ref} className="process-strip mx-auto max-w-[1200px]" data-run={run || undefined}>
       <div className="mb-12 text-center md:mb-16">
-        <p className="text-base font-light tracking-[0.14em] uppercase text-white/40">How I think</p>
         <TextReveal
           as="h2"
           text="My process."
-          className="mt-3 text-[40px] md:text-[64px] lg:text-[80px] font-medium leading-none tracking-[-0.03em] text-white"
+          className="text-[40px] md:text-[64px] lg:text-[80px] font-medium leading-none tracking-[-0.03em] text-white"
         />
+        <p className="mt-5 mx-auto max-w-[680px] lg:max-w-none lg:whitespace-nowrap text-[17px] leading-[1.6] font-light text-white/50">
+          Six steps I repeat on every product, from the first interview to measuring what shipped.
+        </p>
       </div>
 
       <div className="process-panel relative overflow-hidden rounded-[22px]">
-        <span aria-hidden className="edge-light edge-light--on" style={{ animationDuration: "5s" }} />
         <span aria-hidden className="process-sweep pointer-events-none absolute inset-y-0 z-10 w-1/3" />
 
-        <ol className="no-scrollbar relative flex snap-x snap-mandatory overflow-x-auto md:grid md:grid-cols-6 md:overflow-visible">
+        {/* Mobile: a vertical list joined by a line through the icons. Desktop: six columns. */}
+        <ol className="relative flex flex-col md:grid md:grid-cols-6">
+          <span aria-hidden className="process-line-v pointer-events-none absolute left-[36px] top-8 bottom-8 w-px md:hidden" />
           <span aria-hidden className="process-line pointer-events-none absolute hidden h-px md:block" />
           {steps.map(({ n, verb, note, Icon }, i) => (
             <li
               key={verb}
-              className="process-step group relative min-w-[40vw] shrink-0 snap-start overflow-hidden px-5 py-6 sm:min-w-[30vw] sm:px-6 md:min-w-0 md:px-5 md:py-7"
-              style={{ "--i": i, "--step-tint": i === steps.length - 1 ? 0.1 : i * 0.018 } as React.CSSProperties}
+              className="process-step group relative flex items-center gap-4 overflow-hidden px-5 py-4 md:block md:px-5 md:py-7"
+              style={{ "--i": i } as React.CSSProperties}
             >
               <span aria-hidden className="process-step__hover pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
               <span
                 aria-hidden
-                className="process-step__num keep-color pointer-events-none absolute bottom-0 right-2 font-black leading-none"
+                className="process-step__num keep-color pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 font-black leading-none md:right-2 md:top-auto md:bottom-0 md:translate-y-0"
                 style={{ "--num-alpha": 0.06 + i * 0.012 } as React.CSSProperties}
               >
                 {n}
               </span>
-              <span className="process-step__icon relative flex h-8 w-8 items-center justify-center rounded-[10px]">
+              <span className="process-step__icon relative flex h-8 w-8 flex-none items-center justify-center rounded-[10px]">
                 <Icon size={16} strokeWidth={1.8} className="text-primary" />
               </span>
-              <h3 className="relative mt-5 text-[15px] md:text-[17px] font-medium uppercase leading-none tracking-[0.05em] text-white">{verb}</h3>
-              <p className="relative mt-2 min-h-[35px] whitespace-pre-line text-[13px] leading-[1.45] text-white/45">{note}</p>
+              <div className="relative min-w-0">
+                <h3 className="text-[15px] md:mt-5 md:text-[17px] font-medium uppercase leading-none tracking-[0.05em] text-white">{verb}</h3>
+                <p className="mt-1.5 text-[13px] leading-[1.45] text-white/45 md:mt-2 md:min-h-[35px] md:whitespace-pre-line">{note}</p>
+              </div>
             </li>
           ))}
         </ol>
       </div>
 
-      {/* Return path: from the last step back to the first */}
-      <div aria-hidden className="relative hidden h-14 md:block">
-        <div className="process-return absolute inset-x-0 top-0 h-[44px]" />
-        <span className="process-arrow process-fade-late absolute left-0 top-[36px]" />
-        <span className="process-fade-late process-return-label absolute left-1/2 top-[24px] -translate-x-1/2 bg-background px-3 text-[12px] font-medium uppercase tracking-[0.2em] text-white/40">
-          and back again
-        </span>
-      </div>
+      {/* The loop: after shipping, the cycle starts again */}
+      <p className="process-fade-late mt-4 flex items-center justify-end gap-2 text-[12px] font-medium uppercase tracking-[0.2em] text-white/40">
+        <span aria-hidden className="text-[15px] leading-none text-primary">↺</span>
+        and back again
+      </p>
     </div>
   );
 };

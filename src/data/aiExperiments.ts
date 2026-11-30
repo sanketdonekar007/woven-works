@@ -35,9 +35,9 @@ export const aiExperiments: AIExperiment[] = [
     hasAudio: true,
   },
   {
-    title: "RedBeryl HRMS — product promo",
+    title: "Smarter Staffing — AI-powered recruitment",
     kind: "Promo film",
-    video: "/playground/redberyl-hrms-promo.mp4",
+    video: "/playground/redberyl-smarter-staffing.mp4",
     ratio: 16 / 9,
     hasAudio: true,
   },

@@ -10,7 +10,7 @@ import About from "./pages/About";
 import ProjectDetail from "./pages/ProjectDetail";
 import NotFound from "./pages/NotFound";
 import { CursorAndProgress } from "./components/CursorAndProgress";
-import { MusicPlayer } from "./components/MusicPlayer";
+import { SnakeGame } from "./components/SnakeGame";
 import { ThemeProvider } from "next-themes";
 
 const queryClient = new QueryClient();
@@ -41,7 +41,7 @@ const App = () => (
               <Route path="/projects/:projectId" element={<ProjectDetail />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
-            <MusicPlayer />
+            <SnakeGame />
           </div>
         </BrowserRouter>
       </TooltipProvider>

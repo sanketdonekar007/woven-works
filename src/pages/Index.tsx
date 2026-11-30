@@ -9,7 +9,14 @@ import { ProcessStrip } from "@/components/home/ProcessStrip";
 import { WhatIBring } from "@/components/home/WhatIBring";
 import { AIPlayground } from "@/components/home/AIPlayground";
 import { ExplorationsRow } from "@/components/home/ExplorationsRow";
-import { FloatingChips, MobileChipFrame, RowLabel, type FloatingChip } from "@/components/home/shared";
+import { HeroRotatingWord } from "@/components/home/HeroRotatingWord";
+
+const HERO_PHRASES = [
+  "complex systems.",
+  "enterprise workflows.",
+  "compliance journeys.",
+  "supply chains.",
+];
 
 /* ─── Data ───────────────────────────────────────────── */
 
@@ -139,35 +146,6 @@ const projects = [
   },
 ];
 
-const chipIcon = (bg: string, glyph: React.ReactNode, color = "#fff") => (
-  <span className="keep-color grid h-7 w-7 place-items-center rounded-lg text-[13px] font-bold" style={{ background: bg, color }}>
-    {glyph}
-  </span>
-);
-
-const vscodeGlyph = (
-  <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-    <path d="M8 7 3 12l5 5M16 7l5 5-5 5" />
-  </svg>
-);
-const analyticsGlyph = (
-  <svg viewBox="0 0 24 24" className="h-4 w-4" aria-hidden>
-    <rect x="4" y="13" width="4" height="7" rx="2" fill="#E37400" />
-    <rect x="10" y="8" width="4" height="12" rx="2" fill="#F9AB00" />
-    <rect x="16" y="3" width="4" height="17" rx="2" fill="#F9AB00" />
-  </svg>
-);
-
-const toolChips: FloatingChip[] = [
-  { label: "Figma", note: "Flows, UI, prototypes", accent: "#a259ff", icon: chipIcon("linear-gradient(135deg,#f24e1e,#a259ff)", "F"), className: "left-[4%] top-[9%]", duration: 8.5 },
-  { label: "Notion", note: "Research notes & specs", accent: "#d4d4d4", icon: chipIcon("#ffffff", "N", "#111"), className: "left-[24%] top-[4%]", duration: 9.8, delay: -3 },
-  { label: "Claude", note: "Prototypes & synthesis", accent: "#d97757", icon: chipIcon("#d97757", "✳"), className: "right-[5%] top-[7%]", duration: 7.2, delay: -2 },
-  { label: "Maze", note: "Unmoderated usability tests", accent: "#3b82f6", icon: chipIcon("#3b82f6", "M"), className: "right-[25%] top-[3%]", duration: 8.8, delay: -5 },
-  { label: "VS Code", note: "Build what I design", accent: "#007acc", icon: chipIcon("#007acc", vscodeGlyph), className: "left-[6%] bottom-[8%]", duration: 9.4, delay: -4 },
-  { label: "Google Analytics", note: "Did the design work?", accent: "#f9ab00", icon: chipIcon("#ffffff", analyticsGlyph), className: "left-[40%] bottom-[5%]", duration: 10.6, delay: -6 },
-  { label: "React", note: "Live, coded prototypes", accent: "#61dafb", icon: chipIcon("#0b1220", "⚛", "#61dafb"), className: "right-[4%] bottom-[10%]", duration: 10.2, delay: -1 },
-];
-
 const skillChips = [
   { icon: "🔍", label: "User Research" },
   { icon: "🧪", label: "Usability Testing" },
@@ -192,7 +170,6 @@ const reviews = [
     role: "Director · Digital Marketing Startup",
     text: "Sanket designed high-converting landing pages for our real estate campaigns that genuinely moved the needle. He understood the audience immediately and delivered pages that were both visually sharp and optimised to convert. Our lead quality improved significantly.",
     rating: 5,
-    avatar: "/lovable-uploads/artee-kale.jpg",
     project: "Real estate landing pages",
     accent: "#FF5900",
     tint: "rgba(255, 89, 0, 0.14)",
@@ -202,7 +179,6 @@ const reviews = [
     role: "CEO · KnackBe Tech",
     text: "We needed a mobile product for a large, diverse FMCG audience across Pune and Sanket nailed it. He balanced simplicity with depth, making the app accessible to a wide range of users without dumbing it down. Exactly what we were looking for.",
     rating: 5,
-    avatar: "/lovable-uploads/ravi-salunkhe.jpg",
     project: "FMCG mobile app",
     accent: "#2563eb",
     tint: "rgba(37, 99, 235, 0.14)",
@@ -212,7 +188,6 @@ const reviews = [
     role: "Project Manager · RedBeryl Tech",
     text: "Sanket has worked across multiple products for us, spanning enterprise SaaS, consumer apps, and both local Pune and international clients. His ability to shift between complex B2B systems and consumer-facing products while maintaining quality is rare and invaluable.",
     rating: 5,
-    avatar: "/lovable-uploads/santosh-narate.png",
     project: "SaaS · Consumer apps",
     accent: "#7c3aed",
     tint: "rgba(124, 58, 237, 0.14)",
@@ -222,7 +197,6 @@ const reviews = [
     role: "Project Coordinator · SnackHack, US",
     text: "SnackHack needed to turn something genuinely confusing (nutrition labels) into something anyone could understand in seconds. Sanket cracked that. The scan flow, the results layout, the way alternatives are surfaced; it all felt obvious after he designed it, which is exactly the point. Great to work with across time zones too.",
     rating: 5,
-    avatar: "/lovable-uploads/gaurav-phadke.jpg",
     project: "SnackHack app",
     accent: "#0d9488",
     tint: "rgba(13, 148, 136, 0.14)",
@@ -232,34 +206,9 @@ const reviews = [
     role: "Co-Founder & CEO · SoftC, Dubai",
     text: "Building SoftC's digital identity meant communicating a complex enterprise AI proposition to a sophisticated, global audience. Sanket delivered. He grasped the positioning immediately and produced a website that carries the authority and clarity the brand demands. For someone who has built digital ecosystems across billion-dollar organisations, I know sharp, purposeful design when I see it.",
     rating: 5,
-    avatar: "/lovable-uploads/sunil-nair.jpg",
     project: "SoftC website",
     accent: "#d97706",
     tint: "rgba(217, 119, 6, 0.14)",
-  },
-];
-
-const experience = [
-  {
-    date: "2024 – Present",
-    company: "RedBeryl Tech",
-    role: "Senior UX Designer",
-    metric: "45 → 8 min",
-    metricLabel: "Shipment creation time in usability testing (n=6), plus 3 design systems shipped",
-  },
-  {
-    date: "2023 – 2024",
-    company: "Esoftcode",
-    role: "UI/UX Designer",
-    metric: "8 modules",
-    metricLabel: "Unified on one reusable component library for a B2B CRM",
-  },
-  {
-    date: "2021 – 2023",
-    company: "KnackBe Tech",
-    role: "UI Designer",
-    metric: "IA rebuild",
-    metricLabel: "Restructured navigation and hierarchy for an FMCG e-commerce app",
   },
 ];
 
@@ -302,6 +251,38 @@ const Index = () => {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // Hero glow leans gently toward the cursor (mouse/trackpad only)
+  const heroRef = useRef<HTMLElement>(null);
+  const glowRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const hero = heroRef.current;
+    const glow = glowRef.current;
+    if (!hero || !glow) return;
+    if (!window.matchMedia("(pointer: fine) and (prefers-reduced-motion: no-preference)").matches) return;
+    let frame = 0;
+    const onMove = (e: PointerEvent) => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const r = hero.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        glow.style.setProperty("--gx", `${(x * 0.3 * r.width).toFixed(1)}px`);
+        glow.style.setProperty("--gy", `${(y * 0.3 * r.height).toFixed(1)}px`);
+      });
+    };
+    const onLeave = () => {
+      glow.style.setProperty("--gx", "0px");
+      glow.style.setProperty("--gy", "0px");
+    };
+    hero.addEventListener("pointermove", onMove);
+    hero.addEventListener("pointerleave", onLeave);
+    return () => {
+      cancelAnimationFrame(frame);
+      hero.removeEventListener("pointermove", onMove);
+      hero.removeEventListener("pointerleave", onLeave);
+    };
+  }, []);
+
 
   return (
     <div className="portfolio-container">
@@ -324,11 +305,13 @@ const Index = () => {
       </header>
 
       {/* ── Hero ────────────────────────────────────── */}
-      <section className="hero-section relative overflow-hidden" id="hero">
+      <section ref={heroRef} className="hero-section relative overflow-hidden" id="hero">
 
-        {/* Background glow */}
+        {/* Background glow — drifts on its own and leans toward the cursor */}
         <div className="cinematic-bg absolute inset-0 z-0 pointer-events-none">
-          <div className="absolute inset-0" style={{ background: "radial-gradient(60% 55% at 50% 45%, hsl(var(--primary) / 0.10) 0%, transparent 70%)" }} />
+          <div ref={glowRef} className="hero-glow-follow">
+            <div className="hero-glow" />
+          </div>
           {/* Centred vignette */}
           <div className="absolute inset-0 z-[1]"
             style={{ background: "radial-gradient(ellipse 80% 80% at 50% 50%, rgba(0,0,0,0.60) 0%, transparent 75%)" }} />
@@ -343,31 +326,29 @@ const Index = () => {
 
           {/* Intro text: small intro pill → one display headline → lede → meta */}
           <div className="flex flex-col items-center gap-4 sm:gap-5 mb-10">
-            <p className="inline-flex max-w-full items-center gap-2 whitespace-nowrap rounded-full bg-white/[0.06] py-1 pl-1 pr-4 sm:pr-5 text-[13px] sm:text-[14px] font-medium leading-none text-white/65 shadow-[0_0_0_1px_rgba(255,255,255,0.12),0_6px_16px_-10px_rgba(0,0,0,0.6)] backdrop-blur">
+            <p style={{ "--d": 0 } as React.CSSProperties} className="hero-reveal inline-flex max-w-full items-center gap-2 whitespace-nowrap rounded-full bg-white/[0.06] py-1 pl-1 pr-4 sm:pr-5 text-[13px] sm:text-[14px] font-medium leading-none text-white/65 shadow-[0_0_0_1px_rgba(255,255,255,0.12),0_6px_16px_-10px_rgba(0,0,0,0.6)] backdrop-blur">
               <img
                 src="/lovable-uploads/me.png"
                 className="h-8 w-8 sm:h-9 sm:w-9 rounded-full object-cover"
                 alt="Sanket Donekar"
               />
               <span>
-                Hi, I'm Sanket<span className="hidden sm:inline">, a senior product designer</span>
+                Hi, I'm Sanket<span className="hidden sm:inline">, a User Experience Designer</span>
               </span>
               <span aria-hidden className="mx-0.5 inline-block h-3.5 w-px bg-white/20" />
               <span className="font-semibold text-white/90">5+ years</span>
             </p>
-            <h1 className="max-w-[1040px] text-[clamp(2.5rem,1.4rem+4.6vw,4.75rem)] font-semibold leading-[1] tracking-[-0.015em] text-white">
-              Senior Product Designer simplifying <span className="text-primary">complex systems.</span>
+            <h1 style={{ "--d": 1 } as React.CSSProperties} className="hero-reveal max-w-[1040px] text-[clamp(2.5rem,1.4rem+4.6vw,4.75rem)] font-semibold leading-[1] tracking-[-0.015em] text-white">
+              Designing clarity into{" "}
+              <HeroRotatingWord className="text-primary" words={HERO_PHRASES} />
             </h1>
-            <p className="max-w-[620px] text-[clamp(1.0625rem,1rem+0.3vw,1.1875rem)] leading-[1.55] font-light text-white/60">
+            <p style={{ "--d": 2 } as React.CSSProperties} className="hero-reveal max-w-[620px] text-[clamp(1.0625rem,1rem+0.3vw,1.1875rem)] leading-[1.55] font-light text-white/60">
               B2B SaaS, service design, and scalable product experiences.
-            </p>
-            <p className="text-[13px] font-medium leading-[1.3] tracking-[0.02em] text-white/40">
-              Pune, India · Enterprise SaaS, compliance, supply chain and HealthTech
             </p>
           </div>
 
           {/* Social row — icon only */}
-          <div className="flex items-center gap-5 mb-16">
+          <div style={{ "--d": 3 } as React.CSSProperties} className="hero-reveal flex items-center gap-5 mb-16">
             <a
               href="https://www.linkedin.com/in/sanketworks/"
               target="_blank"
@@ -400,7 +381,7 @@ const Index = () => {
           </div>
 
           {/* Scroll indicator */}
-          <div className="flex items-center gap-3 opacity-65">
+          <div style={{ "--d": 4 } as React.CSSProperties} className="hero-reveal flex items-center gap-3 opacity-65">
             <span className="text-[13px] font-medium tracking-[0.12em] uppercase text-white">Scroll down</span>
             <div className="flex items-center gap-1">
               <span className="block w-8 h-px bg-white/60" />
@@ -417,50 +398,46 @@ const Index = () => {
       </section>
 
       {/* ── Featured Projects: pinned shelf ───────────── */}
-      <section id="works" className="theme-section pt-24">
+      <section id="works" className="theme-section pt-28">
         <div className="max-w-[1200px] mx-auto px-6 lg:px-10 mb-10 lg:mb-0 text-center">
-          <p className="text-base font-light tracking-[0.14em] uppercase text-white/40">Featured case studies</p>
           <TextReveal
             as="h2"
             text="Work that shipped."
-            className="mt-3 text-[40px] md:text-[64px] lg:text-[80px] font-medium leading-none tracking-[-0.03em] text-white"
+            className="text-[40px] md:text-[64px] lg:text-[80px] font-medium leading-none tracking-[-0.03em] text-white"
           />
         </div>
         <ProjectShelf projects={featuredProjects} />
       </section>
 
       {/* ── Playground: AI experiments ───────────────── */}
-      <section id="ai-experiments" className="theme-section relative overflow-hidden py-24">
-        <div className="max-w-[1100px] mx-auto px-6 lg:px-10 text-center">
-          <p className="text-base font-light tracking-[0.14em] uppercase text-white/40">Built with AI</p>
+      <section id="ai-experiments" className="theme-section relative overflow-hidden pt-28 pb-24">
+        <div className="max-w-[1200px] mx-auto px-6 lg:px-10 text-center">
           <TextReveal
             as="h2"
             text="Playground."
-            className="mt-3 text-[40px] md:text-[64px] lg:text-[80px] font-medium leading-none tracking-[-0.03em] text-white"
+            className="text-[40px] md:text-[64px] lg:text-[80px] font-medium leading-none tracking-[-0.03em] text-white"
           />
           <p className="mt-5 mx-auto max-w-[680px] text-[17px] leading-[1.6] font-light text-white/50">
             Experiments with Claude Code and other AI tools: prototypes, motion and ideas I build to explore what these tools can do.
           </p>
         </div>
-        <RowLabel className="mt-12 px-6">AI experiments</RowLabel>
-        <AIPlayground />
+        <div className="mt-6">
+          <AIPlayground />
+        </div>
       </section>
 
-      {/* ── How I think: floating tools + process strip ── */}
-      <section className="theme-section relative overflow-hidden py-14 md:py-44 border-t border-white/10">
-        <FloatingChips chips={toolChips} />
-        <MobileChipFrame chips={toolChips} split={4}>
-          <div className="relative px-6 lg:px-10">
-            <ProcessStrip />
-          </div>
-        </MobileChipFrame>
+      {/* ── How I think: process strip ── */}
+      <section className="theme-section relative overflow-hidden pt-28 pb-24 border-t border-white/10">
+        <div className="px-6 lg:px-10">
+          <ProcessStrip />
+        </div>
       </section>
 
       {/* ── Expertise ────────────────────────────────── */}
-      <section className="theme-section max-w-[1200px] mx-auto px-6 lg:px-10 py-20 border-t border-white/10">
+      <section className="theme-section pt-28 pb-20 border-t border-white/10">
+        <div className="max-w-[1200px] mx-auto px-6 lg:px-10">
 
         <div className="mb-12 md:mb-16 text-center">
-          <p className="text-[16px] font-light tracking-[0.14em] uppercase text-white/35 mb-3">Expertise</p>
           <TextReveal
             as="h2"
             text="What I bring."
@@ -506,6 +483,7 @@ const Index = () => {
           </div>
         </div>
 
+        </div>
       </section>
 
       {/* ── Client Reviews ───────────────────────────── */}
@@ -522,9 +500,6 @@ const Index = () => {
               />
             </div>
             <div className="flex flex-col gap-5">
-              <span className="inline-flex items-center gap-2 w-fit px-3.5 py-1.5 rounded-full border border-white/15 text-[16px] font-light tracking-[0.08em] text-white/50">
-                @ Reviews
-              </span>
               <h2 className="text-[28px] sm:text-[40px] md:text-[52px] lg:text-[64px] font-medium leading-[1.15] tracking-[-0.02em] text-white">
                 What collaborators say
               </h2>
@@ -547,11 +522,11 @@ const Index = () => {
               <article
                 key={`${review.name}-${i}`}
                 aria-hidden={i >= reviews.length || undefined}
-                className="rv-card xp-card flex-shrink-0 mr-4 w-[300px] md:w-[360px] flex flex-col rounded-[22px] border border-white/10 bg-[#0d0d0d] p-3 transition-[border-color,box-shadow] duration-300"
+                className="rv-card xp-card flex-shrink-0 mr-4 w-[320px] sm:w-[440px] md:w-[540px] flex flex-col rounded-[22px] border border-white/10 bg-[#0d0d0d] p-3 transition-[border-color,box-shadow] duration-300"
                 style={{ "--xp-accent": review.accent, "--xp-tint": review.tint } as React.CSSProperties}
               >
                 {/* Quote stage */}
-                <div className="xp-card__stage relative flex flex-1 flex-col gap-4 overflow-hidden rounded-[14px] p-6">
+                <div className="xp-card__stage relative flex flex-1 flex-col gap-3 overflow-hidden rounded-[14px] p-5 md:p-6">
                   <div className="flex items-center justify-between">
                     <span aria-hidden className="keep-color font-serif text-[56px] leading-[0.6] h-[26px]" style={{ color: review.accent }}>
                       &ldquo;
@@ -564,29 +539,18 @@ const Index = () => {
                       ))}
                     </div>
                   </div>
-                  <p className="rv-card__quote text-[16px] leading-[1.7em] font-light tracking-[-0.01em] text-white/60 transition-colors duration-300">
+                  <p className="rv-card__quote text-[16px] leading-[1.6em] font-light tracking-[-0.01em] text-white/60 transition-colors duration-300">
                     {review.text}
                   </p>
                 </div>
 
                 {/* Reviewer */}
-                <div className="flex min-h-[124px] items-center gap-3.5 px-2 pb-2 pt-4">
-                  {review.avatar ? (
-                    <img
-                      src={review.avatar}
-                      alt={review.name}
-                      className="w-12 h-12 rounded-full object-cover flex-shrink-0 border border-white/10"
-                    />
-                  ) : (
-                    <div className="w-12 h-12 rounded-full bg-white/[0.06] border border-white/10 flex items-center justify-center text-white/55 text-base font-medium flex-shrink-0">
-                      {review.name.split(" ").map((w) => w[0]).join("").slice(0, 2)}
-                    </div>
-                  )}
+                <div className="flex flex-col gap-2 px-2 pb-1 pt-4 sm:flex-row sm:items-end sm:justify-between sm:gap-4">
                   <div className="flex min-w-0 flex-col gap-0.5">
                     <h3 className="xp-card__title text-[18px] font-medium tracking-[-0.02em] text-white transition-colors duration-300">{review.name}</h3>
                     <p className="text-[14px] font-light tracking-[-0.01em] text-white/45">{review.role}</p>
-                    <span className="xp-card__metric mt-1 text-[12px] uppercase tracking-[0.08em] text-white/35 transition-colors duration-300">{review.project}</span>
                   </div>
+                  <span className="xp-card__metric sm:shrink-0 sm:pb-0.5 sm:text-right text-[12px] uppercase tracking-[0.08em] text-white/35 transition-colors duration-300">{review.project}</span>
                 </div>
               </article>
             ))}
@@ -596,48 +560,17 @@ const Index = () => {
 
       </section>
 
-      {/* ── Experience ───────────────────────────────── */}
-      <section className="theme-section max-w-[1200px] mx-auto px-6 lg:px-10 py-20 border-t border-white/10">
-        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-10">
-          <div>
-            <p className="text-base font-light tracking-[0.1em] uppercase text-white/40 mb-3">Experience</p>
-            <h2 className="text-[24px] md:text-[32px] font-medium tracking-[-0.02em] text-white">A track record of shipped work.</h2>
-          </div>
-          <p className="text-base font-light text-white/40">5+ years · 3 companies · 35+ projects · 3 design systems</p>
-        </div>
-        <div className="border-t border-white/10">
-          {experience.map((job) => (
-            <div
-              key={job.company}
-              className="grid grid-cols-1 md:grid-cols-[160px_1fr_1.4fr] gap-3 md:gap-8 py-8 border-b border-white/10 md:items-center"
-            >
-              <span className="text-base font-light text-white/40">{job.date}</span>
-              <div>
-                <p className="text-[20px] font-medium tracking-[-0.01em] text-white">{job.company}</p>
-                <p className="text-base font-light text-white/45">{job.role}</p>
-              </div>
-              <div className="flex flex-col gap-1">
-                <span className="text-[28px] md:text-[32px] font-medium leading-none tracking-[-0.01em] text-white">{job.metric}</span>
-                <span className="text-[15px] font-light leading-snug text-white/45">{job.metricLabel}</span>
-              </div>
-            </div>
-          ))}
-        </div>
-        <Link to="/about" className="inline-block mt-8 text-base font-light text-white/55 hover:text-white transition-colors">
-          Full experience on About ↗
-        </Link>
-      </section>
-
       {/* ── Sprints & concepts ───────────────────────── */}
-      <section className="theme-section max-w-[1200px] mx-auto px-6 lg:px-10 py-20 border-t border-white/10">
+      <section className="theme-section pt-28 pb-20 border-t border-white/10">
+        <div className="max-w-[1200px] mx-auto px-6 lg:px-10">
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-10">
           <div>
-            <p className="text-base font-light tracking-[0.1em] uppercase text-white/40 mb-3">Sprints & concepts</p>
             <h2 className="text-[28px] md:text-[40px] font-medium tracking-[-0.02em] text-white">Short briefs, real constraints.</h2>
           </div>
-          <p className="text-base font-light text-white/40 max-w-md">Assignments and concept sprints on retention, voice and learning habits, outside client work.</p>
+          <p className="text-base font-light text-white/40 max-w-md">Concept sprints and assignments on retention, voice and learning habits, outside client work.</p>
         </div>
         <ExplorationsRow items={explorations} />
+        </div>
       </section>
 
       {/* ── CTA / Footer ─────────────────────────────── */}
@@ -656,7 +589,7 @@ const Index = () => {
           {/* Available pill */}
           <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/15 text-base font-light tracking-[-0.01em] text-white/60">
             <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
-            Open to Senior Product Design opportunities
+            Open to UX design opportunities
           </span>
 
           {/* Heading */}
@@ -670,7 +603,7 @@ const Index = () => {
             className="light-footer-cta relative overflow-hidden px-8 py-3.5 rounded-full border border-white/30 text-base font-medium tracking-[-0.01em] text-white hover:bg-white/8 transition-colors"
           >
             <span className="btn-shine pointer-events-none absolute inset-0 w-1/3 bg-gradient-to-r from-transparent via-white/30 to-transparent" />
-            Discuss a product design role
+            Discuss a UX design role
           </a>
 
           {/* Social icons */}
@@ -693,7 +626,8 @@ const Index = () => {
         </div>
 
         {/* Bottom bar */}
-        <div className="relative z-10 flex flex-col lg:flex-row lg:items-center gap-2 lg:gap-0 px-8 lg:px-16 py-5 border-t border-white/10">
+        <div className="relative z-10 border-t border-white/10">
+        <div className="max-w-[1200px] mx-auto flex flex-col lg:flex-row lg:items-center gap-2 lg:gap-0 px-6 lg:px-10 py-5">
           <a href="mailto:sanket.donekar@gmail.com" className="text-[13px] font-light tracking-[-0.01em] text-white/35 hover:text-white/55 transition-colors lg:pr-5">
             sanket.donekar@gmail.com
           </a>
@@ -705,6 +639,7 @@ const Index = () => {
           <a href="/Sanket Donekar Resume.pdf" target="_blank" rel="noopener noreferrer" className="text-[13px] font-light tracking-[-0.01em] text-white/35 hover:text-white/55 transition-colors lg:pl-5">
             Resume →
           </a>
+        </div>
         </div>
 
       </footer>

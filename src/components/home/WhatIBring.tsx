@@ -133,9 +133,9 @@ export const WhatIBring = () => {
     <dl ref={gridRef} className="wib-grid">
       {cards.map(({ title, body, Scene }, i) => (
         <div key={title} className="wib-item keep-color" style={{ "--i": i } as React.CSSProperties}>
+          <Scene />
           <dt>{title}</dt>
           <dd>{body}</dd>
-          <Scene />
         </div>
       ))}
     </dl>
