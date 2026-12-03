@@ -136,8 +136,8 @@ const facts = [
 
 const scale = [
     ["3", "apps"],
-    ["51", "flows"],
-    ["~750", "screens"],
+    ["3", "platforms"],
+    ["1", "component set"],
 ];
 
 export const TalentAxisCaseStudy = () => (
@@ -589,9 +589,9 @@ export const TalentAxisCaseStudy = () => (
             </RevealOnScroll>
             <div className="mt-12 grid gap-12 sm:grid-cols-3 sm:gap-8">
                 {[
-                    { src: img("cand-home"), app: "Candidate", flows: "11 flows · ~230 screens", body: "Find and apply for jobs, track applications, book interviews straight from email links, compare and accept offers." },
-                    { src: proto(0), app: "Recruiter", flows: "25 flows · ~390 screens", body: "Jobs and the AI job builder, candidates and résumé parsing, AI matching, pipeline, interviews, offers, onboarding, reports." },
-                    { src: img("admin-overview"), app: "Super Admin", flows: "15 flows · ~130 screens", body: "Tenants and employer verification, plans and credits, moderation, templates, audit logs, system health." },
+                    { src: img("cand-home"), app: "Candidate", flows: "11 flows", body: "Find and apply for jobs, track applications, book interviews straight from email links, compare and accept offers." },
+                    { src: proto(0), app: "Recruiter", flows: "25 flows", body: "Jobs and the AI job builder, candidates and résumé parsing, AI matching, pipeline, interviews, offers, onboarding, reports." },
+                    { src: img("admin-overview"), app: "Super Admin", flows: "15 flows", body: "Tenants and employer verification, plans and credits, moderation, templates, audit logs, system health." },
                 ].map((a) => (
                     <RevealOnScroll key={a.app}>
                         <div className="mx-auto flex h-full w-full max-w-[260px] sm:max-w-[280px] flex-col">
