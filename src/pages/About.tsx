@@ -228,7 +228,7 @@ const About = () => {
             <ul>
               <li><AnimatedLink href="/#works">Works</AnimatedLink></li>
               <li><AnimatedLink to="/about" className="active">About Me</AnimatedLink></li>
-              <li><AnimatedLink href="/Sanket Donekar Resume.pdf" target="_blank" rel="noopener noreferrer">Resume</AnimatedLink></li>
+              <li><AnimatedLink href="/Sanket_Donekar_UX_Designer_CV.pdf" target="_blank" rel="noopener noreferrer">Resume</AnimatedLink></li>
               <li><ThemeToggle /></li>
             </ul>
           </nav>
@@ -496,7 +496,7 @@ const About = () => {
             © 2026 Sanket Donekar
           </span>
           <span className="hidden lg:block w-px h-3.5 bg-white/20 flex-shrink-0" />
-          <a href="/Sanket Donekar Resume.pdf" target="_blank" rel="noopener noreferrer" className="text-[13px] font-light tracking-[-0.01em] text-white/35 hover:text-white/55 transition-colors lg:pl-5">
+          <a href="/Sanket_Donekar_UX_Designer_CV.pdf" target="_blank" rel="noopener noreferrer" className="text-[13px] font-light tracking-[-0.01em] text-white/35 hover:text-white/55 transition-colors lg:pl-5">
             Resume →
           </a>
         </div>
