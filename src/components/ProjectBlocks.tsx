@@ -4,6 +4,7 @@ import { VideoCarousel } from "./VideoCarousel";
 import { VStateArchitecture } from "./VStateArchitecture";
 import { HealthScoreExplanation } from "./HealthScoreExplanation";
 import { SnackHackIA } from "./SnackHackIA";
+import { SnackHackPersonalization } from "./SnackHackPersonalization";
 import { PersonaCarousel } from "./PersonaCarousel";
 import {
     VStateServiceEcosystem,
@@ -358,6 +359,13 @@ export const BlockRenderer = ({ block, accentColor, projectId }: { block: Projec
                 return (
                     <RevealOnScroll className="max-w-7xl my-32">
                         <SnackHackIA accentColor={accentColor} />
+                    </RevealOnScroll>
+                );
+            }
+            if (block.componentName === "SnackHackPersonalization") {
+                return (
+                    <RevealOnScroll className="max-w-7xl my-32">
+                        <SnackHackPersonalization accentColor={accentColor} />
                     </RevealOnScroll>
                 );
             }

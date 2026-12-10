@@ -953,7 +953,7 @@ export const projects: Record<string, ProjectData> = {
         title: "SnackHack",
         navTitle: "Snack Hack - Decode Your Snacks, Instantly",
         subtitle: "Nutritional Insights at Your Fingertips",
-        headerImage: "/lovable-uploads/Snack Hack Hero.png",
+        headerImage: "/lovable-uploads/snackhack/hero.webp",
         intro: "SnackHack analyzes snack products on the spot, offering instant, easy-to-read health insights and suggesting better alternatives.",
         role: "Senior UX Designer · Product design owner",
         type: "Product Design · Mobile App",
@@ -964,7 +964,7 @@ export const projects: Record<string, ProjectData> = {
         accentColor: "#FF6B01",
         themeGradient: "from-[#FFF7ED] to-[#FFFFFF]",
         links: [
-            { text: "Case Study", url: "" },
+            { text: "Figma prototype", url: "https://www.figma.com/proto/dVlbFhekjEmknpYfa0H16R/Research---SnackHack?node-id=33471-2674&page-id=33471%3A2635&starting-point-node-id=33471%3A2674&content-scaling=fixed" },
             { text: "", url: "" },
         ],
         blocks: [
@@ -1039,8 +1039,8 @@ export const projects: Record<string, ProjectData> = {
                         solution: "Rejected. Too complex for quick shopping. Usability tests showed users hesitated with too much data."
                     },
                     {
-                        challenge: "Single Health Score + Badge Transparency (Chosen)",
-                        solution: "Simplifies the scan page. Detail is shown contextually, with instant smart alternatives."
+                        challenge: "Answer First, Then Reasons (Chosen)",
+                        solution: "The result shows a score and a plain verdict at the top, then the reason, then the nutrition. A better choice is one tap away, on a button that stays on screen."
                     }
                 ]
             },
@@ -1051,33 +1051,86 @@ export const projects: Record<string, ProjectData> = {
             },
             // ── Phase 4: Prototype ──────────────────────────────────────────
             {
+                type: "image",
+                title: "Colour Options",
+                src: "/lovable-uploads/snackhack/colour-directions.webp",
+                caption: "The same layout in three colours, when the app was called Food Fact.",
+                fullWidth: true
+            },
+            {
+                type: "image",
+                title: "Earlier Result Pages",
+                src: "/lovable-uploads/snackhack/result-versions.webp",
+                caption: "Screens from earlier rounds.",
+                fullWidth: true
+            },
+            {
+                type: "image",
+                title: "Result Page Wireframes",
+                src: "/lovable-uploads/snackhack/wireframes-result.webp",
+                caption: "Four layouts, with options for the score and the wording.",
+                fullWidth: true
+            },
+            {
+                type: "image",
+                title: "Result Page Options",
+                src: "/lovable-uploads/snackhack/result-options.webp",
+                caption: "Eight designs compared side by side. The final one keeps the score, the reason and the nutrition on one page.",
+                fullWidth: true
+            },
+            {
+                type: "image",
+                title: "Original and Final",
+                src: "/lovable-uploads/snackhack/original-and-final.webp",
+                caption: "The original page was closest. Five changes turned it into an answer.",
+                fullWidth: true
+            },
+            {
+                type: "image",
+                title: "Scan Flow and Bottom Bar",
+                src: "/lovable-uploads/snackhack/wireframes-scan.webp",
+                caption: "The quantity step goes, and the result opens on the answer.",
+                fullWidth: true
+            },
+            {
                 type: "core-screens",
                 title: "Core Interface & Scanning Flow",
-                highlight: "Frictionless camera scanners and structured detail cards.",
+                highlight: "Scan a snack, see if it suits you, and find a better one if it doesn't.",
                 screens: [
                     {
-                        title: "Onboarding Flow",
-                        description: "Condensed to 3 quick frames, improving sign-up completion by 38%.",
-                        image: "/lovable-uploads/Onboarding.png"
+                        title: "Onboarding",
+                        description: "Sign in with a phone number or an existing account, or look around as a guest. Six short questions then set up a snack profile.",
+                        image: "/lovable-uploads/snackhack/onboarding.webp"
                     },
                     {
-                        title: "Precision Scanner",
-                        description: "Includes camera stabilization hints and haptic scan feedback (success rate 92%).",
-                        image: "/lovable-uploads/Scanning.png"
+                        title: "Scan to Verdict",
+                        description: "The gauge and the verdict under it say whether the snack suits you. Overview gives the reason, and sugar comes first in the nutrition. If the answer is no, one button swaps to a better choice.",
+                        image: "/lovable-uploads/snackhack/scan-and-verdict.webp"
+                    },
+                    {
+                        title: "Adding a Missing Snack",
+                        description: "When a product isn't in the database, three photos fill the gap. The shopper checks what the app read before confirming.",
+                        image: "/lovable-uploads/snackhack/add-a-snack.webp"
+                    },
+                    {
+                        title: "History, Saved and Profile",
+                        description: "One labelled bottom bar with Scan in the middle. Profile links back to food preferences, so the answers can change when a diet does.",
+                        image: "/lovable-uploads/snackhack/account-and-nav.webp"
                     }
                 ]
             },
             {
                 type: "image",
                 title: "Edge & Error States",
-                src: "/lovable-uploads/snackhack-edge-error.png",
-                caption: "UX flows mapping offline queries, custom database contributor requests, and unreadable barcodes."
+                src: "/lovable-uploads/snackhack/edge-states.webp",
+                caption: "Offline, back online, unreadable barcode, typing it in, and a snack nobody has logged yet. Each one has a next step.",
+                fullWidth: true
             },
             {
                 type: "prototype",
                 title: "Interactive Prototype",
-                url: "https://www.figma.com/proto/51RadWw4FYsVmTUzUqXshN/Snack-Hack---Choose-Your-Healthy-Snack?node-id=0-1&t=JMkBvm1xVuIl86y2-1",
-                description: "Try scanning a barcode and selecting a healthy alternative."
+                url: "https://www.figma.com/proto/dVlbFhekjEmknpYfa0H16R/Research---SnackHack?node-id=33471-2674&page-id=33471%3A2635&starting-point-node-id=33471%3A2674&content-scaling=fixed",
+                description: "Sign in, scan a snack and swap it for a better one."
             },
             // ── Phase 5: Test ───────────────────────────────────────────────
             {
@@ -1086,9 +1139,14 @@ export const projects: Record<string, ProjectData> = {
                 items: [
                     "92% first-scan success rate — up from 65% in mid-fidelity test rounds",
                     "33% faster scan-to-decision speed (45s down to 30s average)",
-                    "87% comprehension rating on the ingredient badge indicators",
                     "4/5 testers accepted and selected the smart alternative recommendation"
                 ]
+            },
+            // ── Phase 6: Beyond the MVP ─────────────────────────────────────
+            {
+                type: "custom-component",
+                title: "Personalisation: Profile Assessment",
+                componentName: "SnackHackPersonalization",
             },
             {
                 type: "learnings",
@@ -1098,7 +1156,7 @@ export const projects: Record<string, ProjectData> = {
                     "Latency kills: Real-world barcode lookup APIs have latency; loading states should have been designed as skeleton structures from day one."
                 ],
                 future: [
-                    "Dietary profiling (Vegan, gluten-free, diabetic-friendly filters)",
+                    "Test the profile assessment with shoppers and measure how often it is completed",
                     "AI-powered personalized snack swaps based on history"
                 ]
             }

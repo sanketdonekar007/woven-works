@@ -64,7 +64,7 @@ const projects = [
     title: "Snack Hack, Decode Your Snacks",
     description:
       "I designed the scanner core, results flow, and onboarding for a HealthTech app. In usability testing, first-scan success reached 92% and scan-to-decision time improved by 33%.",
-    image: "/lovable-uploads/Snack Hack Hero.png",
+    image: "/lovable-uploads/snackhack/hero.webp",
     alt: "SnackHack, Decode Your Snacks",
     category: "HealthTech · Mobile",
     featured: true,
