@@ -29,6 +29,7 @@ import { CricMetrixIA } from "./CricMetrixIA";
 import { RedBerylBeforeAfter, RedBerylDesignDev, RedBerylIA } from "./RedBerylWebsite";
 import { PrivateCustomBlock } from "@/private/blocks";
 import { VStatePrototype } from "./VStatePrototype";
+import { VStateSignIn } from "./VStateBrandPanel";
 import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
 import { LazyVideo } from "./LazyVideo";
 import { ProjectBlock } from "@/data/projects";
@@ -415,6 +416,15 @@ export const BlockRenderer = ({ block, accentColor, projectId }: { block: Projec
                 return (
                     <RevealOnScroll className="w-full my-8">
                         <VStateResearchInsights accentColor={accentColor} />
+                    </RevealOnScroll>
+                );
+            }
+            if (block.componentName === "VStateSignIn") {
+                return (
+                    <RevealOnScroll className="w-full">
+                        {block.title && <h2 className={titleClass}>{block.title}</h2>}
+                        <p className={`${bodyClass} mb-8 max-w-4xl`}>The old sign-in had one static illustration. The new panel plays a filing from start to finish while people log in: the certificate fills in, it gets signed, and the filing goes through.</p>
+                        <VStateSignIn />
                     </RevealOnScroll>
                 );
             }

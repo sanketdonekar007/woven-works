@@ -141,7 +141,7 @@ export interface LearningsBlock extends BaseBlock {
 
 export interface CustomComponentBlock extends BaseBlock {
     type: "custom-component";
-    componentName: "UserFlow" | "VideoCarousel" | "VStateIA" | "HealthScoreExplanation" | "SnackHackIA" | "VStateServiceEcosystem" | "VStateBeforeWorkflow" | "VStateAfterWorkflow" | "VStatePainPoints" | "VStateNotificationSystem" | "VStateServiceBlueprint" | "VStateResearchInsights" | "VStateDesignSystemGrid" | "CricMetrixBeforeAfter" | "CricMetrixAttendanceSystem" | "CricMetrixVoiceScorer" | "CricMetrixRoleDashboards" | "CricMetrixTwinTables" | "CricMetrixFeeCheckout" | "CricMetrixImpactMetrics" | "CricMetrixIA" | "RedBerylBeforeAfter" | "RedBerylIA" | "RedBerylDesignDev" | "CheckAltContext" | "CheckAltPrototypeAudit" | "CheckAltDesignSystem" | "CheckAltScorecardEvolution" | "CheckAltPlatform" | "VStatePrototype" | "AccuRestPlatform" | "AccuRestNavigation" | "AccuRestFlows" | "AccuRestDesignSystem" | "AccuRestSystemAudit" | "AccuRestHandoff";
+    componentName: "UserFlow" | "VideoCarousel" | "VStateIA" | "HealthScoreExplanation" | "SnackHackIA" | "VStateServiceEcosystem" | "VStateBeforeWorkflow" | "VStateAfterWorkflow" | "VStatePainPoints" | "VStateNotificationSystem" | "VStateServiceBlueprint" | "VStateResearchInsights" | "VStateDesignSystemGrid" | "CricMetrixBeforeAfter" | "CricMetrixAttendanceSystem" | "CricMetrixVoiceScorer" | "CricMetrixRoleDashboards" | "CricMetrixTwinTables" | "CricMetrixFeeCheckout" | "CricMetrixImpactMetrics" | "CricMetrixIA" | "RedBerylBeforeAfter" | "RedBerylIA" | "RedBerylDesignDev" | "CheckAltContext" | "CheckAltPrototypeAudit" | "CheckAltDesignSystem" | "CheckAltScorecardEvolution" | "CheckAltPlatform" | "VStatePrototype" | "VStateSignIn" | "AccuRestPlatform" | "AccuRestNavigation" | "AccuRestFlows" | "AccuRestDesignSystem" | "AccuRestSystemAudit" | "AccuRestHandoff";
     props?: Record<string, any>;
 }
 
@@ -1349,6 +1349,17 @@ export const projects: Record<string, ProjectData> = {
             },
             // ── Phase 5: Test ───────────────────────────────────────────────
             {
+                type: "rich-text",
+                title: "Iterations from Client Feedback",
+                content: "Client feedback after the pilot led to another round of design. The screens below are that round. The results further down come from the pilot, so they were measured on the earlier version.",
+                fullWidth: true
+            },
+            {
+                type: "custom-component",
+                title: "Sign-in, Reworked",
+                componentName: "VStateSignIn"
+            },
+            {
                 type: "core-screens",
                 title: "The Client Side — Self-Serve Filing",
                 highlight: "Clients start, file, track and answer queries themselves, so status never has to be chased by email.",
@@ -1360,17 +1371,17 @@ export const projects: Record<string, ProjectData> = {
                     },
                     {
                         title: "Progressive filing form",
-                        description: "Eight short steps with a visible progress rail and drafts saved automatically. Each step asks only for what that state and entity type need, which brought form errors close to zero in testing.",
+                        description: "Eight short steps with a visible progress rail and drafts saved automatically. Each step asks only for what that state and entity type need.",
                         image: "/vstate/client-form-entity.webp"
                     },
                     {
                         title: "Review before it's filed",
-                        description: "Every section is summarised with an inline edit link, and the client confirms the details before the order reaches the cart. What they see is exactly what gets filed.",
+                        description: "Every section is summarised with an inline edit link, and the client confirms the details before paying. What they see is exactly what gets filed.",
                         image: "/vstate/client-form-review.webp"
                     },
                     {
                         title: "Order tracking",
-                        description: "A five-stage timeline — placed, paid, in review, filed, completed — with an estimated completion date, line-item status and messages with the account rep. This is the screen that removed the routine “where is my filing?” email.",
+                        description: "A five-stage timeline — placed, paid, in review, filed, completed — with an estimated completion date, line-item status and messages with the account rep.",
                         image: "/vstate/client-order-detail.webp"
                     },
                     {
@@ -1392,27 +1403,27 @@ export const projects: Record<string, ProjectData> = {
                 screens: [
                     {
                         title: "Super Admin dashboard",
-                        description: "Orders by state as a tile map, so at-risk states are spotted in seconds, not by scanning rows. Status chips, account-manager workload, pay-later invoices and renewals sit around it.",
+                        description: "Orders by state as a tile map, so the busiest states stand out without scanning rows. Status counts, account-manager workload, pay-later invoices and renewals sit around it.",
                         image: "/vstate/provider-dashboard.webp"
                     },
                     {
                         title: "Order queue",
-                        description: "My queue, Needs attention, Pay later and Submitted tabs, each with an SLA column that shows what is on track and what has been waiting for days.",
+                        description: "My queue, Needs attention, Pay later and Submitted tabs, each with a Waiting column that shows what is on track and what has been waiting for days.",
                         image: "/vstate/provider-queue.webp"
                     },
                     {
                         title: "Order workspace",
-                        description: "Verify order data item by item, move each line item through its own allowed statuses, raise a query or file online with the bot, and keep client messages and internal notes in one activity feed.",
+                        description: "A summary strip answers the basics, then order items and data checks sit on the left with one activity timeline on the right. The data problem comes first, in red, and Update status stays locked until every check is done.",
                         image: "/vstate/provider-workspace.webp"
                     },
                     {
                         title: "Approvals",
-                        description: "Pay-later and cancellation requests come with the client's history attached, so the decision and the note back to the customer happen in one step.",
+                        description: "Pay-later requests come with the client's history attached, so the decision and the note back to the customer happen in one step.",
                         image: "/vstate/provider-approvals.webp"
                     },
                     {
                         title: "Company profile & vault",
-                        description: "Details, contacts, addresses, key personnel, orders and subscriptions in tabs, with the account rep and recent activity beside them. Testing led us to promote the document vault after first-round navigation errors.",
+                        description: "Details, contacts, addresses, key personnel, orders and subscriptions in tabs, with documents, the account rep and recent activity beside them.",
                         image: "/vstate/provider-company.webp"
                     },
                     {
@@ -1423,15 +1434,10 @@ export const projects: Record<string, ProjectData> = {
                 ]
             },
             {
-                type: "custom-component",
-                title: "Working Prototype",
-                componentName: "VStatePrototype"
-            },
-            {
                 type: "image",
                 title: "Design System Foundations",
                 src: "/lovable-uploads/vstate-design-system-board.png",
-                caption: "Excerpts from the real library. The status set came first: 19 order states, each with a staff label and a customer label, all toned from status tokens. Geist and Geist Mono for type, raw ramps aliased by light and dark semantic tokens."
+                caption: "The vState library, built on the Untitled UI kit: Inter for type, vState blue as the primary ramp, and one set of badges and buttons used on every screen."
             },
             {
                 type: "impact",
