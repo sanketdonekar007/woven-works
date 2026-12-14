@@ -1343,9 +1343,9 @@ export const projects: Record<string, ProjectData> = {
             },
             {
                 type: "image",
-                title: "After vState — Unified Platform",
+                title: "After vState: the pilot release",
                 src: "/lovable-uploads/vstate-after-board.png",
-                caption: "One shared record replaces the email, spreadsheet and WhatsApp loop. The Super Admin view is shown here; staff and clients see the same orders filtered to their job."
+                caption: "One shared record replaces the email, spreadsheet and WhatsApp loop. The Super Admin view is shown here; staff and clients see the same orders filtered to their job. This is the version the pilot results below were measured on. The next section shows how it changed after client feedback."
             },
             // ── Phase 5: Test ───────────────────────────────────────────────
             {
