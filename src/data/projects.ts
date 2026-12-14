@@ -1054,7 +1054,7 @@ export const projects: Record<string, ProjectData> = {
                 type: "image",
                 title: "Colour Options",
                 src: "/lovable-uploads/snackhack/colour-directions.webp",
-                caption: "The same layout in three colours, when the app was called Food Fact.",
+                caption: "The same layout in three colours.",
                 fullWidth: true
             },
             {
