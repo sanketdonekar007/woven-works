@@ -44,18 +44,18 @@ export const skills = [
 ];
 
 export const tools = [
-  { name: "Figma", category: "Product design", img: "https://api.iconify.design/logos/figma.svg" },
-  { name: "Framer", category: "Web design", img: "https://api.iconify.design/logos/framer.svg" },
-  { name: "Miro", category: "Whiteboarding", img: "https://api.iconify.design/logos/miro.svg" },
-  { name: "Adobe CC", category: "Creative suite", img: "https://api.iconify.design/logos/adobe.svg" },
-  { name: "Claude", category: "AI research & writing", img: "https://api.iconify.design/simple-icons/anthropic.svg" },
-  { name: "Cursor", category: "AI code editor", img: "https://api.iconify.design/devicon/cursor.svg" },
-  { name: "Gemini", category: "Storyboarding & Media", img: "https://api.iconify.design/logos/google-gemini.svg" },
-  { name: "ChatGPT", category: "AI workflows", img: "https://api.iconify.design/logos/openai-icon.svg" },
-  { name: "VS Code", category: "HTML/CSS/JS", img: "https://api.iconify.design/logos/visual-studio-code.svg" },
-  { name: "Notion", category: "Documentation", img: "https://api.iconify.design/logos/notion-icon.svg" },
-  { name: "Jira", category: "Agile / Scrum", img: "https://api.iconify.design/logos/jira.svg" },
-  { name: "Zapier", category: "Automation", img: "https://api.iconify.design/logos/zapier-icon.svg" },
+  { name: "Figma", url: "https://www.figma.com", category: "Product design", img: "https://api.iconify.design/logos/figma.svg" },
+  { name: "Framer", url: "https://www.framer.com", category: "Web design", img: "https://api.iconify.design/logos/framer.svg" },
+  { name: "Miro", url: "https://miro.com", category: "Whiteboarding", img: "https://api.iconify.design/logos/miro.svg" },
+  { name: "Adobe CC", url: "https://www.adobe.com/creativecloud.html", category: "Creative suite", img: "https://api.iconify.design/logos/adobe.svg" },
+  { name: "Claude", url: "https://claude.ai", category: "AI research & writing", img: "https://api.iconify.design/simple-icons/anthropic.svg" },
+  { name: "Cursor", url: "https://cursor.com", category: "AI code editor", img: "https://api.iconify.design/devicon/cursor.svg" },
+  { name: "Gemini", url: "https://gemini.google.com", category: "Storyboarding & Media", img: "https://api.iconify.design/logos/google-gemini.svg" },
+  { name: "ChatGPT", url: "https://chatgpt.com", category: "AI workflows", img: "https://api.iconify.design/logos/openai-icon.svg" },
+  { name: "VS Code", url: "https://code.visualstudio.com", category: "HTML/CSS/JS", img: "https://api.iconify.design/logos/visual-studio-code.svg" },
+  { name: "Notion", url: "https://www.notion.com", category: "Documentation", img: "https://api.iconify.design/logos/notion-icon.svg" },
+  { name: "Jira", url: "https://www.atlassian.com/software/jira", category: "Agile / Scrum", img: "https://api.iconify.design/logos/jira.svg" },
+  { name: "Zapier", url: "https://zapier.com", category: "Automation", img: "https://api.iconify.design/logos/zapier-icon.svg" },
 ];
 
 export const photos = [

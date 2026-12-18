@@ -134,10 +134,16 @@ const AboutV2 = () => {
                 to measure whether a design actually works. These are the teams that shaped how I work.
               </p>
               <h3>My current tool stack</h3>
-              <ul className="hv2-ab-tools">
+              <ul className="hv2-ab-tools" aria-label="Tools I use">
                 {tools.map((t) => (
-                  <li key={t.name} title={t.name}>
-                    <img src={t.img} alt={t.name} loading="lazy" width={20} height={20} />
+                  <li key={t.name}>
+                    <a href={t.url} target="_blank" rel="noopener noreferrer" aria-label={`${t.name}, ${t.category} (opens in a new tab)`}>
+                      <img src={t.img} alt="" loading="lazy" width={22} height={22} />
+                      <span className="hv2-ab-tools__tip" aria-hidden>
+                        <b>{t.name}</b>
+                        {t.category}
+                      </span>
+                    </a>
                   </li>
                 ))}
               </ul>
