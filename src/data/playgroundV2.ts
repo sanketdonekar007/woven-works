@@ -13,10 +13,29 @@ export type Chapter = {
   layout?: "phones"; // phone screenshots shown small, side by side
 };
 
+/* Details for a project with no case study in data/projects.ts. */
+export type ProjectMeta = {
+  title: string;
+  subtitle?: string;
+  intro?: string;
+  role?: string;
+  type?: string;
+  industry?: string;
+  duration?: string;
+  timeline?: string;
+  platforms?: string;
+  quote?: string;
+  accentColor?: string;
+  links?: { text: string; url: string }[];
+};
+
 export type ProjectItem = {
   type: "project";
   id: string;
-  slug: string; // case study slug in data/projects.ts
+  slug?: string; // case study slug in data/projects.ts
+  meta?: ProjectMeta; // used when there is no case study
+  eyebrow?: string; // label above the title; defaults to "Side project"
+  primary?: { text: string; href: string }; // main button when there is no case study
   cover: Media;
   coverRatio: number; // card shape on the wall (width / height)
   coverFocus?: string; // object-position for the crop
@@ -39,6 +58,7 @@ const img = (src: string, caption?: string): Media => ({ src, kind: "image", cap
 const vid = (src: string, caption?: string): Media => ({ src, kind: "video", caption });
 const FN = "/finance";
 const LU = "/lovable-uploads";
+const IV = "/playground/indovance";
 
 const projects: ProjectItem[] = [
   {
@@ -155,6 +175,53 @@ const projects: ProjectItem[] = [
       },
     ],
   },
+  {
+    type: "project",
+    id: "indovance",
+    eyebrow: "Design assignment",
+    meta: {
+      title: "The Markup, a newsletter for Indovance",
+      subtitle: "A monthly email for architecture and engineering firms, built like a drawing set.",
+      intro:
+        "Indovance supplies drafting and BIM teams to AEC firms. The brief was a newsletter that gets those firms to book a call. I built it around the problems they already talk about, gave it the look of a sheet set, and kept the email a 600px table build so it renders in Outlook and Gmail. The motion lives in a web edition behind “View in browser”: page turns, quiet sounds and numbers that roll into place.",
+      role: "UI/UX designer, solo",
+      type: "Email newsletter and web edition",
+      industry: "AEC outsourcing",
+      timeline: "Nov 2026",
+      platforms: "Email (desktop, mobile, images off) and web",
+      accentColor: "#c8202d",
+    },
+    primary: { text: "Open the flipbook", href: `${IV}/flipbook.html` },
+    cover: img(`${IV}/card.webp`),
+    coverRatio: 4 / 3,
+    chapters: [
+      {
+        title: "A cover that reads like a title sheet",
+        note: "The issue opens like a drawing set: a sheet index, a title block with client, project and sheet number, and a single headline about the reader's problem, not the vendor.",
+        media: [img(`${IV}/cover.webp`, "Cover: “Fewer hands. Same deadlines.” with the sheet index and title block.")],
+      },
+      {
+        title: "Hero and contents",
+        note: "One call to action, repeated twice in the whole email. Proof sits right under the button: team size, years in AEC, and an NDA before any files change hands.",
+        media: [img(`${IV}/contents.webp`, "Contents page and sheet A-01, the hero with the discovery call.")],
+      },
+      {
+        title: "Problems first, services second",
+        note: "Three things firms say every week, each backed by a sourced industry number and answered with what actually helps. A field note shows one real turnaround before any list of services.",
+        media: [img(`${IV}/problems.webp`, "Sheets A-02 and A-03: the problems, the field note and the disciplines.")],
+      },
+      {
+        title: "Proof and the one action",
+        note: "A blog link, three company numbers, a client quote, then the same call to action on a dark band, so a skimmer lands on it whichever section they stop at.",
+        media: [img(`${IV}/proof.webp`, "Sheets A-04 and A-05: proof, the closing call to action and the footer.")],
+      },
+      {
+        title: "Web edition",
+        note: "The email stays plain so it survives Outlook. The flipbook carries the craft: page turns with arrow keys or swipe, synthesised interface sounds with a mute, and counters that roll into place when a page opens.",
+        media: [img(`${IV}/files.webp`, "The back cover links every file in the submission.")],
+      },
+    ],
+  },
 ];
 
 const films: FilmItem[] = aiExperiments
@@ -171,6 +238,6 @@ const films: FilmItem[] = aiExperiments
   }));
 
 /* Mixed so the columns alternate between projects and films. */
-export const playItems: PlayItem[] = [films[0], projects[0], films[1], films[2], projects[1], films[3], films[4], projects[2], films[5]].filter(
+export const playItems: PlayItem[] = [films[0], projects[0], films[1], films[2], projects[1], films[3], films[4], projects[2], projects[3], films[5]].filter(
   Boolean
 ) as PlayItem[];

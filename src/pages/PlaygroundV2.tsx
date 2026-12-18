@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Play, Plus, X } from "lucide-react";
 import { V2Contact, V2Nav, caseHref } from "@/components/v2/V2Chrome";
-import { playItems, type FilmItem, type Media, type PlayItem, type ProjectItem } from "@/data/playgroundV2";
+import { playItems, type FilmItem, type Media, type PlayItem, type ProjectItem, type ProjectMeta } from "@/data/playgroundV2";
 import { projects as projectData } from "@/data/projects";
 import { useReducedMotion } from "@/components/home/shared";
 import "@/styles/home-v2.css";
@@ -18,21 +18,9 @@ const scaleFor = (i: number) => 0.9 + ((i * 37) % 8) / 100;
 /* Cards stay short: never taller than square, never wider than 16:9. */
 const cardRatio = (r: number) => Math.min(16 / 9, Math.max(1, r));
 
-type ProjectMeta = {
-  title: string;
-  subtitle?: string;
-  intro?: string;
-  role?: string;
-  type?: string;
-  industry?: string;
-  duration?: string;
-  timeline?: string;
-  platforms?: string;
-  quote?: string;
-  accentColor?: string;
-  links?: { text: string; url: string }[];
-};
-const metaFor = (slug: string) => (projectData as Record<string, ProjectMeta>)[slug];
+
+const metaFor = (item: ProjectItem): ProjectMeta | undefined =>
+  item.meta ?? (item.slug ? (projectData as Record<string, ProjectMeta>)[item.slug] : undefined);
 const shortTitle = (t: string) => t.split(/[,.]|-(?=[A-Z])/)[0].trim();
 
 /* ─── Smooth wheel scrolling inside the modal ─────────── */
@@ -89,7 +77,7 @@ const Card = ({ item, index, onOpen }: { item: PlayItem; index: number; onOpen: 
   const ref = useRef<HTMLButtonElement>(null);
   const video = () => ref.current?.querySelector("video");
   const isFilm = item.type === "film";
-  const title = isFilm ? item.title : shortTitle(metaFor(item.slug)?.title ?? item.id);
+  const title = isFilm ? item.title : shortTitle(metaFor(item)?.title ?? item.id);
 
   return (
     <button
@@ -134,7 +122,7 @@ const Card = ({ item, index, onOpen }: { item: PlayItem; index: number; onOpen: 
 /* ─── Modal content ───────────────────────────────────── */
 
 const ProjectView = ({ item }: { item: ProjectItem }) => {
-  const m = metaFor(item.slug);
+  const m = metaFor(item);
   if (!m) return null;
   const when = [m.duration, m.timeline].filter(Boolean).join(" · ");
   const facts = [
@@ -150,7 +138,7 @@ const ProjectView = ({ item }: { item: ProjectItem }) => {
       <header className="hv2-proj__head">
         <span className="hv2-eyebrow">
           <i className="hv2-tick" aria-hidden />
-          Side project
+          {item.eyebrow ?? "Side project"}
         </span>
         <h2>{m.title}</h2>
         {m.subtitle && <p className="hv2-proj__sub">{m.subtitle}</p>}
@@ -165,9 +153,15 @@ const ProjectView = ({ item }: { item: ProjectItem }) => {
         </dl>
         {m.quote && <blockquote className="hv2-proj__quote">“{m.quote}”</blockquote>}
         <div className="hv2-actions">
-          <Link to={caseHref(item.slug)} className="hv2-btn hv2-btn--sm">
-            Read the full case study <ArrowUpRight size={16} />
-          </Link>
+          {item.slug ? (
+            <Link to={caseHref(item.slug)} className="hv2-btn hv2-btn--sm">
+              Read the full case study <ArrowUpRight size={16} />
+            </Link>
+          ) : item.primary ? (
+            <a href={item.primary.href} target="_blank" rel="noopener noreferrer" className="hv2-btn hv2-btn--sm">
+              {item.primary.text} <ArrowUpRight size={16} />
+            </a>
+          ) : null}
           {links.map((l) => (
             <a key={l.url} href={l.url} target="_blank" rel="noopener noreferrer" className="hv2-btn hv2-btn--light hv2-btn--sm">
               {l.text} <ArrowUpRight size={16} />
@@ -245,7 +239,7 @@ const Preview = ({ item, onClose, onStep }: { item: PlayItem | null; onClose: ()
     <dialog
       ref={dialogRef}
       className={`hv2-preview${isFilm ? " hv2-preview--film" : ""}`}
-      aria-label={item ? (item.type === "film" ? item.title : metaFor(item.slug)?.title) : undefined}
+      aria-label={item ? (item.type === "film" ? item.title : metaFor(item)?.title) : undefined}
       onClose={onClose}
       onClick={(e) => e.target === e.currentTarget && onClose()}
       onKeyDown={(e) => {
