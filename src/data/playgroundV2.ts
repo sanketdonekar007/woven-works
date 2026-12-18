@@ -39,6 +39,7 @@ export type ProjectItem = {
   cover: Media;
   coverRatio: number; // card shape on the wall (width / height)
   coverFocus?: string; // object-position for the crop
+  coverZoom?: number; // scales the cover inside its card, around coverFocus
   chapters: Chapter[];
 };
 
@@ -68,7 +69,8 @@ const projects: ProjectItem[] = [
     slug: "bajajpay",
     cover: img(`${FN}/cover-phones.webp`),
     coverRatio: 4 / 3,
-    coverFocus: "50% 20%",
+    coverFocus: "50% 38%",
+    coverZoom: 1.04,
     chapters: [
       {
         title: "The problem",
@@ -123,7 +125,8 @@ const projects: ProjectItem[] = [
     id: "whatsapp",
     slug: "whatsapp",
     cover: img(`${LU}/whatsapp-header.jpg`),
-    coverRatio: 16 / 10,
+    coverRatio: 16 / 9, // the whole artwork fits; the zoom trims the empty green margins
+    coverZoom: 1.06,
     chapters: [
       {
         title: "The idea",

@@ -439,12 +439,12 @@
 /* The wall already ends with breathing room: a shorter lead-in to the contact block. */
 .hv2-pgrid-page + .hv2-contact, main:has(.hv2-pgrid-page) + .hv2-contact,
 main:has(.hv2-ab-life) + .hv2-contact { padding-top: 80px; }
-.hv2-pgrid { columns: 4 260px; column-gap: 20px; }
+/* One gap everywhere: the same space between columns and between cards. */
+.hv2-pgrid { --pgap: 20px; columns: 4 260px; column-gap: var(--pgap); }
 .hv2-pcard {
-  position: relative; display: block; width: 100%; margin: 0 0 20px; padding: 0; overflow: hidden;
+  position: relative; display: block; width: 100%; margin: 0 0 var(--pgap); padding: 0; overflow: hidden;
   break-inside: avoid; border: 0; background: var(--mist); cursor: pointer; text-align: left;
-  transform: scale(var(--card-scale, 0.94));
-  transition: transform 240ms var(--ease-out);
+  transition: transform 240ms var(--ease-out), box-shadow 240ms var(--ease-out);
 }
 .hv2-pcard__media { display: block; }
 .hv2-pcard__media { position: relative; overflow: hidden; }
@@ -465,7 +465,8 @@ main:has(.hv2-ab-life) + .hv2-contact { padding-top: 80px; }
 .hv2-pcard:focus-visible { outline: 3px solid var(--rust); outline-offset: 3px; }
 .hv2-pcard:focus-visible .hv2-pcard__overlay { opacity: 1; }
 @media (hover: hover) and (pointer: fine) {
-  .hv2-pcard:hover { transform: scale(calc(var(--card-scale, 0.94) + 0.02)); }
+  /* Lift instead of grow, so the gaps around a card stay even on hover. */
+  .hv2-pcard:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(0, 0, 0, 0.28); }
   .hv2-pcard:hover .hv2-pcard__overlay { opacity: 1; }
   .hv2-circle--lg:hover { background: rgba(0, 0, 0, 0.5); }
 }
@@ -554,8 +555,7 @@ main:has(.hv2-ab-life) + .hv2-contact { padding-top: 80px; }
 @media (max-width: 1100px) { .hv2-pgrid { columns: 3 220px; } }
 @media (max-width: 760px) {
   .hv2-pgrid-page { padding: 92px 12px 48px; }
-  .hv2-pgrid { columns: 2; column-gap: 10px; }
-  .hv2-pcard { margin-bottom: 10px; }
+  .hv2-pgrid { --pgap: 10px; columns: 2; }
   .hv2-preview[open] { padding: 16px 12px 12px; }
   .hv2-preview__scroller { padding: 12px; }
   .hv2-preview__head { padding: 2px 52px 12px 2px; }

@@ -12,9 +12,6 @@ import "@/styles/home-v2.css";
 
 const finePointer = () => window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
-/* Small per-card size variation so the columns feel hand-placed. */
-const scaleFor = (i: number) => 0.9 + ((i * 37) % 8) / 100;
-
 /* Cards stay short: never taller than square, never wider than 16:9. */
 const cardRatio = (r: number) => Math.min(16 / 9, Math.max(1, r));
 
@@ -73,7 +70,7 @@ const MediaEl = ({ m, alt, eager = false }: { m: Media; alt: string; eager?: boo
     <img src={m.src} alt={alt} loading={eager ? "eager" : "lazy"} draggable={false} />
   );
 
-const Card = ({ item, index, onOpen }: { item: PlayItem; index: number; onOpen: () => void }) => {
+const Card = ({ item, onOpen }: { item: PlayItem; onOpen: () => void }) => {
   const ref = useRef<HTMLButtonElement>(null);
   const video = () => ref.current?.querySelector("video");
   const isFilm = item.type === "film";
@@ -84,7 +81,6 @@ const Card = ({ item, index, onOpen }: { item: PlayItem; index: number; onOpen: 
       ref={ref}
       type="button"
       className={`hv2-pcard${isFilm ? " hv2-pcard--film" : ""}`}
-      style={{ "--card-scale": scaleFor(index) } as React.CSSProperties}
       onClick={onOpen}
       onMouseEnter={() => finePointer() && video()?.play().catch(() => {})}
       onMouseLeave={() => video()?.pause()}
@@ -103,7 +99,17 @@ const Card = ({ item, index, onOpen }: { item: PlayItem; index: number; onOpen: 
             aria-hidden
           />
         ) : (
-          <img src={item.cover.src} alt="" loading="lazy" draggable={false} style={{ objectPosition: item.coverFocus }} />
+          <img
+            src={item.cover.src}
+            alt=""
+            loading="lazy"
+            draggable={false}
+            style={{
+              objectPosition: item.coverFocus,
+              transform: item.coverZoom ? `scale(${item.coverZoom})` : undefined,
+              transformOrigin: item.coverFocus,
+            }}
+          />
         )}
       </span>
       {isFilm && (
@@ -299,7 +305,7 @@ const PlaygroundV2 = () => {
           <h1 className="hv2-sr">Playground</h1>
           <div className="hv2-pgrid">
             {playItems.map((item, i) => (
-              <Card key={item.id} item={item} index={i} onOpen={() => setOpen(i)} />
+              <Card key={item.id} item={item} onOpen={() => setOpen(i)} />
             ))}
           </div>
         </section>
