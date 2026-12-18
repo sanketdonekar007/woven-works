@@ -18,12 +18,13 @@ const HERO_PHRASES = ["complex systems.", "enterprise workflows.", "compliance j
 
 type Project = (typeof projects)[number];
 
-const isBig = (p: Project) => "big" in p && !!p.big;
 /* On v2 the RedBeryl website lives in the playground instead of the case study list. */
 const IN_PLAYGROUND = new Set(["redberylwebsite"]);
 const featured = projects.filter((p) => p.featured && !IN_PLAYGROUND.has(p.slug));
-/* Same sequence as the current home page: the big case studies first, then the rest. */
-const ordered = [...featured.filter(isBig), ...featured.filter((p) => !isBig(p))];
+/* Case study order on the home page, as Sanket set it. Any featured study not listed follows at the end. */
+const ORDER = ["vstatecompliance", "snackhack", "talentaxis", "tutoronboarding", "checkalt", "accurest"];
+const rank = (slug: string) => (ORDER.includes(slug) ? ORDER.indexOf(slug) : ORDER.length);
+const ordered = [...featured].sort((a, b) => rank(a.slug) - rank(b.slug));
 
 /* Placeholder until a 30–60s intro video is recorded: swap the file and title. */
 
