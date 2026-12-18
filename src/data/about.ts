@@ -1,13 +1,5 @@
 /* About content shared by /about and /v2/about. */
 
-export const bio =
-  "I turn complex, multi-role systems into clear product experiences. Based in Pune, I combine product strategy, service design, user research, and close engineering collaboration to move work from ambiguity to validated, build-ready solutions.";
-
-export const story = [
-  "I started in engineering, with an IT degree from MIT Pune, and moved into design to work on how people use systems, not just how they are built. An MBA in Business Analytics added the other half: measuring whether a design actually works.",
-  "Engineering shows me how systems work. Analytics shows me whether they work. Design is where I make them work for people.",
-];
-
 export const experience = [
   {
     date: "Mar 2024 – Present",
@@ -42,11 +34,6 @@ export const experience = [
       "Brand identity, landing pages, and paid campaigns across Google, Facebook, and Instagram.",
     ],
   },
-];
-
-export const education = [
-  { degree: "MBA, Business Analytics", institution: "Pune University", detail: "2022 – 2024" },
-  { degree: "B.E., Information Technology", institution: "MIT Pune", detail: "2016 – 2019" },
 ];
 
 export const skills = [
