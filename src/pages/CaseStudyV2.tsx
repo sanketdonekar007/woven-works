@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useMemo, useState } from "react";
+import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { projects, type ProjectBlock, type ProjectData } from "@/data/projects";
@@ -421,6 +421,7 @@ const CaseStudyV2 = () => {
     [custom, chapters]
   );
   const [active, setActive] = useState("cs-summary");
+  const navRef = useRef<HTMLElement>(null);
 
   useEffect(() => window.scrollTo(0, 0), [slug]);
 
@@ -438,6 +439,15 @@ const CaseStudyV2 = () => {
     });
     return () => io.disconnect();
   }, [railItems]);
+
+  // The rail scrolls on its own; keep the current chapter in its view without moving the page.
+  useEffect(() => {
+    const nav = navRef.current;
+    const link = nav?.querySelector<HTMLElement>(".is-active");
+    if (!nav || !link) return;
+    const top = link.offsetTop - nav.clientHeight / 2 + link.offsetHeight / 2;
+    nav.scrollTo({ top, behavior: "smooth" });
+  }, [active]);
 
   // Locked, hand-built or missing studies stay on the current pages for now.
   if (!project || !hasV2CaseStudy(slug)) return <Navigate to={`/projects/${slug}`} replace />;
@@ -470,15 +480,15 @@ const CaseStudyV2 = () => {
             <Link to="/v2#work" className="cs-back">
               <ArrowLeft size={16} /> Back home
             </Link>
-            <nav>
+            <nav ref={navRef}>
               <ol>
                 {[{ id: "cs-summary", title: "Summary" }, ...railItems].map((c) => (
                   <li key={c.id}>
-                    <a href={`#${c.id}`} className={active === c.id ? "is-active" : undefined} onClick={(e) => {
+                    <a href={`#${c.id}`} title={c.title} className={active === c.id ? "is-active" : undefined} onClick={(e) => {
                       e.preventDefault();
                       document.getElementById(c.id)?.scrollIntoView({ behavior: "smooth", block: "start" });
                     }}>
-                      {c.title}
+                      <span>{c.title}</span>
                     </a>
                   </li>
                 ))}

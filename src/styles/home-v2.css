@@ -927,14 +927,22 @@ html.dark .hv2 .hv2-ab-life { background: #8a3c26; }
 .cs-hero img { display: block; width: 100%; max-height: 720px; object-fit: cover; }
 
 .cs-layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 48px; margin-top: 72px; }
-.cs-rail { position: sticky; top: 112px; align-self: start; max-height: calc(100dvh - 140px); overflow-y: auto; padding-bottom: 24px; }
+.cs-rail { position: sticky; top: 112px; align-self: start; display: flex; flex-direction: column; max-height: calc(100dvh - 140px); }
+/* Long studies have 20+ chapters: the list scrolls on its own, fades at its edges and keeps the current one in view. */
+.cs-rail nav {
+  position: relative; min-height: 0; margin-top: 28px; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none;
+  mask-image: linear-gradient(to bottom, transparent, #000 16px, #000 calc(100% - 40px), transparent);
+}
+.cs-rail nav::-webkit-scrollbar { display: none; }
 .cs-back { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; color: var(--ink-2); }
-.cs-rail ol { display: grid; gap: 4px; margin: 40px 0 0; padding: 0; list-style: none; }
+.cs-rail ol { display: grid; gap: 2px; margin: 0; padding: 12px 0 40px; list-style: none; }
 .cs-rail a {
-  display: flex; align-items: center; gap: 10px; padding: 3px 0; font-size: 14px; line-height: 1.35; color: var(--ink-3);
+  display: flex; align-items: center; gap: 10px; padding: 4px 0; font-size: 14px; line-height: 1.35; color: var(--ink-3);
   transition: color 150ms ease;
 }
 .cs-rail a::before { content: ""; flex: none; width: 12px; height: 1px; background: currentColor; transition: width 200ms var(--ease-out); }
+.cs-rail li { min-width: 0; }
+.cs-rail a span { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .cs-rail a.is-active { color: var(--ink); }
 .cs-rail a.is-active::before { width: 28px; }
 @media (hover: hover) and (pointer: fine) {
@@ -1015,12 +1023,13 @@ html.dark .hv2 .hv2-ab-life { background: #8a3c26; }
 .cs-personas h5 { margin-top: 6px; font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); }
 
 /* Outcome: the dark panel near the end */
-.cs-row--outcome { margin-top: 32px; padding: 48px; border-top: 0; color: #fff; background: var(--green); }
-.cs-row--outcome h2 { color: #fff; }
-.cs-row--outcome .cs-body, .cs-row--outcome .cs-note { color: rgba(255, 255, 255, 0.82); }
-.cs-row--outcome .cs-body b { color: #fff; }
-.cs-row--outcome .cs-sub { color: #fff; }
-.cs-row--outcome .cs-list li::before { background: #f08a63; }
+/* Outcome: a tinted panel near the end; teal in dark mode */
+.cs-row--outcome { margin-top: 32px; padding: 48px; border-top: 0; background: color-mix(in srgb, var(--green) 9%, #fff); }
+.cs-row--outcome h2 { color: var(--green); }
+.cs-row--outcome .cs-note { color: var(--green); }
+html.dark .hv2 .cs-row--outcome h2, html.dark .hv2 .cs-row--outcome .cs-body b, html.dark .hv2 .cs-row--outcome .cs-sub { color: #fff; }
+html.dark .hv2 .cs-row--outcome .cs-body, html.dark .hv2 .cs-row--outcome .cs-note { color: rgba(255, 255, 255, 0.82); }
+html.dark .hv2 .cs-row--outcome .cs-list li::before { background: #f08a63; }
 .cs + .hv2-contact { padding-top: 120px; }
 
 /* Hand-written studies: steps inside a chapter, phone screens, decision cards */
@@ -1046,6 +1055,7 @@ html.dark .hv2 .hv2-ab-life { background: #8a3c26; }
 .cs-tag--accent { color: var(--rust); }
 /* Content styled for a dark page (the TalentAxis prototype) gets its own dark band. */
 .cs-row--dark { margin-top: 32px; padding: 56px 48px; border-top: 0; color: #fff; background: #0b1416; }
+html:not(.dark) .hv2 .cs-row--dark { color: var(--ink); background: var(--mist); }
 .cs-row--dark + .cs-row { border-top: 0; }
 .cs-row--dark .cs-wide { margin-top: 0; }
 
@@ -1086,3 +1096,13 @@ html.dark .hv2 .cs-row--outcome { background: #14373e; }
 .cs-custom > * { margin-block: 0 !important; }
 .cs-row--bare .cs-row__grid { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .cs-row--bare .cs-wide:first-of-type { margin-top: 0; }
+
+/* Light mode: diagrams first drawn for the dark pages (RedBeryl, SnackHack, the
+   TalentAxis prototype, CricMetrix bands) get the page's ink instead of white.
+   Phone mockups keep their own dark screens. */
+html:not(.dark) .hv2 :is(.cs-custom, .cs-row--dark) .text-white:not(:is(.dark-visual, .shp-root, [class*="rounded-[4"]) *) { color: var(--ink) !important; }
+html:not(.dark) .hv2 :is(.cs-custom, .cs-row--dark) [class*="text-white/"]:not(:is(.dark-visual, .shp-root, [class*="rounded-[4"]) *) { color: var(--ink-2) !important; }
+html:not(.dark) .hv2 :is(.cs-custom, .cs-row--dark) [class*="border-white"]:not(:is(.dark-visual, .shp-root, [class*="rounded-[4"]) *) { border-color: var(--line) !important; }
+html:not(.dark) .hv2 :is(.cs-custom, .cs-row--dark) [class*="bg-white/"]:not(:is(.dark-visual, .shp-root, [class*="rounded-[4"]) *) { background-color: rgba(19, 52, 59, 0.04) !important; }
+html:not(.dark) .hv2 .cs-custom :is(.bg-black, [class*="bg-black/"], [class*="bg-[#0d0d0d]"]):not([class*="rounded-[4"]) { background-color: var(--mist) !important; }
+html:not(.dark) .hv2 .cs-custom :is([style*="rgba(30,27,75,0.4)"], [style*="rgba(30, 27, 75, 0.4)"]) { background: var(--mist) !important; }
