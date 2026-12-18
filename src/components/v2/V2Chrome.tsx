@@ -15,6 +15,7 @@ export const V2Nav = () => {
   const { pathname } = useLocation();
   const onHome = pathname === "/v2";
   const onPlay = pathname.startsWith("/v2/playground");
+  const onAbout = pathname.startsWith("/v2/about");
 
   return (
     <nav className="hv2-nav" aria-label="Main">
@@ -25,7 +26,7 @@ export const V2Nav = () => {
         <li><Link to="/v2" className={onHome ? "is-active" : ""}>Home</Link></li>
         <li><Link to="/v2#work">Work</Link></li>
         <li><Link to="/v2/playground" className={onPlay ? "is-active" : ""}>Playground</Link></li>
-        <li><Link to="/about">About</Link></li>
+        <li><Link to="/v2/about" className={onAbout ? "is-active" : ""}>About</Link></li>
         <li><a href={RESUME} target="_blank" rel="noopener noreferrer">Resume</a></li>
       </ul>
       <div className="hv2-nav__end">

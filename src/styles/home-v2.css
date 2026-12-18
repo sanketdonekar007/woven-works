@@ -442,7 +442,8 @@
 /* ─── Playground wall ─────────────────────────────────── */
 .hv2-pgrid-page { padding: 104px 20px 40px; }
 /* The wall already ends with breathing room: a shorter lead-in to the contact block. */
-.hv2-pgrid-page + .hv2-contact, main:has(.hv2-pgrid-page) + .hv2-contact { padding-top: 80px; }
+.hv2-pgrid-page + .hv2-contact, main:has(.hv2-pgrid-page) + .hv2-contact,
+main:has(.hv2-ab-life) + .hv2-contact { padding-top: 80px; }
 .hv2-pgrid { columns: 4 260px; column-gap: 20px; }
 .hv2-pcard {
   position: relative; display: block; width: 100%; margin: 0 0 20px; padding: 0; overflow: hidden;
@@ -702,3 +703,99 @@ html.dark .hv2-toast svg { color: #4ade80; }
   .hv2-qcard, .hv2-portrait, .hv2-card__shot, .hv2-btn, .hv2-toast { transition: none; }
   .hv2 .rise { transform: none; filter: none; transition: opacity 200ms ease; }
 }
+
+/* ─── About page (/v2/about) ──────────────────────────── */
+.hv2-ab-intro { padding: 168px 0 120px; }
+.hv2-ab-intro .hv2-about__copy { width: 600px; }
+.hv2-ab-intro .hv2-portrait-wrap { flex-direction: column; gap: 20px; height: auto; }
+.hv2-ab-caption { font-size: 15px; color: var(--ink-3); }
+.hv2-ab-name { display: flex; flex-direction: column; gap: 2px; margin-bottom: 28px; }
+.hv2-ab-name b { font-size: 20px; font-weight: 500; }
+.hv2-ab-name span { font-size: 16px; color: var(--ink-3); }
+.hv2-ab-intro h1 { font-size: 60px; }
+.hv2-ab-intro .hv2-lede { font-size: 19px; }
+.hv2-ab-intro .hv2-btn svg { margin-left: 8px; }
+
+.hv2-ab-story { padding: 40px 0 120px; }
+.hv2-ab-story__inner { max-width: 960px; }
+.hv2-ab-story p { font-size: 30px; line-height: 1.45; letter-spacing: -0.02em; color: var(--ink-2); }
+.hv2-ab-story .hv2-ab-story__punch { margin-top: 32px; color: var(--ink); }
+
+.hv2-ab-sec { padding: 120px 0; border-top: 1px solid var(--line); }
+.hv2-ab-head { max-width: 760px; }
+.hv2-ab-sec h3, .hv2-ab-stack h3 { font-size: 22px; font-weight: 500; letter-spacing: -0.01em; }
+
+.hv2-ab-stack { margin-top: 64px; }
+.hv2-ab-stack ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 0; padding: 0; list-style: none; }
+.hv2-ab-stack li {
+  display: flex; align-items: center; gap: 10px; padding: 10px 16px 10px 12px;
+  border: 1px solid var(--line); border-radius: 999px; font-size: 16px; background: var(--surface);
+}
+.hv2-ab-stack img { width: 22px; height: 22px; object-fit: contain; }
+
+.hv2-ab-jobs { margin: 72px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.hv2-ab-jobs > li { border-bottom: 1px solid var(--line); }
+.hv2-ab-job { display: grid; grid-template-columns: 300px 1fr; gap: 48px; padding: 40px 0; }
+.hv2-ab-job__meta h3 { font-size: 28px; font-weight: 400; letter-spacing: -0.02em; }
+.hv2-ab-job__meta p { margin-top: 6px; font-size: 17px; color: var(--ink-2); }
+.hv2-ab-job__meta .hv2-ab-job__date { color: var(--ink-3); font-size: 15px; }
+.hv2-ab-job ul { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.hv2-ab-job ul li { position: relative; padding-left: 20px; font-size: 17px; line-height: 1.6; color: var(--ink-2); }
+.hv2-ab-job ul li::before { content: ""; position: absolute; left: 0; top: 0.75em; width: 8px; height: 1px; background: var(--ink-3); }
+.hv2-ab-job b { font-weight: 500; color: var(--rust); }
+
+.hv2-ab-split { display: grid; grid-template-columns: 1fr 1.4fr; gap: 64px; margin-top: 72px; }
+.hv2-ab-edu ul { display: grid; gap: 12px; margin: 20px 0 0; padding: 0; list-style: none; }
+.hv2-ab-edu li { display: flex; gap: 14px; padding: 20px; border-radius: 8px; background: var(--surface); border: 1px solid var(--line); color: var(--ink-3); font-size: 15px; }
+.hv2-ab-edu li svg { flex: none; margin-top: 2px; color: var(--rust); }
+.hv2-ab-edu b { display: block; margin-bottom: 4px; font-size: 18px; font-weight: 500; color: var(--ink); }
+.hv2-ab-skills .hv2-chips { margin-top: 20px; }
+
+.hv2-ab-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 64px 0 0; padding: 0; list-style: none; }
+.hv2-ab-step { position: relative; height: 100%; padding: 28px; border-radius: 8px; background: var(--surface); border: 1px solid var(--line); }
+.hv2-ab-step__icon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 12px; color: #fff; background: var(--green); }
+.hv2-ab-step__num { position: absolute; top: 28px; right: 28px; font-size: 14px; font-weight: 600; letter-spacing: 0.08em; color: var(--ink-3); }
+.hv2-ab-step h3 { margin-top: 28px; }
+.hv2-ab-step p { margin-top: 8px; font-size: 17px; line-height: 1.55; color: var(--ink-2); }
+
+.hv2-ab-life { padding: 120px 0 40px; border-top: 1px solid var(--line); overflow: hidden; }
+.hv2-ab-strip { margin-top: 56px; overflow: hidden; }
+.hv2-ab-strip__track { display: flex; gap: 16px; width: max-content; animation: hv2-strip 48s linear infinite; }
+.hv2-ab-strip figure { flex: none; width: 300px; height: 380px; margin: 0; overflow: hidden; border-radius: 8px; background: var(--mist); }
+.hv2-ab-strip figure:nth-child(even) { height: 320px; margin-top: 30px; }
+.hv2-ab-strip img { width: 100%; height: 100%; object-fit: cover; }
+@keyframes hv2-strip { to { transform: translateX(calc(-100% / 3 - 16px / 3)); } }
+@media (hover: hover) and (pointer: fine) {
+  .hv2-ab-strip:hover .hv2-ab-strip__track { animation-play-state: paused; }
+}
+
+@media (max-width: 1100px) {
+  .hv2-ab-intro .hv2-about__copy { width: auto; }
+  .hv2-ab-intro h1 { font-size: 48px; }
+  .hv2-ab-job { grid-template-columns: 220px 1fr; gap: 32px; }
+  .hv2-ab-steps { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 760px) {
+  .hv2-ab-intro { padding: 112px 0 64px; }
+  .hv2-ab-intro h1 { font-size: 38px; }
+  .hv2-ab-intro .hv2-lede { font-size: 17px; }
+  .hv2-ab-story { padding: 16px 0 72px; }
+  .hv2-ab-story p { font-size: 22px; }
+  .hv2-ab-sec, .hv2-ab-life { padding: 72px 0; }
+  .hv2-ab-stack { margin-top: 40px; }
+  .hv2-ab-stack li { font-size: 14px; padding: 8px 12px 8px 10px; }
+  .hv2-ab-jobs { margin-top: 48px; }
+  .hv2-ab-job { grid-template-columns: 1fr; gap: 16px; padding: 28px 0; }
+  .hv2-ab-job__meta h3 { font-size: 24px; }
+  .hv2-ab-job ul li { font-size: 15.5px; }
+  .hv2-ab-split { grid-template-columns: 1fr; gap: 48px; margin-top: 48px; }
+  .hv2-ab-steps { grid-template-columns: 1fr; margin-top: 40px; }
+  .hv2-ab-strip { margin-top: 36px; }
+  .hv2-ab-strip figure { width: 200px; height: 260px; }
+  .hv2-ab-strip figure:nth-child(even) { height: 220px; margin-top: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hv2-ab-strip { overflow-x: auto; }
+  .hv2-ab-strip__track { animation: none; }
+}
+html.dark .hv2 .hv2-ab-step__icon { background: #1d4a52; }

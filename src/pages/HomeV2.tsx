@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Copy, Lock, Play, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Lock } from "lucide-react";
 import { projects, reviews, skillChips } from "@/data/home";
 import { projects as projectData } from "@/data/projects";
 import { lockedProjects } from "@/data/lockedProjects";
@@ -23,7 +23,6 @@ const featured = projects.filter((p) => p.featured);
 const ordered = [...featured.filter(isBig), ...featured.filter((p) => !isBig(p))];
 
 /* Placeholder until a 30–60s intro video is recorded: swap the file and title. */
-const INTRO_VIDEO = { src: "/videos/vstate/order-process.mp4", title: "A quick look at how I work" };
 
 /* Playground artwork: a stack of screens, front card in the middle. */
 const STACK = {
@@ -185,51 +184,11 @@ const QuoteDeck = () => {
   );
 };
 
-/* ─── Intro video dialog ──────────────────────────────── */
-
-const VideoDialog = ({ open, onClose }: { open: boolean; onClose: () => void }) => {
-  const ref = useRef<HTMLDialogElement>(null);
-  const videoRef = useRef<HTMLVideoElement>(null);
-
-  useEffect(() => {
-    const d = ref.current;
-    if (!d) return;
-    if (open && !d.open) {
-      d.showModal();
-      videoRef.current?.play().catch(() => {});
-    } else if (!open && d.open) {
-      d.close();
-    }
-    if (!open) videoRef.current?.pause();
-  }, [open]);
-
-  return (
-    <dialog
-      ref={ref}
-      className="hv2-dialog"
-      aria-label={INTRO_VIDEO.title}
-      onClose={onClose}
-      onClick={(e) => e.target === e.currentTarget && onClose()}
-    >
-      <div className="hv2-player">
-        <header>
-          <h3>{INTRO_VIDEO.title}</h3>
-          <button type="button" onClick={onClose} aria-label="Close video">
-            <X size={20} />
-          </button>
-        </header>
-        <video ref={videoRef} src={INTRO_VIDEO.src} controls playsInline preload="none" />
-      </div>
-    </dialog>
-  );
-};
-
 /* ─── Page ────────────────────────────────────────────── */
 
 const HomeV2 = () => {
   const reduced = useReducedMotion();
   const { hash } = useLocation();
-  const [videoOpen, setVideoOpen] = useState(false);
 
   // Links like /v2#work arrive from other pages: scroll to the section, else start at the top.
   useEffect(() => {
@@ -287,7 +246,7 @@ const HomeV2 = () => {
             </p>
             <div className="hv2-actions">
               <a href="#work" className="hv2-btn">See selected work</a>
-              <Link to="/about" className="hv2-btn hv2-btn--light">More about me</Link>
+              <Link to="/v2/about" className="hv2-btn hv2-btn--light">More about me</Link>
             </div>
           </Rise>
         </div>
@@ -331,36 +290,6 @@ const HomeV2 = () => {
               ))}
             </div>
           </div>
-        </section>
-
-        {/* About */}
-        <section className="hv2-about" aria-labelledby="hv2-about-title">
-          <div className="hv2-wrap hv2-about__inner">
-            <Rise className="hv2-about__copy">
-              <h2 id="hv2-about-title" className="hv2-h2">
-                You've seen the work. Here's the designer behind it.
-              </h2>
-              <p className="hv2-lede">
-                Five years of B2B SaaS, compliance and supply-chain products: mapping the whole system first, then making each
-                screen do one job well.
-              </p>
-              <div className="hv2-actions">
-                <Link to="/about" className="hv2-btn">About me</Link>
-                <button type="button" className="hv2-btn hv2-btn--light" onClick={() => setVideoOpen(true)}>
-                  Play video
-                </button>
-              </div>
-            </Rise>
-            <div className="hv2-portrait-wrap">
-              <button type="button" className="hv2-portrait" onClick={() => setVideoOpen(true)} aria-label={`Play video: ${INTRO_VIDEO.title}`}>
-                <img src="/lovable-uploads/sanket-portrait.jpg" alt="" loading="lazy" />
-                <span className="hv2-play-icon" aria-hidden>
-                  <Play size={26} fill="currentColor" />
-                </span>
-              </button>
-            </div>
-          </div>
-          <VideoDialog open={videoOpen} onClose={() => setVideoOpen(false)} />
         </section>
 
         {/* Manifesto */}
