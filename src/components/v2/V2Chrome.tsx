@@ -79,26 +79,84 @@ const inPage = (id: string) => (e: React.MouseEvent<HTMLAnchorElement>) => {
   if (scrollToSection(id)) e.preventDefault();
 };
 
+/* Three offset lines (Jam "menu", MIT) that turn into a cross when the menu is open. */
+const MenuIcon = () => (
+  <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden>
+    <path
+      fill="currentColor"
+      d="M6 7h5a1 1 0 0 1 0 2H6a1 1 0 0 1 0-2Zm7 8h5a1 1 0 0 1 0 2h-5a1 1 0 0 1 0-2Zm-7-4h12a1 1 0 0 1 0 2H6a1 1 0 0 1 0-2Z"
+    />
+  </svg>
+);
+
 export const V2Nav = () => {
   const { pathname } = useLocation();
   const onHome = pathname === "/v2";
   const onPlay = pathname.startsWith("/v2/playground");
   const onAbout = pathname.startsWith("/v2/about");
+  const [open, setOpen] = useState(false);
+  const navRef = useRef<HTMLElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+
+  // A closed panel stays out of the tab order (React 18 doesn't pass `inert` through).
+  useEffect(() => {
+    panelRef.current?.toggleAttribute("inert", !open);
+  }, [open]);
+
+  // Close on navigation, on Escape, and on a tap outside the nav.
+  useEffect(() => setOpen(false), [pathname]);
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    const onDown = (e: PointerEvent) => {
+      if (navRef.current && !navRef.current.contains(e.target as Node)) setOpen(false);
+    };
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onDown);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onDown);
+    };
+  }, [open]);
+
+  const close = () => setOpen(false);
+  const links = (
+    <>
+      <li><Link to="/v2" className={onHome ? "is-active" : ""} aria-current={onHome ? "page" : undefined} onClick={(e) => { close(); toTop(e); }}>Home</Link></li>
+      <li><Link to="/v2#work" onClick={(e) => { close(); inPage("work")(e); }}>Work</Link></li>
+      <li><Link to="/v2/playground" className={onPlay ? "is-active" : ""} aria-current={onPlay ? "page" : undefined} onClick={close}>Playground</Link></li>
+      <li><Link to="/v2/about" className={onAbout ? "is-active" : ""} aria-current={onAbout ? "page" : undefined} onClick={close}>About</Link></li>
+      <li><a href={RESUME} target="_blank" rel="noopener noreferrer" onClick={close}>Resume</a></li>
+    </>
+  );
 
   return (
-    <nav className="hv2-nav" aria-label="Main">
-      <Link to="/v2" className="hv2-logo" aria-label="Sanket Donekar, home" onClick={toTop}>
+    <nav ref={navRef} className="hv2-nav" data-open={open} aria-label="Main">
+      <Link to="/v2" className="hv2-logo" aria-label="Sanket Donekar, home" onClick={(e) => { close(); toTop(e); }}>
         Sanket<b>.</b>
       </Link>
-      <ul>
-        <li><Link to="/v2" className={onHome ? "is-active" : ""} onClick={toTop}>Home</Link></li>
-        <li><Link to="/v2#work" onClick={inPage("work")}>Work</Link></li>
-        <li><Link to="/v2/playground" className={onPlay ? "is-active" : ""}>Playground</Link></li>
-        <li><Link to="/v2/about" className={onAbout ? "is-active" : ""}>About</Link></li>
-        <li><a href={RESUME} target="_blank" rel="noopener noreferrer">Resume</a></li>
-      </ul>
+      <ul className="hv2-nav__links">{links}</ul>
       <div className="hv2-nav__end">
-        <Link to="/v2#contact" className="hv2-nav__cta" onClick={inPage("contact")}>Let's talk</Link>
+        <Link to="/v2#contact" className="hv2-nav__cta" onClick={(e) => { close(); inPage("contact")(e); }}>Let's talk</Link>
+        <button
+          type="button"
+          className="hv2-nav__menu"
+          aria-label={open ? "Close navigation menu" : "Open navigation menu"}
+          aria-expanded={open}
+          aria-controls="hv2-mobile-nav"
+          onClick={() => setOpen((o) => !o)}
+        >
+          {open ? <X size={24} strokeWidth={1.75} /> : <MenuIcon />}
+        </button>
+      </div>
+      <div ref={panelRef} id="hv2-mobile-nav" className="hv2-nav__panel" aria-hidden={!open}>
+        <div className="hv2-nav__panel-inner">
+          <ul>{links}</ul>
+          <div className="hv2-nav__contact">
+            <p>Prefer email? Copy it here.</p>
+            <EmailBar />
+          </div>
+        </div>
       </div>
     </nav>
   );

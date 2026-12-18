@@ -110,6 +110,9 @@
 }
 .hv2-nav__cta:active { transform: scale(0.97); }
 
+/* Mobile menu: the pill grows into a card that lists the pages and the email bar. Hidden on wider screens. */
+.hv2-nav__menu, .hv2-nav__panel { display: none; }
+
 /* ─── Hero ────────────────────────────────────────────── */
 .hv2-hero { overflow: hidden; }
 .hv2-art {
@@ -716,8 +719,64 @@ html.dark .hv2-toast svg { color: #4ade80; }
 
 /* ─── Phone ───────────────────────────────────────────── */
 @media (max-width: 760px) {
-  .hv2-nav { height: 60px; padding-left: 20px; }
-  .hv2-nav ul { display: none; }
+  .hv2-nav {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: 46px auto; align-items: center; column-gap: 8px;
+    width: calc(100% - 32px); max-width: 420px; height: auto; min-height: 60px; padding: 6px 6px 6px 20px; border-radius: 30px;
+    border: 2px solid #fff; background: linear-gradient(180deg, #fff 0%, #f1f1f1 100%);
+    box-shadow: inset 0 8px 10px rgba(255, 255, 255, 0.22), 0 18px 22px rgba(126, 126, 126, 0.19);
+  }
+  .hv2-nav__links { display: none !important; }
+  .hv2-nav__end { gap: 4px; }
+  .hv2-nav__menu {
+    position: relative; display: grid; place-items: center; width: 44px; height: 44px; padding: 0;
+    color: var(--ink); background: transparent; border: 0; border-radius: 50%; cursor: pointer; touch-action: manipulation;
+    transition: transform 160ms var(--ease-out);
+  }
+  .hv2-nav__menu::before { content: ""; position: absolute; inset: -4px; } /* larger tap target */
+  .hv2-nav__menu:active { transform: scale(0.92); }
+  .hv2-nav__menu:focus-visible { outline: 2px solid var(--rust); outline-offset: 2px; }
+  .hv2-nav__menu svg { animation: hv2-icon-in 200ms var(--ease-out); }
+  @keyframes hv2-icon-in { from { opacity: 0; transform: rotate(-45deg) scale(0.7); } }
+
+  /* Height opens with a 0fr to 1fr grid row, so it animates to the content's own size. */
+  .hv2-nav__panel {
+    display: grid; grid-column: 1 / -1; grid-template-rows: 0fr; opacity: 0;
+    transition: grid-template-rows 280ms var(--ease-out), opacity 200ms ease;
+  }
+  .hv2-nav[data-open="true"] .hv2-nav__panel { grid-template-rows: 1fr; opacity: 1; }
+  .hv2-nav__panel-inner { min-height: 0; overflow: hidden; padding-right: 14px; }
+  .hv2-nav__panel ul { display: flex; flex-direction: column; align-items: stretch; gap: 4px; margin: 0; padding: 14px 0 8px; list-style: none; }
+  .hv2-nav__panel ul a {
+    position: relative; display: flex; align-items: center; min-height: 52px; padding: 12px 0 12px 14px;
+    font-size: 18px; font-weight: 500; line-height: 24px; color: var(--ink); background: none; border-radius: 0;
+  }
+  .hv2-nav__panel ul a.is-active { background: none; }
+  .hv2-nav__panel ul a.is-active::before {
+    content: ""; position: absolute; left: 0; top: 50%; width: 2px; height: 22px; transform: translateY(-50%); background: var(--rust);
+  }
+  .hv2-nav__panel ul a:focus-visible { outline: 2px solid var(--rust); outline-offset: 2px; border-radius: 6px; }
+  .hv2-nav__panel ul li {
+    opacity: 0; transform: translateY(-6px);
+    transition: opacity 200ms ease, transform 260ms var(--ease-out);
+  }
+  .hv2-nav[data-open="true"] .hv2-nav__panel ul li { opacity: 1; transform: none; }
+  .hv2-nav[data-open="true"] .hv2-nav__panel ul li:nth-child(2) { transition-delay: 30ms; }
+  .hv2-nav[data-open="true"] .hv2-nav__panel ul li:nth-child(3) { transition-delay: 60ms; }
+  .hv2-nav[data-open="true"] .hv2-nav__panel ul li:nth-child(4) { transition-delay: 90ms; }
+  .hv2-nav[data-open="true"] .hv2-nav__panel ul li:nth-child(5) { transition-delay: 120ms; }
+  .hv2-nav__contact { display: flex; flex-direction: column; gap: 14px; padding: 18px 0 22px; border-top: 1px solid var(--line); text-align: center; }
+  .hv2-nav__contact p { font-size: 17px; line-height: 1.3; letter-spacing: -0.01em; color: var(--ink); }
+  .hv2-nav__contact .hv2-email, .hv2-nav__contact .hv2-email__bar { width: 100%; }
+  .hv2-nav__contact .hv2-email__bar { justify-content: space-between; padding: 6px 6px 6px 22px; box-shadow: 0 7px 12px -6px rgba(10, 40, 46, 0.45); }
+  .hv2-nav__contact .hv2-email__addr { font-size: 13px; white-space: nowrap; }
+  .hv2-nav__contact .hv2-email__label { font-size: 10px; }
+  .hv2-nav__contact .hv2-email__text { padding-block: 6px; }
+  .hv2-nav__contact .hv2-copy { width: 44px; height: 44px; flex: none; }
+  .hv2-nav__contact .hv2-copy svg { width: 18px; height: 18px; }
+  @media (prefers-reduced-motion: reduce) {
+    .hv2-nav__panel, .hv2-nav__panel ul li, .hv2-nav__menu { transition: none; }
+    .hv2-nav__menu svg { animation: none; }
+  }
   .hv2-nav__cta { height: 44px; padding: 0 18px; }
   .hv2-nav .theme-toggle { width: 40px; height: 40px; }
   .hv2-page-head { padding: 120px 0 32px; }
