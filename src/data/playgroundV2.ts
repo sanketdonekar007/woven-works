@@ -77,6 +77,11 @@ const IV = "/playground/indovance";
 const GE = "/playground/gradient-eye";
 const TB = "/playground/travel";
 const TB_PROTO = "https://www.figma.com/proto/kNafPac6hC64oz8k7HV5Js/Travel-Booking-App";
+const GH = "/playground/ghitha";
+const GH_PROTO = "https://www.figma.com/proto/FL6LfrggZfo1o1Xp34cvtB/Ghitha";
+const AV = "/playground/avinya";
+const AV_PROTO = "https://www.figma.com/proto/BFvCXzARjWgJ5W8E1VUn2q/New-Design-Avinya";
+const SC = "/playground/softc";
 
 const projects: ProjectItem[] = [
   {
@@ -436,6 +441,146 @@ const projects: ProjectItem[] = [
       },
     ],
   },
+  {
+    type: "project",
+    id: "ghitha",
+    eyebrow: "Website redesign",
+    meta: {
+      title: "Ghitha, a new homepage in three directions",
+      subtitle: "A food and agriculture holding company, told through its businesses.",
+      intro:
+        "Ghitha Holding is an investment holding company in Abu Dhabi and a subsidiary of International Holding Company. Its companies work across dairy, poultry, fish, agriculture, food commodities, edible oils, trading and distribution. The new design takes the homepage three ways, each opening on the business lines before the company story, services, partners and news.",
+      type: "Corporate website, homepage directions",
+      industry: "Food and agriculture",
+      platforms: "Desktop 1920",
+      accentColor: "#c9a227",
+      links: [{ text: "See the current site", url: "https://ghitha.com/" }],
+    },
+    cover: img(`${GH}/cover.webp`),
+    coverRatio: 16 / 9,
+    interactive: {
+      note: "Click through each direction as a Figma prototype. The pages are long, so scroll inside the frame.",
+      flows: [
+        { label: "Direction one", kind: "figma", url: `${GH_PROTO}?node-id=360-96&starting-point-node-id=360%3A96`, device: "desktop", fitWidth: true },
+        { label: "Direction two", kind: "figma", url: `${GH_PROTO}?node-id=155-1140&starting-point-node-id=155%3A1140`, device: "desktop", fitWidth: true },
+        { label: "Direction three", kind: "figma", url: `${GH_PROTO}?node-id=451-11626&starting-point-node-id=451%3A11626`, device: "desktop", fitWidth: true },
+      ],
+    },
+    chapters: [
+      {
+        title: "Direction one, a slider for each business",
+        note: "A full-screen hero cycles through the business lines under a curved, numbered control. Below it: the company story, services in an expanding card, partners, and news.",
+        layout: "tall",
+        media: [img(`${GH}/dir1.webp`, "Direction one, full homepage.")],
+      },
+      {
+        title: "Direction two, five businesses at once",
+        note: "The hero splits into five panels, Agriculture, Fish, Dairy, Food Commodities and Trading, so every line of business is visible on arrival. The rest of the page sits on darker photography.",
+        layout: "tall",
+        media: [img(`${GH}/dir2.webp`, "Direction two, full homepage.")],
+      },
+      {
+        title: "Direction three, light and editorial",
+        note: "A lighter page with a short headline on aerial farmland, a row of key figures under the company introduction, and services and news set as cards.",
+        layout: "tall",
+        media: [img(`${GH}/dir3.webp`, "Direction three, full homepage.")],
+      },
+      {
+        title: "Hero slides",
+        note: "Each business gets its own full-width slide, written as one line about what it does.",
+        media: [img(`${GH}/hero-agri.webp`, "Agriculture."), img(`${GH}/hero-dairy.webp`, "Dairy."), img(`${GH}/hero-2.webp`)],
+      },
+    ],
+  },
+  {
+    type: "project",
+    id: "avinya",
+    eyebrow: "Website design",
+    meta: {
+      title: "Avinya Global Technology, website",
+      subtitle: "Products, services and industries for a digital transformation company.",
+      intro:
+        "Avinya helps organisations build, modernise and scale digital ecosystems through AI-powered solutions, cloud technologies, enterprise accelerators and product engineering. The site leads with its own products, then guides visitors to the right service with three short questions, and backs it up with case studies, client stories and pages for each service, product and industry.",
+      type: "Corporate website",
+      industry: "Technology services",
+      platforms: "Desktop 1440 and mobile",
+      accentColor: "#0b1f4d",
+      links: [{ text: "Visit avinyaglobaltech.com", url: "https://avinyaglobaltech.com/" }],
+    },
+    cover: img(`${AV}/cover.webp`),
+    coverRatio: 16 / 10,
+    coverFocus: "50% 0%",
+    interactive: {
+      note: "The homepage as a Figma prototype: open the products in the hero, answer the three questions, and scroll the services. The page is long, so scroll inside the frame.",
+      flows: [
+        { label: "Homepage", kind: "figma", url: `${AV_PROTO}?node-id=621-10702&starting-point-node-id=621%3A10702`, device: "desktop", fitWidth: true },
+      ],
+    },
+    chapters: [
+      {
+        title: "A product-led homepage",
+        note: "The hero is an accordion of Avinya's products, one open at a time. Three questions, about the product's stage, the business need and any requirements, point visitors to a service, followed by services, AI capabilities, process, case studies and industries.",
+        layout: "tall",
+        media: [img(`${AV}/home.webp`, "The homepage, desktop.")],
+      },
+      {
+        title: "One template for every service",
+        note: "Each service page opens with a dark hero, lists what's included, sets out principles and a step-by-step framework, then shows industry use cases before the call to action.",
+        layout: "tall",
+        media: [img(`${AV}/service.webp`, "Cloud Solutions.")],
+      },
+      {
+        title: "Product and industry pages",
+        note: "Product pages explain the platform module by module, map the journey from data in to insight out, and close with FAQs. Industry pages set out what Avinya builds for that sector.",
+        media: [img(`${AV}/product.webp`, "Data & Business Intelligence Platform."), img(`${AV}/industries.webp`, "Financial Software Development.")],
+      },
+      {
+        title: "On a phone",
+        note: "The product hero becomes a swipeable card, the three questions stack, and services and client stories move into carousels.",
+        layout: "phones",
+        media: [img(`${AV}/m-1.webp`), img(`${AV}/m-2.webp`), img(`${AV}/m-3.webp`)],
+      },
+    ],
+  },
+  {
+    type: "project",
+    id: "softc",
+    eyebrow: "Website",
+    meta: {
+      title: "SOFTC, business first, technology that delivers",
+      subtitle: "A business and technology consultancy: we advise, we transform, we implement.",
+      intro:
+        "SOFTC helps organisations transform operations, modernise technology and create measurable business change through strategy, consulting and implementation. The site is organised the way the firm works: six practices, a six-step approach from Understand to Improve, four industries, and case studies that each end in an outcome.",
+      type: "Corporate website",
+      industry: "Business and technology consulting",
+      platforms: "Desktop and mobile",
+      accentColor: "#d71920",
+    },
+    primary: { text: "Visit softc.com", href: "https://softc.com/" },
+    cover: img(`${SC}/cover.webp`),
+    coverRatio: 16 / 10,
+    coverFocus: "50% 0%",
+    chapters: [
+      {
+        title: "The homepage",
+        note: "A hero slider sets out the offer, from business challenge to measurable change. Then the philosophy, the six practices, the approach in six steps, industries, outcomes, case studies and client logos.",
+        layout: "tall",
+        media: [img(`${SC}/home.webp`, "softc.com, desktop.")],
+      },
+      {
+        title: "Case studies that end in a number",
+        note: "Every case study follows one template: client and sector, the challenge, the approach, the outcome, and the practices that did the work. Here, sales order to purchase order automation for a Gulf distributor, with 80% fewer errors.",
+        layout: "tall",
+        media: [img(`${SC}/case-study.webp`, "Sales order to purchase order automation.")],
+      },
+      {
+        title: "Industry pages",
+        note: "Each industry page names the sector's common challenges, then groups how SOFTC helps into six areas. Food and Agri covers everything from yield prediction and traceability to procurement and ERP.",
+        layout: "tall",
+        media: [img(`${SC}/industry.webp`, "Food & Agri.")],
+      },
+    ],
+  },
 ];
 
 const films: FilmItem[] = aiExperiments
@@ -452,6 +597,9 @@ const films: FilmItem[] = aiExperiments
   }));
 
 /* Mixed so the columns alternate between projects and films. */
-export const playItems: PlayItem[] = [films[0], projects[0], films[1], projects[5], films[2], projects[1], films[3], projects[4], films[4], projects[2], projects[6], projects[3], films[5]].filter(
+export const playItems: PlayItem[] = [
+  films[0], projects[0], films[1], projects[5], films[2], projects[1], films[3], projects[8], projects[4], films[4],
+  projects[7], projects[2], projects[6], projects[9], projects[3], films[5],
+].filter(
   Boolean
 ) as PlayItem[];
