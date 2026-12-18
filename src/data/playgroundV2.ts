@@ -75,6 +75,8 @@ const FN = "/finance";
 const LU = "/lovable-uploads";
 const IV = "/playground/indovance";
 const GE = "/playground/gradient-eye";
+const TB = "/playground/travel";
+const TB_PROTO = "https://www.figma.com/proto/kNafPac6hC64oz8k7HV5Js/Travel-Booking-App";
 
 const projects: ProjectItem[] = [
   {
@@ -368,6 +370,72 @@ const projects: ProjectItem[] = [
       },
     ],
   },
+  {
+    type: "project",
+    id: "travel-booking",
+    eyebrow: "App concept",
+    meta: {
+      title: "Travel Booking App, hotels, flights and cabs in one place",
+      subtitle: "One app to search, compare and book a trip, built around a single home screen.",
+      intro:
+        "Travellers jump between apps to compare flights, hotels and cabs, and most of those apps show everything at once. This concept puts the four categories behind one home screen, keeps each booking form short, and lets the details of a trip sit on one page that ends in a swipe to book.",
+      type: "Mobile app concept",
+      industry: "Travel",
+      platforms: "iOS, 393 × 852",
+      accentColor: "#2741ff",
+    },
+    cover: img(`${TB}/cover.webp`),
+    coverRatio: 4 / 3,
+    interactive: {
+      note: "Tap through it: categories slide in from the right, Filter rises as a sheet, the trip type pill slides between options, the swap button turns, and the trip page ends in a swipe to book.",
+      flows: [
+        { label: "Browse from home", kind: "figma", url: `${TB_PROTO}?node-id=1-144&starting-point-node-id=1%3A144`, device: "mobile" },
+        { label: "Search a flight", kind: "figma", url: `${TB_PROTO}?node-id=1-473&starting-point-node-id=1%3A473`, device: "mobile" },
+        { label: "Swipe to book", kind: "figma", url: `${TB_PROTO}?node-id=1-367&starting-point-node-id=1%3A367`, device: "mobile" },
+      ],
+    },
+    chapters: [
+      {
+        title: "The problem",
+        note: "Booking a trip means comparing flights, hotels and cabs across several apps, each showing too much at once. None of the three apps compared offered a personalised experience or a clean, simple interface.",
+        media: [img(`${TB}/problem.webp`), img(`${TB}/research.webp`, "Skyscanner, MakeMyTrip and Booking.com, compared feature by feature.")],
+      },
+      {
+        title: "Who it's for",
+        note: "Two personas from the research: a budget-conscious student who backpacks with friends, and a young professional who travels for work and short breaks. Both lose time comparing across apps and want prices without hidden charges.",
+        media: [img(`${TB}/persona.webp`)],
+      },
+      {
+        title: "Structure and sketches",
+        note: "Home branches into Hotel, Flight, Travel and Cabs, with one shared filter. Paper sketches settled the layout of each screen before any UI.",
+        media: [img(`${TB}/ia.webp`, "Information architecture and user flow."), img(`${TB}/lofi.webp`, "Low-fidelity sketches.")],
+      },
+      {
+        title: "Key screens",
+        note: "Home, the four booking forms, the shared filter and the trip page. The bottom bar stays in place as each screen scrolls.",
+        layout: "phones",
+        media: [
+          img(`${TB}/s-home.webp`, "Home"),
+          img(`${TB}/s-hotel.webp`, "Hotel"),
+          img(`${TB}/s-flight.webp`, "Flight"),
+          img(`${TB}/s-cab.webp`, "Cab"),
+          img(`${TB}/s-travel.webp`, "Travel"),
+          img(`${TB}/s-filter.webp`, "Filter"),
+          img(`${TB}/s-detail.webp`, "Trip details"),
+        ],
+      },
+      {
+        title: "Motion and micro-interactions",
+        note: "Every state change is animated rather than cut. Filter chips and category tiles respond in under 0.2s, the trip type pill slides between options, the swap button turns half a circle, and swipe to book drags, checks and settles in three visible steps.",
+        media: [img(`${TB}/interactions.webp`, "The interactive components and their states.")],
+      },
+      {
+        title: "Style guide",
+        note: "One primary blue (#2741FF) with a grey secondary, Poppins in four weights on a seven-step type scale, line icons for actions and 3D icons for the categories.",
+        media: [img(`${TB}/style.webp`)],
+      },
+    ],
+  },
 ];
 
 const films: FilmItem[] = aiExperiments
@@ -384,6 +452,6 @@ const films: FilmItem[] = aiExperiments
   }));
 
 /* Mixed so the columns alternate between projects and films. */
-export const playItems: PlayItem[] = [films[0], projects[0], films[1], projects[5], films[2], projects[1], films[3], projects[4], films[4], projects[2], projects[3], films[5]].filter(
+export const playItems: PlayItem[] = [films[0], projects[0], films[1], projects[5], films[2], projects[1], films[3], projects[4], films[4], projects[2], projects[6], projects[3], films[5]].filter(
   Boolean
 ) as PlayItem[];
