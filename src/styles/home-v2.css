@@ -440,7 +440,9 @@
 .hv2 .rise.is-in { transform: none; filter: blur(0); }
 
 /* ─── Playground wall ─────────────────────────────────── */
-.hv2-pgrid-page { padding: 104px 20px 80px; }
+.hv2-pgrid-page { padding: 104px 20px 40px; }
+/* The wall already ends with breathing room: a shorter lead-in to the contact block. */
+.hv2-pgrid-page + .hv2-contact, main:has(.hv2-pgrid-page) + .hv2-contact { padding-top: 80px; }
 .hv2-pgrid { columns: 4 260px; column-gap: 20px; }
 .hv2-pcard {
   position: relative; display: block; width: 100%; margin: 0 0 20px; padding: 0; overflow: hidden;

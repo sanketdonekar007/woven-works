@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Play, Plus, X } from "lucide-react";
-import { V2Footer, V2Nav } from "@/components/v2/V2Chrome";
+import { V2Contact, V2Footer, V2Nav } from "@/components/v2/V2Chrome";
 import { playItems, type FilmItem, type Media, type PlayItem, type ProjectItem } from "@/data/playgroundV2";
 import { projects as projectData } from "@/data/projects";
 import { useReducedMotion } from "@/components/home/shared";
@@ -311,6 +311,7 @@ const PlaygroundV2 = () => {
         </section>
       </main>
 
+      <V2Contact />
       <V2Footer />
 
       <Preview item={open === null ? null : playItems[open]} onClose={() => setOpen(null)} onStep={step} />

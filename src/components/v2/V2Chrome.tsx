@@ -1,4 +1,7 @@
+import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
+import { ArrowUpRight, Check, Copy } from "lucide-react";
+import { Rise } from "@/components/home/shared";
 import { ThemeToggle } from "@/components/ThemeToggle";
 
 /* Nav and footer shared by the v2 pages. */
@@ -44,4 +47,66 @@ export const V2Footer = () => (
       </span>
     </div>
   </footer>
+);
+
+/* ─── Copy-email bar ──────────────────────────────────── */
+
+const EmailBar = () => {
+  const [copied, setCopied] = useState(false);
+  useEffect(() => {
+    if (!copied) return;
+    const t = window.setTimeout(() => setCopied(false), 2200);
+    return () => window.clearTimeout(t);
+  }, [copied]);
+
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(EMAIL);
+      setCopied(true);
+    } catch {
+      window.location.href = `mailto:${EMAIL}`;
+    }
+  };
+
+  return (
+    <div className="hv2-email">
+      <div className="hv2-email__bar">
+        <span className="hv2-glow hv2-glow--a" aria-hidden />
+        <span className="hv2-glow hv2-glow--b" aria-hidden />
+        <span className="hv2-glow hv2-glow--c" aria-hidden />
+        <span className="hv2-glow hv2-glow--d" aria-hidden />
+        <span className="hv2-email__text">
+          <span className="hv2-email__label">Copy email</span>
+          <span className="hv2-email__addr">{EMAIL}</span>
+        </span>
+        <button type="button" className="hv2-copy" onClick={copy} aria-label="Copy email address">
+          {copied ? <Check size={26} /> : <Copy size={24} />}
+        </button>
+      </div>
+      <div className="hv2-toast" data-show={copied} role="status">
+        <Check size={16} /> Email copied. Talk soon!
+      </div>
+    </div>
+  );
+};
+
+/* Closing contact block, as in the reference: shared by every v2 page. */
+export const V2Contact = () => (
+  <section id="contact" className="hv2-contact" aria-labelledby="hv2-contact-title">
+    <Rise className="hv2-contact__card">
+      <div>
+        <h2 id="hv2-contact-title">Looking for a designer who brings clarity to complex products?</h2>
+        <p className="hv2-lede">Open to senior UX and product design roles. Drop me an email and let's talk.</p>
+      </div>
+      <EmailBar />
+      <div className="hv2-socials">
+        <a className="hv2-btn hv2-btn--light hv2-btn--sm" href={LINKEDIN} target="_blank" rel="noopener noreferrer">
+          LinkedIn <ArrowUpRight size={16} />
+        </a>
+        <a className="hv2-btn hv2-btn--light hv2-btn--sm" href={DRIBBBLE} target="_blank" rel="noopener noreferrer">
+          Dribbble <ArrowUpRight size={16} />
+        </a>
+      </div>
+    </Rise>
+  </section>
 );
