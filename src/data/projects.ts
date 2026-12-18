@@ -1196,7 +1196,7 @@ export const projects: Record<string, ProjectData> = {
         type: "Product Design · Mobile App",
         accentColor: "#1A8CFF",
         links: [
-            { text: "Figma prototype", url: "https://www.figma.com/proto/DUA2LDGEHCEuzafxOObmk0/Talentaxis-New?node-id=18057-289&starting-point-node-id=18057-289" },
+            { text: "Figma prototype", url: "https://www.figma.com/proto/DUA2LDGEHCEuzafxOObmk0/Talentaxis-New?node-id=18442-5953&page-id=18442%3A2108&starting-point-node-id=18442%3A5953&scaling=min-zoom&content-scaling=fixed&show-proto-sidebar=1" },
             { text: "", url: "" },
         ],
     },
