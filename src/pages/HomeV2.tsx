@@ -326,6 +326,7 @@ const HomeV2 = () => {
         {/* Manifesto */}
         <section aria-labelledby="hv2-manifesto-title">
           <div className="hv2-manifesto__panel">
+            <img className="hv2-manifesto__art" src="/v2/manifesto-garden.webp" alt="" loading="lazy" decoding="async" draggable={false} />
             <Rise className="hv2-manifesto__card">
               <h2 id="hv2-manifesto-title">
                 <span>Systems first.</span>
