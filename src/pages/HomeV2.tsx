@@ -1,13 +1,13 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Lock } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Lock, Play } from "lucide-react";
 import { projects, reviews, skillChips } from "@/data/home";
 import { projects as projectData } from "@/data/projects";
 import { lockedProjects } from "@/data/lockedProjects";
 import { PasswordProtectedProject } from "@/components/PasswordProtectedProject";
 import { HeroRotatingWord } from "@/components/home/HeroRotatingWord";
 import { Rise, useMediaQuery, useReducedMotion } from "@/components/home/shared";
-import { V2Contact, V2Nav, RESUME, caseHref } from "@/components/v2/V2Chrome";
+import { INTRO_VIDEO, IntroVideoDialog, V2Contact, V2Nav, RESUME, caseHref } from "@/components/v2/V2Chrome";
 import "@/styles/home-v2.css";
 
 /* Preview of the light home page at /v2. Content is reused from the current
@@ -189,6 +189,7 @@ const QuoteDeck = () => {
 const HomeV2 = () => {
   const reduced = useReducedMotion();
   const { hash } = useLocation();
+  const [videoOpen, setVideoOpen] = useState(false);
 
   // Links like /v2#work arrive from other pages: scroll to the section, else start at the top.
   useEffect(() => {
@@ -290,6 +291,36 @@ const HomeV2 = () => {
               ))}
             </div>
           </div>
+        </section>
+
+        {/* About */}
+        <section className="hv2-about" aria-labelledby="hv2-about-title">
+          <div className="hv2-wrap hv2-about__inner">
+            <Rise className="hv2-about__copy">
+              <h2 id="hv2-about-title" className="hv2-h2">
+                You've seen the work. Here's the designer behind it.
+              </h2>
+              <p className="hv2-lede">
+                Five years of B2B SaaS, compliance and supply-chain products: mapping the whole system first, then making each
+                screen do one job well.
+              </p>
+              <div className="hv2-actions">
+                <Link to="/v2/about" className="hv2-btn">About me</Link>
+                <button type="button" className="hv2-btn hv2-btn--light" onClick={() => setVideoOpen(true)}>
+                  Play video
+                </button>
+              </div>
+            </Rise>
+            <div className="hv2-portrait-wrap">
+              <button type="button" className="hv2-portrait" onClick={() => setVideoOpen(true)} aria-label={`Play video: ${INTRO_VIDEO.title}`}>
+                <img src="/lovable-uploads/sanket-portrait.jpg" alt="" loading="lazy" />
+                <span className="hv2-play-icon" aria-hidden>
+                  <Play size={26} fill="currentColor" />
+                </span>
+              </button>
+            </div>
+          </div>
+          <IntroVideoDialog open={videoOpen} onClose={() => setVideoOpen(false)} />
         </section>
 
         {/* Manifesto */}

@@ -1,6 +1,6 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { ArrowUpRight, Check, Copy } from "lucide-react";
+import { ArrowUpRight, Check, Copy, X } from "lucide-react";
 import { Rise } from "@/components/home/shared";
 import { projects } from "@/data/projects";
 import { ThemeToggle } from "@/components/ThemeToggle";
@@ -19,6 +19,46 @@ export const hasV2CaseStudy = (slug: string) => {
 export const caseHref = (slug: string) => (hasV2CaseStudy(slug) ? `/v2/projects/${slug}` : `/projects/${slug}`);
 
 export const DRIBBBLE = "https://dribbble.com/sanket_works";
+
+/* Placeholder until a 30–60s intro video is recorded: swap the file and title. */
+export const INTRO_VIDEO = { src: "/videos/vstate/order-process.mp4", title: "A quick look at how I work" };
+
+export const IntroVideoDialog = ({ open, onClose }: { open: boolean; onClose: () => void }) => {
+  const ref = useRef<HTMLDialogElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const d = ref.current;
+    if (!d) return;
+    if (open && !d.open) {
+      d.showModal();
+      videoRef.current?.play().catch(() => {});
+    } else if (!open && d.open) {
+      d.close();
+    }
+    if (!open) videoRef.current?.pause();
+  }, [open]);
+
+  return (
+    <dialog
+      ref={ref}
+      className="hv2-dialog"
+      aria-label={INTRO_VIDEO.title}
+      onClose={onClose}
+      onClick={(e) => e.target === e.currentTarget && onClose()}
+    >
+      <div className="hv2-player">
+        <header>
+          <h3>{INTRO_VIDEO.title}</h3>
+          <button type="button" onClick={onClose} aria-label="Close video">
+            <X size={20} />
+          </button>
+        </header>
+        <video ref={videoRef} src={INTRO_VIDEO.src} controls playsInline preload="none" />
+      </div>
+    </dialog>
+  );
+};
 
 export const V2Nav = () => {
   const { pathname } = useLocation();

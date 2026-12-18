@@ -1,14 +1,13 @@
-import { useEffect, useRef, useState } from "react";
-import { Crosshair, Download, FlaskConical, Map as MapIcon, PenTool, Play, X } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Crosshair, Download, FlaskConical, Map as MapIcon, PenTool, Play } from "lucide-react";
 import { Rise } from "@/components/home/shared";
-import { V2Contact, V2Nav, LINKEDIN, RESUME } from "@/components/v2/V2Chrome";
+import { INTRO_VIDEO, IntroVideoDialog, V2Contact, V2Nav, LINKEDIN, RESUME } from "@/components/v2/V2Chrome";
 import { experience, photos, tools } from "@/data/about";
 import "@/styles/home-v2.css";
 
 /* v2 about, in the reference's structure: polaroid intro, experience with
    tool stack, four process cards, life outside work, then contact. */
 
-const INTRO_VIDEO = { src: "/videos/vstate/order-process.mp4", title: "A quick look at how I work" };
 
 const process = [
   {
@@ -38,43 +37,6 @@ const LinkedInIcon = () => (
     <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z" />
   </svg>
 );
-
-const VideoDialog = ({ open, onClose }: { open: boolean; onClose: () => void }) => {
-  const ref = useRef<HTMLDialogElement>(null);
-  const videoRef = useRef<HTMLVideoElement>(null);
-
-  useEffect(() => {
-    const d = ref.current;
-    if (!d) return;
-    if (open && !d.open) {
-      d.showModal();
-      videoRef.current?.play().catch(() => {});
-    } else if (!open && d.open) {
-      d.close();
-    }
-    if (!open) videoRef.current?.pause();
-  }, [open]);
-
-  return (
-    <dialog
-      ref={ref}
-      className="hv2-dialog"
-      aria-label={INTRO_VIDEO.title}
-      onClose={onClose}
-      onClick={(e) => e.target === e.currentTarget && onClose()}
-    >
-      <div className="hv2-player">
-        <header>
-          <h3>{INTRO_VIDEO.title}</h3>
-          <button type="button" onClick={onClose} aria-label="Close video">
-            <X size={20} />
-          </button>
-        </header>
-        <video ref={videoRef} src={INTRO_VIDEO.src} controls playsInline preload="none" />
-      </div>
-    </dialog>
-  );
-};
 
 const AboutV2 = () => {
   const [videoOpen, setVideoOpen] = useState(false);
@@ -121,7 +83,7 @@ const AboutV2 = () => {
               </div>
             </Rise>
           </div>
-          <VideoDialog open={videoOpen} onClose={() => setVideoOpen(false)} />
+          <IntroVideoDialog open={videoOpen} onClose={() => setVideoOpen(false)} />
         </section>
 
         {/* Experience */}
