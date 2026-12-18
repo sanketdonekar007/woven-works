@@ -113,12 +113,13 @@
 .hv2-hero { overflow: hidden; }
 .hv2-art {
   position: relative; height: 490px; overflow: hidden;
-  background-color: var(--green);
+  /* The garden painting at 20%: an 80% black wash over it, so the screens stay the focus. */
+  background-color: #000;
   background-image:
-    radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1.4px),
-    radial-gradient(120% 90% at 50% 120%, rgba(169, 75, 48, 0.35) 0%, transparent 60%),
-    radial-gradient(70% 70% at 15% 0%, rgba(43, 105, 119, 0.55) 0%, transparent 70%);
-  background-size: 14px 14px, 100% 100%, 100% 100%;
+    linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)),
+    url("/v2/manifesto-garden.webp");
+  background-size: cover, cover;
+  background-position: center, 50% 45%;
 }
 /* Two identical 1800px canvases side by side drift left forever. */
 .hv2-art__track {
