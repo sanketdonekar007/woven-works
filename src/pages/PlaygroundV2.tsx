@@ -177,7 +177,7 @@ const ProjectView = ({ item }: { item: ProjectItem }) => {
             {c.title}
           </h3>
           <p className="hv2-proj__note">{c.note}</p>
-          <div className={`hv2-gallery${c.layout === "phones" ? " hv2-gallery--phones" : ""}`}>
+          <div className={`hv2-gallery${c.layout ? ` hv2-gallery--${c.layout}` : ""}`}>
             {c.media.map((md, i) => (
               <figure key={md.src}>
                 <MediaEl m={md} alt={md.caption ?? `${shortTitle(m.title)}, ${c.title}, ${i + 1}`} eager={ci === 0 && i < 2} />

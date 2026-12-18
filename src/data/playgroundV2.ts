@@ -10,7 +10,7 @@ export type Chapter = {
   title: string;
   note: string; // one or two lines on what the frames below show
   media: Media[];
-  layout?: "phones"; // phone screenshots shown small, side by side
+  layout?: "phones" | "tall"; // phones: small, side by side; tall: long frames at reading width
 };
 
 /* Details for a project with no case study in data/projects.ts. */
@@ -59,6 +59,7 @@ const vid = (src: string, caption?: string): Media => ({ src, kind: "video", cap
 const FN = "/finance";
 const LU = "/lovable-uploads";
 const IV = "/playground/indovance";
+const GE = "/playground/gradient-eye";
 
 const projects: ProjectItem[] = [
   {
@@ -196,29 +197,90 @@ const projects: ProjectItem[] = [
     coverRatio: 4 / 3,
     chapters: [
       {
-        title: "A cover that reads like a title sheet",
-        note: "The issue opens like a drawing set: a sheet index, a title block with client, project and sheet number, and a single headline about the reader's problem, not the vendor.",
-        media: [img(`${IV}/cover.webp`, "Cover: “Fewer hands. Same deadlines.” with the sheet index and title block.")],
+        title: "Finding the angle",
+        note: "Before any layout, I tried several ways into the issue and kept the one that opens on the reader's problem: fewer people, the same deadlines.",
+        media: [img(`${IV}/explore.webp`, "Content exploration: subject lines, hooks and section order.")],
       },
       {
-        title: "Hero and contents",
-        note: "One call to action, repeated twice in the whole email. Proof sits right under the button: team size, years in AEC, and an NDA before any files change hands.",
-        media: [img(`${IV}/contents.webp`, "Contents page and sheet A-01, the hero with the discovery call.")],
+        title: "Option A, the editorial issue",
+        note: "Built like a drawing set for the people who do the drawings. A title block and sheet index tell you in three seconds who it's for; every section after that is a label, one bold line and at most three lines of copy.",
+        layout: "tall",
+        media: [img(`${IV}/a-desktop.webp`, "Option A on desktop, 600px wide. The call button appears twice, in the hero and the closing band.")],
       },
       {
-        title: "Problems first, services second",
-        note: "Three things firms say every week, each backed by a sourced industry number and answered with what actually helps. A field note shows one real turnaround before any list of services.",
-        media: [img(`${IV}/problems.webp`, "Sheets A-02 and A-03: the problems, the field note and the disciplines.")],
+        title: "Option B, for the partner",
+        note: "Same brand, different reader. B is loud on purpose for the partner who decides whether to outsource: near-black base, Indovance red in big blocks, uppercase headlines. No gradients or angled shapes, since Outlook can't render them.",
+        layout: "tall",
+        media: [img(`${IV}/b-desktop.webp`, "Option B on desktop, written to be split-tested against A.")],
       },
       {
-        title: "Proof and the one action",
-        note: "A blog link, three company numbers, a client quote, then the same call to action on a dark band, so a skimmer lands on it whichever section they stop at.",
-        media: [img(`${IV}/proof.webp`, "Sheets A-04 and A-05: proof, the closing call to action and the footer.")],
+        title: "Why it reads the way it does",
+        note: "A one-page note that answers the brief's seven questions in the order a reader meets the email: the inbox, the first scroll, the ask, then the build, edge cases, a UK version and how to measure it.",
+        media: [img(`${IV}/rationale.webp`, "Rationale, one A4 page.")],
       },
       {
-        title: "Web edition",
-        note: "The email stays plain so it survives Outlook. The flipbook carries the craft: page turns with arrow keys or swipe, synthesised interface sounds with a mute, and counters that roll into place when a page opens.",
-        media: [img(`${IV}/files.webp`, "The back cover links every file in the submission.")],
+        title: "Built for Outlook and Zoho",
+        note: "A 600px table layout with inline styles and a VML button fallback, cut into eleven blocks that map one-to-one to saved blocks in Zoho Campaigns, so next month's issue is a copy swap, not a rebuild.",
+        media: [img(`${IV}/build.webp`, "Build notes for Outlook and Zoho.")],
+      },
+      {
+        title: "The web edition",
+        note: "The email stays plain so it survives Outlook. The flipbook behind “View in browser” carries the craft: page turns by arrow key or swipe, quiet synthesised sounds with a mute, and numbers that roll into place.",
+        media: [
+          img(`${IV}/cover.webp`, "The cover, laid out like a title sheet."),
+          img(`${IV}/problems.webp`, "Problems first, with sourced numbers, then a field note and the services."),
+        ],
+      },
+    ],
+  },
+  {
+    type: "project",
+    id: "gradient-eye",
+    eyebrow: "Design assignment",
+    meta: {
+      title: "Gradient Eye, one brief in three directions",
+      subtitle: "A D2C fashion home page designed for three different shoppers.",
+      intro:
+        "The brief covered the category, product and review sections of a fashion store's home page. I took it three ways, each for a different kind of shopper and each with its own type, colour and motion, in desktop and mobile, with a prototype for every flow. Brands, prices and reviews are sample content, and the photos are AI-generated.",
+      role: "UI/UX designer, solo",
+      type: "E-commerce home page, three options",
+      industry: "D2C fashion",
+      platforms: "Desktop 1440 and mobile 390",
+      accentColor: "#5b2a4a",
+    },
+    cover: img(`${GE}/patakha.webp`),
+    coverRatio: 4 / 3,
+    coverFocus: "50% 0%",
+    chapters: [
+      {
+        title: "Sohra, quiet everyday wear",
+        note: "Three shoppers, three directions, and the sections stay the same in each. For Sohra, categories hang from a clothes rail, and the one you point at opens up. Reviews open the same way, and sizes appear when you hover a product.",
+        media: [
+          img(`${GE}/sohra.webp`, "Sohra home page on desktop."),
+          img(`${GE}/rail.webp`, "The category rail in its states."),
+        ],
+      },
+      {
+        title: "Patakha, loud streetwear",
+        note: "Cards lift off a hard shadow. Add to bag splits into sizes, fills, then confirms. Reviews are a deck you fling through, a ticker runs and the sale burst spins.",
+        media: [
+          img(`${GE}/patakha.webp`, "Patakha home page on desktop."),
+          img(`${GE}/deck.webp`, "The review deck, card by card."),
+        ],
+      },
+      {
+        title: "Saanjh, festive Indian wear",
+        note: "Categories form a palace façade of arches under a marigold toran that sways. The bag button shrinks to a spinner, then opens to confirm, and reviews advance as each progress bar fills.",
+        media: [
+          img(`${GE}/saanjh.webp`, "Saanjh home page on desktop."),
+          img(`${GE}/arches.webp`, "Reviews framed in arches."),
+        ],
+      },
+      {
+        title: "On mobile",
+        note: "Hover becomes tap. On Saanjh the bag button offers the size from the shopper's last order, and anyone new picks a size first.",
+        layout: "phones",
+        media: [img(`${GE}/size.webp`, "Size picker on mobile")],
       },
     ],
   },
@@ -238,6 +300,6 @@ const films: FilmItem[] = aiExperiments
   }));
 
 /* Mixed so the columns alternate between projects and films. */
-export const playItems: PlayItem[] = [films[0], projects[0], films[1], films[2], projects[1], films[3], films[4], projects[2], projects[3], films[5]].filter(
+export const playItems: PlayItem[] = [films[0], projects[0], films[1], films[2], projects[1], films[3], projects[4], films[4], projects[2], projects[3], films[5]].filter(
   Boolean
 ) as PlayItem[];

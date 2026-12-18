@@ -507,6 +507,11 @@ main:has(.hv2-ab-life) + .hv2-contact { padding-top: 80px; }
 .hv2-gallery--phones img { border-radius: 14px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12); }
 .hv2-gallery--phones figcaption { margin: 10px 0 0; font-size: 13px; text-align: center; }
 .hv2-gallery video { background: #061321; }
+/* Long, narrow frames (emails, full pages) shown at reading width instead of full bleed. */
+.hv2-gallery--tall { padding: 32px 20px; background: var(--mist); }
+.hv2-gallery--tall figure { width: 100%; max-width: 520px; margin-inline: auto; }
+.hv2-gallery--tall img { box-shadow: 0 10px 30px rgba(0, 0, 0, 0.14); }
+.hv2-gallery--tall figcaption { margin: 12px 0 0; }
 .hv2-preview__nav { display: flex; gap: 8px; }
 .hv2-preview__nav .hv2-circle { color: #fff; }
 
