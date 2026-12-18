@@ -274,14 +274,14 @@ const HomeV2 = () => {
 
         <Rise className="hv2-reel">
           <video
-            src="/videos/vstate/order-process.mp4"
+            src="/videos/studio-showreel.mp4"
             autoPlay={!reduced}
             muted
             loop
             playsInline
             controls={reduced}
             preload="metadata"
-            aria-label="vState order process, product walkthrough"
+            aria-label="Studio showreel"
           />
         </Rise>
       </header>
