@@ -964,7 +964,7 @@ export const projects: Record<string, ProjectData> = {
         accentColor: "#FF6B01",
         themeGradient: "from-[#FFF7ED] to-[#FFFFFF]",
         links: [
-            { text: "Figma prototype", url: "https://www.figma.com/proto/dVlbFhekjEmknpYfa0H16R/Research---SnackHack?node-id=33471-2674&page-id=33471%3A2635&starting-point-node-id=33471%3A2674&content-scaling=fixed" },
+            { text: "Figma prototype", url: "https://www.figma.com/proto/9deEH4IIpwqUpZ7kDFkLqU/Research---SnackHack?node-id=33471-2674&page-id=33471%3A2635&starting-point-node-id=33471%3A2674&content-scaling=fixed" },
             { text: "", url: "" },
         ],
         blocks: [
@@ -1129,7 +1129,7 @@ export const projects: Record<string, ProjectData> = {
             {
                 type: "prototype",
                 title: "Interactive Prototype",
-                url: "https://www.figma.com/proto/dVlbFhekjEmknpYfa0H16R/Research---SnackHack?node-id=33471-2674&page-id=33471%3A2635&starting-point-node-id=33471%3A2674&content-scaling=fixed",
+                url: "https://www.figma.com/proto/9deEH4IIpwqUpZ7kDFkLqU/Research---SnackHack?node-id=33471-2674&page-id=33471%3A2635&starting-point-node-id=33471%3A2674&content-scaling=fixed",
                 description: "Sign in, scan a snack and swap it for a better one."
             },
             // ── Phase 5: Test ───────────────────────────────────────────────
@@ -1161,6 +1161,21 @@ export const projects: Record<string, ProjectData> = {
                 ]
             }
         ]
+    },
+    // Rendered by src/components/ManasCaseStudy.tsx (custom chapter layout), not by blocks.
+    manasclinic: {
+        id: "manasclinic",
+        title: "Manas Clinic. Psychiatry Practice System",
+        navTitle: "Manas Clinic · Psychiatry Practice",
+        subtitle: "One patient record, three desks that each see only their part.",
+        headerImage: "/covers/manas.webp",
+        intro: "A practice system for a one-doctor psychiatry clinic in Hingoli: reception, the doctor's room and the medical store.",
+        role: "Product design",
+        industry: "HealthTech · Mental health",
+        timeline: "1 month · 2026",
+        platforms: "Web · Doctor's phone",
+        type: "Product Design · Web App",
+        accentColor: "#3DBE93",
     },
     // Rendered by src/components/TalentAxisCaseStudy.tsx (custom chapter layout), not by blocks.
     talentaxis: {

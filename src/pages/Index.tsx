@@ -3,13 +3,13 @@ import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import AnimatedLink from "@/components/AnimatedLink";
 import { ThemeToggle } from "@/components/ThemeToggle";
-import { TextReveal } from "@/components/TextReveal";
-import { ProjectShelf } from "@/components/home/ProjectShelf";
-import { ProcessStrip } from "@/components/home/ProcessStrip";
-import { WhatIBring } from "@/components/home/WhatIBring";
 import { AIPlayground } from "@/components/home/AIPlayground";
+import { WhatIBring } from "@/components/home/WhatIBring";
+import { TextReveal } from "@/components/TextReveal";
 import { ExplorationsRow } from "@/components/home/ExplorationsRow";
 import { HeroRotatingWord } from "@/components/home/HeroRotatingWord";
+import { SectionHead } from "@/components/home/SectionHead";
+import { WorkStack, type WorkProject } from "@/components/home/WorkStack";
 
 const HERO_PHRASES = [
   "complex systems.",
@@ -23,6 +23,10 @@ const HERO_PHRASES = [
 const projects = [
   {
     slug: "talentaxis",
+    big: true,
+    question: "What in a recruiter's day can't wait?",
+    stats: [{ value: "3", label: "Apps" }, { value: "51", label: "Flows" }, { value: "3", label: "Platforms" }],
+    team: "Led design with a PM and the dev team",
     year: "2026",
     metric: "3 apps · ~750 screens · In development",
     title: "TalentAxis, Recruiter App",
@@ -31,6 +35,18 @@ const projects = [
     image: "/covers/talentaxis.webp",
     alt: "TalentAxis recruiter app screens",
     category: "HR Tech · AI · Mobile",
+    featured: true,
+  },
+  {
+    slug: "manasclinic",
+    year: "2026",
+    metric: "3 desks · 1 record · In development",
+    title: "Manas Clinic, Psychiatry Practice System",
+    description:
+      "I designed the system for a one-doctor psychiatry clinic: reception, the doctor's room and the medical store work from one record, and each desk sees only its part.",
+    image: "/covers/manas.webp",
+    alt: "Manas Clinic doctor's day with a risk alert and a prescription",
+    category: "HealthTech · Mental health · Web + Mobile",
     featured: true,
   },
   {
@@ -47,6 +63,10 @@ const projects = [
   },
   {
     slug: "vstatecompliance",
+    big: true,
+    question: "How do you stop clients calling just to ask where their filing is?",
+    stats: [{ value: "45%", label: "Faster filing" }, { value: "70%", label: "Fewer status inquiries" }, { value: "4", label: "User roles" }],
+    team: "End-to-end owner · Pilot release",
     year: "2024–25",
     metric: "45% faster filing cycles",
     title: "vState, Workflow Platform",
@@ -59,6 +79,10 @@ const projects = [
   },
   {
     slug: "snackhack",
+    big: true,
+    question: "Can a nutrition label make sense in the time it takes to pick a snack?",
+    stats: [{ value: "92%", label: "First-scan success" }, { value: "33%", label: "Faster decisions" }, { value: "2×5", label: "Usability rounds" }],
+    team: "Product design owner · US client",
     year: "2025",
     metric: "92% first-scan success",
     title: "Snack Hack, Decode Your Snacks",
@@ -83,6 +107,10 @@ const projects = [
   },
   {
     slug: "checkalt",
+    big: true,
+    question: "What should an ops team watching money move see first?",
+    stats: [{ value: "3", label: "Products" }, { value: "17", label: "Use cases" }, { value: "1", label: "Design system" }],
+    team: "Owned all UX/UI · US payments client",
     year: "2026",
     metric: "AI prototype → 3 products, 1 system",
     title: "CheckAlt, Operations Platform",
@@ -95,6 +123,10 @@ const projects = [
   },
   {
     slug: "accurest",
+    big: true,
+    question: "Why should creating one shipment take 45 minutes?",
+    stats: [{ value: "45→8", label: "Minutes per shipment" }, { value: "n=6", label: "Usability test" }, { value: "5", label: "Stakeholder teams" }],
+    team: "Owned the AccuShipments module",
     year: "2026",
     metric: "Shipment creation 45 → 8 min",
     title: "AccuRest, Supply Chain Platform",
@@ -212,7 +244,10 @@ const reviews = [
   },
 ];
 
+// Cards keep the order of the projects list above.
 const featuredProjects = projects.filter((project) => project.featured);
+const bigProjects = featuredProjects.filter((p) => "big" in p && p.big) as WorkProject[];
+const moreProjects = featuredProjects.filter((p) => !("big" in p && p.big)) as WorkProject[];
 const explorations = projects.filter((project) => !project.featured);
 
 /* ─── Page ───────────────────────────────────────────── */
@@ -397,39 +432,27 @@ const Index = () => {
         </div>
       </section>
 
-      {/* ── Featured Projects: pinned shelf ───────────── */}
-      <section id="works" className="theme-section pt-28">
-        <div className="max-w-[1200px] mx-auto px-6 lg:px-10 mb-10 lg:mb-0 text-center">
-          <TextReveal
-            as="h2"
-            text="Work that shipped."
-            className="text-[40px] md:text-[64px] lg:text-[80px] font-medium leading-none tracking-[-0.03em] text-white"
-          />
-        </div>
-        <ProjectShelf projects={featuredProjects} />
+      {/* ── Selected work ────────────────────────────── */}
+      <section id="works" className="theme-section relative pt-24 pb-28">
+        <SectionHead
+          eyebrow="Selected work"
+          title="Work that shipped."
+          intro="Each project started with a question nobody on the team could answer yet. Here is the question, the result and my part in it."
+          className="px-6 mb-14 md:mb-20"
+        />
+        <WorkStack big={bigProjects} small={moreProjects} />
       </section>
 
       {/* ── Playground: AI experiments ───────────────── */}
-      <section id="ai-experiments" className="theme-section relative overflow-hidden pt-28 pb-24">
-        <div className="max-w-[1200px] mx-auto px-6 lg:px-10 text-center">
-          <TextReveal
-            as="h2"
-            text="Playground."
-            className="text-[40px] md:text-[64px] lg:text-[80px] font-medium leading-none tracking-[-0.03em] text-white"
-          />
-          <p className="mt-5 mx-auto max-w-[680px] text-[17px] leading-[1.6] font-light text-white/50">
-            Experiments with Claude Code and other AI tools: prototypes, motion and ideas I build to explore what these tools can do.
-          </p>
-        </div>
-        <div className="mt-6">
+      <section id="ai-experiments" className="theme-section relative overflow-hidden pt-28 pb-24 border-t border-white/10">
+        <SectionHead
+          eyebrow="Playground"
+          title="Things I build to learn."
+          intro="Experiments with Claude Code and other AI tools: prototypes, motion and ideas I build to explore what these tools can do."
+          className="px-6"
+        />
+        <div className="mt-10">
           <AIPlayground />
-        </div>
-      </section>
-
-      {/* ── How I think: process strip ── */}
-      <section className="theme-section relative overflow-hidden pt-28 pb-24 border-t border-white/10">
-        <div className="px-6 lg:px-10">
-          <ProcessStrip />
         </div>
       </section>
 
@@ -487,27 +510,15 @@ const Index = () => {
       </section>
 
       {/* ── Client Reviews ───────────────────────────── */}
-      <section className="theme-section py-20 border-t border-white/10">
+      <section className="theme-section pt-28 pb-20 border-t border-white/10">
 
         {/* Header */}
         <div className="max-w-[1200px] mx-auto px-6 lg:px-10 mb-12">
-          <div className="grid grid-cols-1 md:grid-cols-[minmax(0,320px)_1fr] gap-8 md:gap-12 items-center">
-            <div className="overflow-hidden rounded-[18px] w-full max-w-[280px] md:max-w-none mx-auto md:mx-0">
-              <img
-                src="/lovable-uploads/sanket-portrait.jpg"
-                alt="Sanket Donekar"
-                className="w-full h-auto grayscale"
-              />
-            </div>
-            <div className="flex flex-col gap-5">
-              <h2 className="text-[28px] sm:text-[40px] md:text-[52px] lg:text-[64px] font-medium leading-[1.15] tracking-[-0.02em] text-white">
-                What collaborators say
-              </h2>
-              <p className="text-[16px] leading-[1.65em] font-light tracking-[-0.01em] text-white/45 max-w-[400px]">
-                Feedback from clients and cross-functional collaborators on product thinking, execution, and working together.
-              </p>
-            </div>
-          </div>
+          <SectionHead
+            eyebrow="Kind words"
+            title="What collaborators say."
+            intro="Feedback from clients and teammates on product thinking, execution and working together."
+          />
         </div>
 
         {/* Carousel — auto-scrolling marquee, pauses on hover */}
@@ -563,12 +574,13 @@ const Index = () => {
       {/* ── Sprints & concepts ───────────────────────── */}
       <section className="theme-section pt-28 pb-20 border-t border-white/10">
         <div className="max-w-[1200px] mx-auto px-6 lg:px-10">
-        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-10">
-          <div>
-            <h2 className="text-[28px] md:text-[40px] font-medium tracking-[-0.02em] text-white">Short briefs, real constraints.</h2>
-          </div>
-          <p className="text-base font-light text-white/40 max-w-md">Concept sprints and assignments on retention, voice and learning habits, outside client work.</p>
-        </div>
+        <SectionHead
+          eyebrow="Side projects"
+          title="Short briefs, real constraints."
+          intro="Concept sprints and assignments on retention, voice and learning habits, outside client work."
+          align="left"
+          className="mb-10"
+        />
         <ExplorationsRow items={explorations} />
         </div>
       </section>

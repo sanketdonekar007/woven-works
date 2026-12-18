@@ -7,6 +7,7 @@ import { BlockRenderer } from "@/components/ProjectBlocks";
 import { ExternalLink, ChevronLeft } from "lucide-react";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { TalentAxisCaseStudy, TalentAxisSidebar } from "@/components/TalentAxisCaseStudy";
+import { ManasCaseStudy, ManasSidebar } from "@/components/ManasCaseStudy";
 
 const ProjectDetail = () => {
   const { projectId } = useParams();
@@ -126,6 +127,9 @@ const ProjectDetail = () => {
   }
 
   const isTalentAxis = project.id === 'talentaxis';
+  const isManas = project.id === 'manasclinic';
+  const CustomStudy = isTalentAxis ? TalentAxisCaseStudy : isManas ? ManasCaseStudy : null;
+  const CustomSidebar = isTalentAxis ? TalentAxisSidebar : isManas ? ManasSidebar : null;
   const isSnackHack = project.id === 'snackhack';
   const isTutorOnboarding = project.id === 'tutoronboarding';
   const problemBlock = project.blocks?.find((block) => block.type === 'problem-statement');
@@ -218,7 +222,7 @@ const ProjectDetail = () => {
               {/* pt spacer to roughly align with hero title */}
               <div className="h-14" />
 
-              {isTalentAxis ? <TalentAxisSidebar /> : <>
+              {CustomSidebar ? <CustomSidebar /> : <>
 
               {/* Overview — active during hero */}
               <div
@@ -265,7 +269,7 @@ const ProjectDetail = () => {
 
           {/* MAIN CONTENT */}
           <div className="flex-1 min-w-0">
-            {isTalentAxis ? <TalentAxisCaseStudy /> : <>
+            {CustomStudy ? <CustomStudy /> : <>
 
             {/* Project Hero */}
             <div className="mb-10 md:mb-12 pt-16">
