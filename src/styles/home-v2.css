@@ -938,6 +938,7 @@ html.dark .hv2 .hv2-ab-life { background: #8a3c26; }
   mask-image: linear-gradient(to bottom, transparent, #000 16px, #000 calc(100% - 40px), transparent);
 }
 .cs-rail nav::-webkit-scrollbar { display: none; }
+.cs-rail .cs-back::before { content: none; }
 .cs-back { display: inline-flex; align-items: center; gap: 8px; font-size: 16px; color: var(--ink-2); }
 .cs-rail ol { display: grid; gap: 2px; margin: 0; padding: 12px 0 40px; list-style: none; }
 .cs-rail a {
