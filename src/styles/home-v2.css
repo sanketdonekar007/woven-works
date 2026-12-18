@@ -10,6 +10,7 @@
   --green: #13343b;
   --green-deep: #052025;
   --rust: #a94b30;
+  --leaf-blur: 5px; /* blur on the painted-leaves panels; 0px turns it off */
   --paper: #fcfcfc;
   --mist: #e8eded;
   --chip: #edf0f2;
@@ -319,10 +320,18 @@ html.dark .hv2-manifesto__art { filter: brightness(0.72) saturate(0.9); }
   position: relative; isolation: isolate; overflow: hidden;
   display: flex; align-items: center; gap: 80px;
   width: var(--wrap); height: 620px; margin-inline: auto; padding: 0 80px;
-  /* Painted leaves: bright on the left behind the screens, deeper on the right behind the copy. */
+  background: var(--rust);
+}
+/* Painted leaves, softly blurred: bright on the left behind the screens, deeper on the right behind the copy.
+   The image sits on its own layer so only it is blurred; it overhangs the panel so the blur has no soft edge. */
+.hv2-play__panel::before, .hv2-ab-life::before {
+  content: ""; position: absolute; inset: calc(var(--leaf-blur) * -3); z-index: -1; pointer-events: none;
+  filter: blur(var(--leaf-blur));
+}
+.hv2-play__panel::before {
   background:
     linear-gradient(90deg, rgba(110, 40, 20, 0) 35%, rgba(110, 40, 20, 0.35) 100%),
-    var(--rust) url("/images/contrast-leaves.webp") left center / cover no-repeat;
+    url("/images/contrast-leaves.webp") left center / cover no-repeat;
 }
 
 /* A stack of screens: the front card in the middle, smaller ones peeking above
@@ -758,10 +767,10 @@ html.dark .hv2-toast svg { color: #4ade80; }
 
   .hv2-play { padding: 48px 0; }
   .hv2-play__panel { flex-direction: column; align-items: stretch; height: auto; gap: 8px; padding: 40px 24px 48px; }
-  .hv2-play__panel {
+  .hv2-play__panel::before {
     background:
       linear-gradient(180deg, rgba(110, 40, 20, 0) 35%, rgba(110, 40, 20, 0.5) 100%),
-      var(--rust) url("/images/contrast-leaves.webp") left top / cover no-repeat;
+      url("/images/contrast-leaves.webp") left top / cover no-repeat;
   }
   .hv2-stack { --s: 0.52; align-self: center; }
   .hv2-side { grid-template-columns: 1fr; }
@@ -891,10 +900,13 @@ html.dark .hv2 .hv2-ab-tools__tip { background: #fff; color: #13343b; box-shadow
 /* Outside work: rust band, white heading, tilted polaroid strip */
 .hv2-ab-life {
   position: relative; isolation: isolate; overflow: hidden; padding: 140px 0 120px; color: #fff;
-  /* Painted leaves, mirrored so the deeper side sits under the headline at the top left. */
+  background: var(--rust);
+}
+/* Mirrored, so the deeper side sits under the headline at the top left. */
+.hv2-ab-life::before {
   background:
     linear-gradient(180deg, rgba(110, 40, 20, 0.4) 0%, rgba(110, 40, 20, 0.1) 55%),
-    var(--rust) url("/images/contrast-leaves-flip.webp") right center / cover no-repeat;
+    url("/images/contrast-leaves-flip.webp") right center / cover no-repeat;
 }
 .hv2-ab-life h2 { max-width: 640px; font-size: 40px; font-weight: 400; line-height: 1.2; letter-spacing: -0.02em; }
 .hv2-ab-strip { margin-top: 72px; overflow: hidden; padding: 20px 0 40px; }
