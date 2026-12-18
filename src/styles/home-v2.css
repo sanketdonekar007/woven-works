@@ -720,15 +720,15 @@ html.dark .hv2-toast svg { color: #4ade80; }
 /* ─── Phone ───────────────────────────────────────────── */
 @media (max-width: 760px) {
   .hv2-nav {
-    display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: 46px auto; align-items: center; column-gap: 8px;
-    width: calc(100% - 32px); max-width: 420px; height: auto; min-height: 60px; padding: 6px 6px 6px 20px; border-radius: 30px;
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: 40px auto; align-items: center; column-gap: 8px;
+    width: calc(100% - 32px); max-width: 420px; height: auto; min-height: 64px; padding: 10px 10px 10px 20px; border-radius: 32px;
     border: 2px solid #fff; background: linear-gradient(180deg, #fff 0%, #f1f1f1 100%);
     box-shadow: inset 0 8px 10px rgba(255, 255, 255, 0.22), 0 18px 22px rgba(126, 126, 126, 0.19);
   }
   .hv2-nav__links { display: none !important; }
   .hv2-nav__end { gap: 4px; }
   .hv2-nav__menu {
-    position: relative; display: grid; place-items: center; width: 44px; height: 44px; padding: 0;
+    position: relative; display: grid; place-items: center; width: 40px; height: 40px; padding: 0;
     color: var(--ink); background: transparent; border: 0; border-radius: 50%; cursor: pointer; touch-action: manipulation;
     transition: transform 160ms var(--ease-out);
   }
@@ -777,7 +777,7 @@ html.dark .hv2-toast svg { color: #4ade80; }
     .hv2-nav__panel, .hv2-nav__panel ul li, .hv2-nav__menu { transition: none; }
     .hv2-nav__menu svg { animation: none; }
   }
-  .hv2-nav__cta { height: 44px; padding: 0 18px; }
+  .hv2-nav__cta { height: 40px; padding: 0 18px; font-size: 15px; }
   .hv2-nav .theme-toggle { width: 40px; height: 40px; }
   .hv2-page-head { padding: 120px 0 32px; }
   .hv2-art { height: 360px; }
