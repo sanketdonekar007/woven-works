@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Crosshair, Download, FlaskConical, GraduationCap, Map as MapIcon, PenTool, Play, Rocket, Search, X } from "lucide-react";
 import { Rise } from "@/components/home/shared";
-import { V2Contact, V2Footer, V2Nav, LINKEDIN, RESUME } from "@/components/v2/V2Chrome";
+import { V2Contact, V2Nav, LINKEDIN, RESUME } from "@/components/v2/V2Chrome";
 import { bio, education, experience, photos, skills, story, tools } from "@/data/about";
 import "@/styles/home-v2.css";
 
@@ -225,7 +225,6 @@ const AboutV2 = () => {
       </main>
 
       <V2Contact />
-      <V2Footer />
     </div>
   );
 };

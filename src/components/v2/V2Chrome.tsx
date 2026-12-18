@@ -4,7 +4,7 @@ import { ArrowUpRight, Check, Copy } from "lucide-react";
 import { Rise } from "@/components/home/shared";
 import { ThemeToggle } from "@/components/ThemeToggle";
 
-/* Nav and footer shared by the v2 pages. */
+/* Nav and closing contact block shared by the v2 pages. */
 
 export const EMAIL = "sanket.donekar@gmail.com";
 export const RESUME = "/Sanket_Donekar_UX_Designer_CV.pdf";
@@ -36,19 +36,6 @@ export const V2Nav = () => {
     </nav>
   );
 };
-
-export const V2Footer = () => (
-  <footer className="hv2-foot">
-    <div className="hv2-wrap hv2-foot__inner">
-      <span>© 2026 Sanket Donekar</span>
-      <span className="hv2-foot__links">
-        <a href={RESUME} target="_blank" rel="noopener noreferrer">Resume</a>
-        <a href={LINKEDIN} target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <Link to="/">Current home</Link>
-      </span>
-    </div>
-  </footer>
-);
 
 /* ─── Copy-email bar ──────────────────────────────────── */
 

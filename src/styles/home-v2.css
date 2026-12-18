@@ -429,11 +429,6 @@
 .hv2-toast svg { color: #238044; }
 .hv2-socials { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
 
-.hv2-foot { background: var(--green); color: rgba(255, 255, 255, 0.6); }
-.hv2-foot__inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 28px 0; font-size: 14px; border-top: 1px solid rgba(255, 255, 255, 0.12); }
-.hv2-foot a { transition: color 150ms ease; }
-@media (hover: hover) and (pointer: fine) { .hv2-foot a:hover { color: #fff; } }
-.hv2-foot__links { display: flex; gap: 22px; }
 
 /* ─── Entrance: blur-to-sharp rise, once ──────────────── */
 .hv2 .rise { transition: opacity 600ms var(--ease-out), transform 700ms var(--ease-out), filter 600ms var(--ease-out); transform: translateY(14px); filter: blur(6px); }
@@ -611,7 +606,6 @@ html.dark .hv2-manifesto__card, html.dark .hv2-contact__card, html.dark .hv2-qca
 html.dark .hv2-qcard.is-active { border-color: var(--quote-active); box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.7); }
 html.dark .hv2-contact { background: #0f2a30; }
 html.dark .hv2-contact__card { box-shadow: 0 -8px 100px rgba(0, 0, 0, 0.4); }
-html.dark .hv2-foot { background: #0f2a30; }
 html.dark .hv2-lab { background: #070a0b; border: 1px solid var(--line); }
 html.dark .hv2-side__media img { box-shadow: 0 12px 30px -16px rgba(0, 0, 0, 0.8); }
 html.dark .hv2-toast svg { color: #4ade80; }
