@@ -8,6 +8,7 @@ import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import Index from "./pages/Index";
 import HomeV2 from "./pages/HomeV2";
 import AboutV2 from "./pages/AboutV2";
+import CaseStudyV2 from "./pages/CaseStudyV2";
 import PlaygroundV2 from "./pages/PlaygroundV2";
 import About from "./pages/About";
 import ProjectDetail from "./pages/ProjectDetail";
@@ -52,6 +53,7 @@ const App = () => (
               <Route path="/v2" element={<HomeV2 />} />
               <Route path="/v2/playground" element={<PlaygroundV2 />} />
               <Route path="/v2/about" element={<AboutV2 />} />
+              <Route path="/v2/projects/:slug" element={<CaseStudyV2 />} />
               <Route path="/about" element={<About />} />
               <Route path="/projects/:projectId" element={<ProjectDetail />} />
               <Route path="*" element={<NotFound />} />

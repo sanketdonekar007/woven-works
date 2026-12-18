@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { ArrowUpRight, Check, Copy } from "lucide-react";
 import { Rise } from "@/components/home/shared";
+import { projects } from "@/data/projects";
 import { ThemeToggle } from "@/components/ThemeToggle";
 
 /* Nav and closing contact block shared by the v2 pages. */
@@ -9,6 +10,14 @@ import { ThemeToggle } from "@/components/ThemeToggle";
 export const EMAIL = "sanket.donekar@gmail.com";
 export const RESUME = "/Sanket_Donekar_UX_Designer_CV.pdf";
 export const LINKEDIN = "https://www.linkedin.com/in/sanketworks/";
+/* Block-based, unlocked case studies have a v2 page; the hand-built and
+   password-protected ones still open the current pages. */
+export const hasV2CaseStudy = (slug: string) => {
+  const p = projects[slug];
+  return !!p && !p.isProtected && !!p.blocks?.length;
+};
+export const caseHref = (slug: string) => (hasV2CaseStudy(slug) ? `/v2/projects/${slug}` : `/projects/${slug}`);
+
 export const DRIBBBLE = "https://dribbble.com/sanket_works";
 
 export const V2Nav = () => {

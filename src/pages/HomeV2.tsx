@@ -7,7 +7,7 @@ import { lockedProjects } from "@/data/lockedProjects";
 import { PasswordProtectedProject } from "@/components/PasswordProtectedProject";
 import { HeroRotatingWord } from "@/components/home/HeroRotatingWord";
 import { Rise, useMediaQuery, useReducedMotion } from "@/components/home/shared";
-import { V2Contact, V2Nav, RESUME } from "@/components/v2/V2Chrome";
+import { V2Contact, V2Nav, RESUME, caseHref } from "@/components/v2/V2Chrome";
 import "@/styles/home-v2.css";
 
 /* Preview of the light home page at /v2. Content is reused from the current
@@ -59,7 +59,7 @@ const ProjectLink = ({ slug, locked, children }: { slug: string; locked: boolean
       {children}
     </PasswordProtectedProject>
   ) : (
-    <Link to={`/projects/${slug}`} className="block">
+    <Link to={caseHref(slug)} className="block">
       {children}
     </Link>
   );
