@@ -525,7 +525,7 @@ main:has(.hv2-ab-life) + .hv2-contact { padding-top: 80px; }
 .hv2-gallery { display: grid; gap: 20px; }
 .hv2-gallery figure { margin: 0; }
 .hv2-gallery img, .hv2-gallery video { display: block; width: 100%; height: auto; background: var(--mist); }
-.hv2-gallery figcaption { margin: 10px 20px 0; font-size: 14px; line-height: 1.5; color: var(--ink-3); }
+.hv2-gallery figcaption { margin: 10px 0 0; font-size: 14px; line-height: 1.5; color: var(--ink-3); }
 /* Phone screens: small, side by side, in one band */
 .hv2-gallery--phones {
   grid-template-columns: repeat(auto-fit, minmax(130px, 168px)); justify-content: center; gap: 24px 18px;
@@ -552,18 +552,25 @@ main:has(.hv2-ab-life) + .hv2-contact { padding-top: 80px; }
 }
 
 /* Project write-up inside the modal */
-.hv2-proj__head { max-width: 760px; padding: 28px 24px 8px; }
+/* Text, rules and media share the scroller's edges. Desktop header: story left, facts right. */
+.hv2-proj__head { display: grid; grid-template-columns: minmax(0, 1fr) 260px; column-gap: 56px; padding: 28px 0 8px; }
+.hv2-proj__head > * { grid-column: 1; }
 .hv2-proj__head h2 { margin-top: 18px; font-size: 40px; font-weight: 400; line-height: 1.05; letter-spacing: -0.03em; }
 .hv2-proj__sub { margin-top: 14px; font-size: 20px; line-height: 1.45; color: var(--ink); }
 .hv2-proj__intro { margin-top: 14px; font-size: 17px; line-height: 1.65; color: var(--ink-2); }
-.hv2-proj__facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px 24px; margin: 28px 0 0; padding: 20px 0; border-block: 1px solid var(--line); }
+.hv2-proj__facts {
+  grid-column: 2; grid-row: 1 / span 8; align-self: start; display: grid; gap: 16px;
+  margin: 38px 0 0; padding: 20px 0; border-block: 1px solid var(--line);
+}
 .hv2-proj__facts dt { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
 .hv2-proj__facts dd { margin: 4px 0 0; font-size: 15px; line-height: 1.45; }
 .hv2-proj__quote { margin: 24px 0 0; padding-left: 16px; border-left: 3px solid var(--accent); font-size: 20px; line-height: 1.45; font-style: normal; }
 .hv2-proj__head .hv2-actions { margin-top: 28px; }
-.hv2-proj__chapter { padding: 40px 4px 4px; }
-.hv2-proj__chapter h3 { display: flex; align-items: baseline; gap: 12px; margin: 0 20px 16px; font-size: 22px; font-weight: 400; letter-spacing: -0.01em; }
-.hv2-proj__note { max-width: 680px; margin: -4px 20px 20px; font-size: 16px; line-height: 1.6; color: var(--ink-2); }
+/* Chapters read as rows: title left, note right, media across the full width. */
+.hv2-proj__chapter { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); column-gap: 56px; padding: 48px 0 0; }
+.hv2-proj__chapter > :not(h3, .hv2-proj__note) { grid-column: 1 / -1; margin-top: 24px; }
+.hv2-proj__chapter h3 { display: flex; align-items: baseline; gap: 12px; margin: 0; font-size: 22px; font-weight: 400; letter-spacing: -0.01em; }
+.hv2-proj__note { max-width: 680px; margin: 3px 0 0; font-size: 16px; line-height: 1.6; color: var(--ink-2); }
 .hv2-proj__chapter h3 span { font-size: 13px; font-weight: 600; letter-spacing: 0.08em; color: var(--accent); }
 
 /* "Try the prototype": a clickable flow in a framed stage */
@@ -621,14 +628,15 @@ main:has(.hv2-ab-life) + .hv2-contact { padding-top: 80px; }
   .hv2-preview__head { padding: 2px 52px 12px 2px; }
   .hv2-preview__head h2 { font-size: 19px; }
   .hv2-gallery--phones { grid-template-columns: repeat(2, minmax(0, 150px)); padding: 20px 12px; }
-  .hv2-proj__note { margin: -4px 4px 16px; font-size: 15px; }
-  .hv2-gallery figcaption { margin-inline: 4px; }
-  .hv2-proj__head { padding: 16px 8px 4px; }
+  .hv2-proj__note { margin: 0; font-size: 15px; }
+  .hv2-proj__head { display: block; padding: 16px 0 4px; }
+  .hv2-proj__facts { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 14px 24px; margin-top: 24px; }
   .hv2-proj__head h2 { font-size: 28px; }
   .hv2-proj__sub { font-size: 17px; }
   .hv2-proj__intro { font-size: 15.5px; }
-  .hv2-proj__chapter { padding-top: 28px; }
-  .hv2-proj__chapter h3 { margin: 0 4px 12px; font-size: 19px; }
+  .hv2-proj__chapter { display: block; padding-top: 36px; }
+  .hv2-proj__chapter > :not(h3, .hv2-proj__note) { margin-top: 16px; }
+  .hv2-proj__chapter h3 { margin: 0 0 10px; font-size: 19px; }
   .hv2-film__frame { height: auto; width: calc(100vw - 24px); max-height: calc(100dvh - 160px); }
   .hv2-preview--film .hv2-preview__close { top: 8px; right: 8px; }
 }
