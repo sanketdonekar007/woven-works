@@ -253,7 +253,6 @@ const HomeV2 = () => {
           </Rise>
           <Rise delay={120}>
             <p className="hv2-note">
-              <i className="hv2-tick" aria-hidden />
               B2B SaaS, service design and scalable product experiences, from research to developer handoff.
             </p>
             <div className="hv2-actions">

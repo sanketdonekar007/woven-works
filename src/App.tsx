@@ -32,21 +32,41 @@ const ScrollToTop = () => {
 /* The "Trip" type system styles every route except the v2 preview,
    which brings its own type (Hanken Grotesk) and must not inherit Trip's
    heading font, weights and size remaps. */
-const TypeShell = ({ children }: { children: React.ReactNode }) => {
+const useIsV2 = () => {
   const { pathname } = useLocation();
-  const isV2 = pathname === "/v2" || pathname.startsWith("/v2/");
+  return pathname === "/v2" || pathname.startsWith("/v2/");
+};
+
+const TypeShell = ({ children }: { children: React.ReactNode }) => {
+  const isV2 = useIsV2();
   return <div data-ts={isV2 ? undefined : "trip"}>{children}</div>;
+};
+
+/* v2 keeps the native pointer and leaves out the custom cursor and the
+   Snake game; the original portfolio keeps both. */
+const ClassicExtras = () => {
+  const isV2 = useIsV2();
+  useEffect(() => {
+    document.documentElement.classList.toggle("is-v2", isV2);
+  }, [isV2]);
+  if (isV2) return null;
+  return (
+    <>
+      <CursorAndProgress />
+      <SnakeGame />
+    </>
+  );
 };
 
 const App = () => (
   <ThemeProvider attribute="class" defaultTheme="dark" storageKey="portfolio-theme">
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
-        <CursorAndProgress />
         <Toaster />
         <Sonner />
         <BrowserRouter>
           <ScrollToTop />
+          <ClassicExtras />
           <TypeShell>
             <Routes>
               <Route path="/" element={<Index />} />
@@ -59,7 +79,6 @@ const App = () => (
               <Route path="/projects/:projectId" element={<ProjectDetail />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
-            <SnakeGame />
           </TypeShell>
         </BrowserRouter>
       </TooltipProvider>

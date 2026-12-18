@@ -72,6 +72,9 @@
     letter-spacing: -0.02em;
     cursor: none;
   }
+  html.is-v2 body {
+    cursor: auto;
+  }
 
   h1, h2, h3, h4, h5, h6 {
     font-family: 'Satoshi', 'Archivo', sans-serif;
