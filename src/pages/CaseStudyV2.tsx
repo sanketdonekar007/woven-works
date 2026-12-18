@@ -9,6 +9,7 @@ import { V2Contact, V2Nav, hasV2CaseStudy } from "@/components/v2/V2Chrome";
 import { talentAxisV2 } from "@/components/v2/TalentAxisV2";
 import type { CaseChapter, CustomStudy } from "@/components/v2/caseTypes";
 import "@/styles/home-v2.css";
+import { v1Path } from "@/lib/routes";
 
 /* v2 case study, in the reference's structure: big title, hero, a sticky
    contents rail, then one row per chapter (title left, text right, visuals
@@ -452,9 +453,9 @@ const CaseStudyV2 = () => {
     nav.scrollTo({ top, behavior: "smooth" });
   }, [active]);
 
-  // Unknown studies go back to the v2 home; locked or not-yet-converted ones open the current pages.
-  if (!project) return <Navigate to="/v2" replace />;
-  if (!hasV2CaseStudy(slug)) return <Navigate to={`/projects/${slug}`} replace />;
+  // Unknown studies go back home; locked or not-yet-converted ones open the original (/v1) pages.
+  if (!project) return <Navigate to="/" replace />;
+  if (!hasV2CaseStudy(slug)) return <Navigate to={v1Path(`/projects/${slug}`)} replace />;
 
   const facts = [
     { k: "Role", v: project.role },
@@ -481,7 +482,7 @@ const CaseStudyV2 = () => {
 
         <div className="hv2-wrap cs-layout">
           <aside className="cs-rail" aria-label="Case study contents">
-            <Link to="/v2#work" className="cs-back">
+            <Link to="/#work" className="cs-back">
               <ArrowLeft size={16} /> Back home
             </Link>
             <nav ref={navRef}>

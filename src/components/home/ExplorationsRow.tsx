@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { projects as projectData } from "@/data/projects";
 import { useMediaQuery } from "./shared";
+import { v1Path } from "@/lib/routes";
 
 export type Exploration = {
   slug: string;
@@ -28,7 +29,7 @@ const ExplorationCard = ({
 
   return (
     <Link
-      to={`/projects/${item.slug}`}
+      to={v1Path(`/projects/${item.slug}`)}
       onMouseEnter={onActivate}
       onFocus={onActivate}
       className={`on-image group relative block overflow-hidden rounded-[22px] border border-white/10 bg-[#0d0d0d] ${

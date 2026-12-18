@@ -3,6 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import { ArrowUpRight, Check, Copy, X } from "lucide-react";
 import { Rise } from "@/components/home/shared";
 import { projects } from "@/data/projects";
+import { v1Path } from "@/lib/routes";
 
 /* Nav and closing contact block shared by the v2 pages. */
 
@@ -16,7 +17,7 @@ export const hasV2CaseStudy = (slug: string) => {
   const p = projects[slug];
   return !!p && !p.isProtected && (!!p.blocks?.length || HAND_WRITTEN_V2.has(slug));
 };
-export const caseHref = (slug: string) => (hasV2CaseStudy(slug) ? `/v2/projects/${slug}` : `/projects/${slug}`);
+export const caseHref = (slug: string) => (hasV2CaseStudy(slug) ? `/projects/${slug}` : v1Path(`/projects/${slug}`));
 
 export const DRIBBBLE = "https://dribbble.com/sanket_works";
 
@@ -61,17 +62,17 @@ export const scrollToSection = (id: string) => {
   if (!el) return false;
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   el.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
-  if (window.location.pathname === "/v2") window.history.replaceState(window.history.state, "", `#${id}`);
+  if (window.location.pathname === "/") window.history.replaceState(window.history.state, "", `#${id}`);
   return true;
 };
 
 /* Home and the logo, clicked on the home page itself: back to the top. */
 const toTop = (e: React.MouseEvent<HTMLAnchorElement>) => {
-  if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0 || window.location.pathname !== "/v2") return;
+  if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0 || window.location.pathname !== "/") return;
   e.preventDefault();
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
-  window.history.replaceState(window.history.state, "", "/v2");
+  window.history.replaceState(window.history.state, "", "/");
 };
 
 const inPage = (id: string) => (e: React.MouseEvent<HTMLAnchorElement>) => {
@@ -91,9 +92,9 @@ const MenuIcon = () => (
 
 export const V2Nav = () => {
   const { pathname } = useLocation();
-  const onHome = pathname === "/v2";
-  const onPlay = pathname.startsWith("/v2/playground");
-  const onAbout = pathname.startsWith("/v2/about");
+  const onHome = pathname === "/";
+  const onPlay = pathname.startsWith("/playground");
+  const onAbout = pathname.startsWith("/about");
   const [open, setOpen] = useState(false);
   const navRef = useRef<HTMLElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
@@ -122,22 +123,22 @@ export const V2Nav = () => {
   const close = () => setOpen(false);
   const links = (
     <>
-      <li><Link to="/v2" className={onHome ? "is-active" : ""} aria-current={onHome ? "page" : undefined} onClick={(e) => { close(); toTop(e); }}>Home</Link></li>
-      <li><Link to="/v2#work" onClick={(e) => { close(); inPage("work")(e); }}>Work</Link></li>
-      <li><Link to="/v2/playground" className={onPlay ? "is-active" : ""} aria-current={onPlay ? "page" : undefined} onClick={close}>Playground</Link></li>
-      <li><Link to="/v2/about" className={onAbout ? "is-active" : ""} aria-current={onAbout ? "page" : undefined} onClick={close}>About</Link></li>
+      <li><Link to="/" className={onHome ? "is-active" : ""} aria-current={onHome ? "page" : undefined} onClick={(e) => { close(); toTop(e); }}>Home</Link></li>
+      <li><Link to="/#work" onClick={(e) => { close(); inPage("work")(e); }}>Work</Link></li>
+      <li><Link to="/playground" className={onPlay ? "is-active" : ""} aria-current={onPlay ? "page" : undefined} onClick={close}>Playground</Link></li>
+      <li><Link to="/about" className={onAbout ? "is-active" : ""} aria-current={onAbout ? "page" : undefined} onClick={close}>About</Link></li>
       <li><a href={RESUME} target="_blank" rel="noopener noreferrer" onClick={close}>Resume</a></li>
     </>
   );
 
   return (
     <nav ref={navRef} className="hv2-nav" data-open={open} aria-label="Main">
-      <Link to="/v2" className="hv2-logo" aria-label="Sanket Donekar, home" onClick={(e) => { close(); toTop(e); }}>
+      <Link to="/" className="hv2-logo" aria-label="Sanket Donekar, home" onClick={(e) => { close(); toTop(e); }}>
         Sanket<b>.</b>
       </Link>
       <ul className="hv2-nav__links">{links}</ul>
       <div className="hv2-nav__end">
-        <Link to="/v2#contact" className="hv2-nav__cta" onClick={(e) => { close(); inPage("contact")(e); }}>Let's talk</Link>
+        <Link to="/#contact" className="hv2-nav__cta" onClick={(e) => { close(); inPage("contact")(e); }}>Let's talk</Link>
         <button
           type="button"
           className="hv2-nav__menu"

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, GraduationCap, MapPin } from "lucide-react";
 import { useReducedMotion } from "./shared";
+import { v1Path } from "@/lib/routes";
 
 /* About in one bento: portrait, approach, the habits behind the work (each
    linked to the case study that shows it), education, and the process. */
@@ -178,7 +179,7 @@ export const AboutBento = () => (
     </Cell>
 
     <Link
-      to="/about"
+      to={v1Path("/about")}
       className="bento-cell group flex items-center justify-between gap-3 rounded-[22px] border border-white/10 bg-[#0d0d0d] p-6 transition-colors hover:border-white/25"
     >
       <span className="text-[16px] font-medium text-white">More about me</span>

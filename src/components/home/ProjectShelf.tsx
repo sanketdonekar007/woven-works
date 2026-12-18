@@ -4,6 +4,7 @@ import { PasswordProtectedProject } from "@/components/PasswordProtectedProject"
 import { projects as projectData } from "@/data/projects";
 import { lockedProjects } from "@/data/lockedProjects";
 import { useMediaQuery, useReducedMotion } from "./shared";
+import { v1Path } from "@/lib/routes";
 
 export type ShelfProject = {
   slug: string;
@@ -81,9 +82,9 @@ const ShelfCard = ({ project, index, pinned }: { project: ShelfProject; index: n
   );
 
   return isLocked ? (
-    <PasswordProtectedProject to={`/projects/${project.slug}`} className="h-full">{card}</PasswordProtectedProject>
+    <PasswordProtectedProject to={v1Path(`/projects/${project.slug}`)} className="h-full">{card}</PasswordProtectedProject>
   ) : (
-    <Link to={`/projects/${project.slug}`} className="block h-full">
+    <Link to={v1Path(`/projects/${project.slug}`)} className="block h-full">
       {card}
     </Link>
   );

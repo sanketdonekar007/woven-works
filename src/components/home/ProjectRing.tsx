@@ -4,6 +4,7 @@ import { PasswordProtectedProject } from "@/components/PasswordProtectedProject"
 import { projects as projectData } from "@/data/projects";
 import { lockedProjects } from "@/data/lockedProjects";
 import type { ShelfProject } from "./ProjectShelf";
+import { v1Path } from "@/lib/routes";
 
 /* Case studies on a 3D ring. When the section scrolls into view the cards are dealt
    onto a small tilted ring, then the ring opens up around the viewer and keeps
@@ -104,12 +105,12 @@ const RingCard = ({ project, duplicate }: { project: ShelfProject; duplicate: bo
 
   const label = `${project.title}${isLocked ? " (locked)" : ""}`;
   return isLocked ? (
-    <PasswordProtectedProject to={`/projects/${project.slug}`} className="ring-link">
+    <PasswordProtectedProject to={v1Path(`/projects/${project.slug}`)} className="ring-link">
       <span className="sr-only">{label}</span>
       {face}
     </PasswordProtectedProject>
   ) : (
-    <Link to={`/projects/${project.slug}`} className="ring-link" aria-label={label} draggable={false} tabIndex={duplicate ? -1 : undefined}>
+    <Link to={v1Path(`/projects/${project.slug}`)} className="ring-link" aria-label={label} draggable={false} tabIndex={duplicate ? -1 : undefined}>
       {face}
     </Link>
   );

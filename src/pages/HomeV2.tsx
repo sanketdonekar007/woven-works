@@ -9,6 +9,7 @@ import { HeroRotatingWord } from "@/components/home/HeroRotatingWord";
 import { Rise, useMediaQuery, useReducedMotion } from "@/components/home/shared";
 import { INTRO_VIDEO, IntroVideoDialog, V2Contact, V2Nav, RESUME, caseHref, scrollToSection } from "@/components/v2/V2Chrome";
 import "@/styles/home-v2.css";
+import { v1Path } from "@/lib/routes";
 
 /* Preview of the light home page at /v2. Content is reused from the current
    home page as-is; only the look and the way components are shown changes. */
@@ -57,7 +58,7 @@ const meta = (slug: string) => {
 
 const ProjectLink = ({ slug, locked, children }: { slug: string; locked: boolean; children: React.ReactNode }) =>
   locked ? (
-    <PasswordProtectedProject to={`/projects/${slug}`} className="block">
+    <PasswordProtectedProject to={v1Path(`/projects/${slug}`)} className="block">
       {children}
     </PasswordProtectedProject>
   ) : (
@@ -267,7 +268,7 @@ const HomeV2 = () => {
               >
                 See selected work
               </a>
-              <Link to="/v2/about" className="hv2-btn hv2-btn--light">More about me</Link>
+              <Link to="/about" className="hv2-btn hv2-btn--light">More about me</Link>
             </div>
           </Rise>
         </div>
@@ -325,7 +326,7 @@ const HomeV2 = () => {
                 screen do one job well.
               </p>
               <div className="hv2-actions">
-                <Link to="/v2/about" className="hv2-btn">About me</Link>
+                <Link to="/about" className="hv2-btn">About me</Link>
                 <button type="button" className="hv2-btn hv2-btn--light" onClick={() => setVideoOpen(true)}>
                   Play video
                 </button>
@@ -380,7 +381,7 @@ const HomeV2 = () => {
             <Rise className="hv2-play__copy">
               <h2 id="hv2-play-title" className="hv2-h2">Short briefs and things I build to learn.</h2>
               <p className="hv2-lede">Concept sprints, design assignments, and AI experiments with Claude Code, motion and prototypes.</p>
-              <Link to="/v2/playground" className="hv2-btn hv2-btn--white">Enter the playground</Link>
+              <Link to="/playground" className="hv2-btn hv2-btn--white">Enter the playground</Link>
             </Rise>
           </div>
 

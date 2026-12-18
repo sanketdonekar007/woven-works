@@ -5,6 +5,7 @@ import { PasswordProtectedProject } from "@/components/PasswordProtectedProject"
 import { projects as projectData } from "@/data/projects";
 import { lockedProjects } from "@/data/lockedProjects";
 import { Rise, useMediaQuery, useReducedMotion } from "./shared";
+import { v1Path } from "@/lib/routes";
 
 export type WorkProject = {
   slug: string;
@@ -33,11 +34,11 @@ const meta = (slug: string) => {
 
 const ProjectLink = ({ slug, locked, className, children }: { slug: string; locked: boolean; className?: string; children: React.ReactNode }) =>
   locked ? (
-    <PasswordProtectedProject to={`/projects/${slug}`} className={className}>
+    <PasswordProtectedProject to={v1Path(`/projects/${slug}`)} className={className}>
       {children}
     </PasswordProtectedProject>
   ) : (
-    <Link to={`/projects/${slug}`} className={className}>
+    <Link to={v1Path(`/projects/${slug}`)} className={className}>
       {children}
     </Link>
   );

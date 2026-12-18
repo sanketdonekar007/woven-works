@@ -11,6 +11,7 @@ import { HeroRotatingWord } from "@/components/home/HeroRotatingWord";
 import { SectionHead } from "@/components/home/SectionHead";
 import { WorkStack, type WorkProject } from "@/components/home/WorkStack";
 import { projects, skillChips, reviews } from "@/data/home";
+import { v1Path } from "@/lib/routes";
 
 const HERO_PHRASES = [
   "complex systems.",
@@ -103,12 +104,12 @@ const Index = () => {
       <header className={`header${scrolled ? " scrolled" : ""}`}>
         <div className="w-full max-w-[1200px] mx-auto flex justify-between items-center">
           <div className="logo">
-            <Link to="/"><div className="logo-image" aria-label="SD" /></Link>
+            <Link to={v1Path()}><div className="logo-image" aria-label="SD" /></Link>
           </div>
           <nav className="navigation">
             <ul>
               <li><AnimatedLink href="#works">Works</AnimatedLink></li>
-              <li><AnimatedLink to="/about">About</AnimatedLink></li>
+              <li><AnimatedLink to={v1Path("/about")}>About</AnimatedLink></li>
               <li><AnimatedLink href="/Sanket_Donekar_UX_Designer_CV.pdf" target="_blank" rel="noopener noreferrer">Resume</AnimatedLink></li>
               <li><ThemeToggle /></li>
             </ul>

@@ -16,6 +16,7 @@ import NotFound from "./pages/NotFound";
 import { CursorAndProgress } from "./components/CursorAndProgress";
 import { SnakeGame } from "./components/SnakeGame";
 import { ThemeProvider } from "next-themes";
+import { isV1Path } from "@/lib/routes";
 
 const queryClient = new QueryClient();
 
@@ -29,12 +30,18 @@ const ScrollToTop = () => {
   return null;
 };
 
-/* The "Trip" type system styles every route except the v2 preview,
-   which brings its own type (Hanken Grotesk) and must not inherit Trip's
-   heading font, weights and size remaps. */
+/* The "Trip" type system styles the original portfolio (/v1) only; v2 brings
+   its own type (Hanken Grotesk) and must not inherit Trip's heading font,
+   weights and size remaps. */
 const useIsV2 = () => {
   const { pathname } = useLocation();
-  return pathname === "/v2" || pathname.startsWith("/v2/");
+  return !isV1Path(pathname);
+};
+
+/* /v2/about#x → /about#x, and so on. */
+const FromV2 = () => {
+  const { pathname, search, hash } = useLocation();
+  return <Navigate to={`${pathname.replace(/^\/v2/, "") || "/"}${search}${hash}`} replace />;
 };
 
 const TypeShell = ({ children }: { children: React.ReactNode }) => {
@@ -80,14 +87,16 @@ const App = () => (
           <ClassicExtras />
           <TypeShell>
             <Routes>
-              <Route path="/" element={<Index />} />
-              <Route path="/v2" element={<HomeV2 />} />
-              <Route path="/v2/playground" element={<PlaygroundV2 />} />
-              <Route path="/v2/about" element={<AboutV2 />} />
-              <Route path="/v2/projects/:slug" element={<CaseStudyV2 />} />
-              <Route path="/v2/*" element={<Navigate to="/v2" replace />} />
-              <Route path="/about" element={<About />} />
-              <Route path="/projects/:projectId" element={<ProjectDetail />} />
+              <Route path="/" element={<HomeV2 />} />
+              <Route path="/playground" element={<PlaygroundV2 />} />
+              <Route path="/about" element={<AboutV2 />} />
+              <Route path="/projects/:slug" element={<CaseStudyV2 />} />
+              {/* The original portfolio, kept as it was. */}
+              <Route path="/v1" element={<Index />} />
+              <Route path="/v1/about" element={<About />} />
+              <Route path="/v1/projects/:projectId" element={<ProjectDetail />} />
+              {/* Links shared while v2 lived at /v2 keep working. */}
+              <Route path="/v2/*" element={<FromV2 />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </TypeShell>

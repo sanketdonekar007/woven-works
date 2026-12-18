@@ -4,6 +4,7 @@ import { ArrowRight, ArrowUpRight, ChevronDown } from "lucide-react";
 import { RevealOnScroll } from "./RevealOnScroll";
 import { TalentAxisPrototype } from "./TalentAxisPrototype";
 import { TALENTAXIS_LIVE_URL } from "@/data/talentaxisPrototype";
+import { v1Path } from "@/lib/routes";
 
 /* TalentAxis · Recruiter app (mobile).
    Chapter structure: the problem → the decisions → what we built, with a fold-out for detail.
@@ -650,7 +651,7 @@ export const TalentAxisCaseStudy = () => (
 
             <RevealOnScroll>
                 <Link
-                    to="/projects/vstatecompliance"
+                    to={v1Path("/projects/vstatecompliance")}
                     className="group mt-14 flex flex-col gap-6 overflow-hidden rounded-[24px] border border-white/10 p-6 transition-colors hover:border-white/25 md:flex-row md:items-center md:p-8"
                 >
                     <img src="/lovable-uploads/filenow3.jpg" alt="" className="h-40 w-full rounded-[16px] object-cover md:h-32 md:w-56" />

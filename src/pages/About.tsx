@@ -12,6 +12,7 @@ import {
 import { TextReveal } from "@/components/TextReveal";
 import { ScrollTextReveal } from "@/components/home/shared";
 import { experience, skills, tools, photos as collagePhotos, roles } from "@/data/about";
+import { v1Path } from "@/lib/routes";
 
 /* Metrics inside experience bullets are shown in the accent colour. */
 const METRIC = /(\d+ min to \d+ min|\d+–\d+%|\d+%)/;
@@ -161,12 +162,12 @@ const About = () => {
       <header className={`header${scrolled ? " scrolled" : ""}`}>
         <div className="w-full max-w-[1200px] mx-auto flex justify-between items-center">
           <div className="logo">
-            <Link to="/"><div className="logo-image" aria-label="SD" /></Link>
+            <Link to={v1Path()}><div className="logo-image" aria-label="SD" /></Link>
           </div>
           <nav className="navigation">
             <ul>
-              <li><AnimatedLink href="/#works">Works</AnimatedLink></li>
-              <li><AnimatedLink to="/about" className="active">About Me</AnimatedLink></li>
+              <li><AnimatedLink href={v1Path("/#works")}>Works</AnimatedLink></li>
+              <li><AnimatedLink to={v1Path("/about")} className="active">About Me</AnimatedLink></li>
               <li><AnimatedLink href="/Sanket_Donekar_UX_Designer_CV.pdf" target="_blank" rel="noopener noreferrer">Resume</AnimatedLink></li>
               <li><ThemeToggle /></li>
             </ul>

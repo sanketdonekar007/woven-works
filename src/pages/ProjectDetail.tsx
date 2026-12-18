@@ -8,6 +8,7 @@ import { ExternalLink, ChevronLeft } from "lucide-react";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { TalentAxisCaseStudy, TalentAxisSidebar } from "@/components/TalentAxisCaseStudy";
 import { ManasCaseStudy, ManasSidebar } from "@/components/ManasCaseStudy";
+import { v1Path } from "@/lib/routes";
 
 const ProjectDetail = () => {
   const { projectId } = useParams();
@@ -93,7 +94,7 @@ const ProjectDetail = () => {
       <div className="min-h-screen flex flex-col items-center justify-center text-center px-8 bg-background">
         <h1 className="text-[28px] font-medium tracking-tight leading-[1.1] text-foreground mb-4">Project Not Found</h1>
         <p className="text-muted-foreground mb-8">Sorry, the project you're looking for doesn't exist.</p>
-        <Link to="/" className="text-foreground font-medium border-b-2 border-foreground pb-1">Back to Home</Link>
+        <Link to={v1Path()} className="text-foreground font-medium border-b-2 border-foreground pb-1">Back to Home</Link>
       </div>
     );
   }
@@ -119,7 +120,7 @@ const ProjectDetail = () => {
             />
             {passwordError && <p role="alert" className="text-sm text-red-400">Incorrect password. Please try again.</p>}
             <button type="submit" className="w-full h-12 rounded-full bg-foreground text-background text-sm font-medium hover:opacity-90 transition-opacity">View Case Study</button>
-            <Link to="/" className="flex h-11 items-center justify-center text-sm text-muted-foreground hover:text-foreground">Back to portfolio</Link>
+            <Link to={v1Path()} className="flex h-11 items-center justify-center text-sm text-muted-foreground hover:text-foreground">Back to portfolio</Link>
           </form>
         </div>
       </div>
@@ -192,7 +193,7 @@ const ProjectDetail = () => {
       <nav className="fixed top-0 left-0 w-full z-50 px-4 sm:px-8 py-4 sm:py-5 flex items-center justify-between backdrop-blur-[12px] transition-all duration-300"
         style={{ background: 'rgba(0,0,0,0.8)', borderBottom: '1px solid rgba(255,255,255,0.08)' }}>
         <div className="flex items-center gap-3 min-w-0 flex-1 lg:flex-none">
-          <Link to="/" state={{ restoreScroll: true }} className="case-study-back flex items-center gap-2 flex-shrink-0" style={{ color: '#fff' }}>
+          <Link to={v1Path()} state={{ restoreScroll: true }} className="case-study-back flex items-center gap-2 flex-shrink-0" style={{ color: '#fff' }}>
             <div className="case-study-back-icon w-8 h-8 rounded-full flex items-center justify-center transition-all duration-300 hover:bg-white/10"
               style={{ border: '1px solid rgba(255,255,255,0.15)' }}>
               <ChevronLeft className="w-3.5 h-3.5" />

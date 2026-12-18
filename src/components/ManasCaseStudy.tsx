@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, ChevronDown } from "lucide-react";
 import { RevealOnScroll } from "./RevealOnScroll";
+import { v1Path } from "@/lib/routes";
 
 /* Manas Clinic · psychiatry practice system (web, three desks).
    Same chapter pattern as TalentAxis: the problem → the decisions → what we built.
@@ -950,7 +951,7 @@ export const ManasCaseStudy = () => (
 
             <RevealOnScroll>
                 <Link
-                    to="/projects/talentaxis"
+                    to={v1Path("/projects/talentaxis")}
                     className="group mt-14 flex flex-col gap-6 overflow-hidden rounded-[24px] border border-white/10 p-6 transition-colors hover:border-white/25 md:flex-row md:items-center md:p-8"
                 >
                     <img src="/covers/talentaxis.webp" alt="" className="h-40 w-full rounded-[16px] object-cover md:h-32 md:w-56" />
