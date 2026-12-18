@@ -1019,8 +1019,35 @@ html.dark .hv2 .hv2-ab-life { background: #8a3c26; }
 .cs-row--outcome h2 { color: #fff; }
 .cs-row--outcome .cs-body, .cs-row--outcome .cs-note { color: rgba(255, 255, 255, 0.82); }
 .cs-row--outcome .cs-body b { color: #fff; }
+.cs-row--outcome .cs-sub { color: #fff; }
 .cs-row--outcome .cs-list li::before { background: #f08a63; }
 .cs + .hv2-contact { padding-top: 120px; }
+
+/* Hand-written studies: steps inside a chapter, phone screens, decision cards */
+.cs-row__grid--next { margin-top: 56px; }
+.cs-row__head { display: grid; gap: 10px; align-content: start; }
+.cs-step { font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--rust); }
+.cs-phones {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 200px)); justify-content: center; gap: 36px 28px;
+  padding: 40px 32px; background: var(--mist);
+}
+.cs-phones--small { grid-template-columns: repeat(auto-fit, minmax(100px, 140px)); gap: 28px 20px; }
+.cs-phone { margin: 0; }
+.cs-phone img {
+  display: block; width: 100%; aspect-ratio: 390 / 844; object-fit: cover; object-position: top;
+  border-radius: 20px; background: #fff; box-shadow: 0 0 0 1px var(--line), 0 18px 40px -22px rgba(0, 0, 0, 0.45);
+}
+.cs-phone figcaption { display: grid; gap: 4px; margin-top: 14px; font-size: 14px; line-height: 1.5; color: var(--ink-2); }
+.cs-phone figcaption b { font-weight: 600; color: var(--ink); }
+.cs-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.cs-cards article { padding: 28px 32px; background: var(--mist); }
+.cs-cards h4 { margin-top: 12px; font-size: 19px; font-weight: 500; line-height: 1.35; color: var(--ink); }
+.cs-cards p { margin-top: 8px; font-size: 16px; line-height: 1.6; color: var(--ink-2); }
+.cs-tag--accent { color: var(--rust); }
+/* Content styled for a dark page (the TalentAxis prototype) gets its own dark band. */
+.cs-row--dark { margin-top: 32px; padding: 56px 48px; border-top: 0; color: #fff; background: #0b1416; }
+.cs-row--dark + .cs-row { border-top: 0; }
+.cs-row--dark .cs-wide { margin-top: 0; }
 
 @media (max-width: 1100px) {
   .cs-head h1 { font-size: 56px; }
@@ -1046,6 +1073,11 @@ html.dark .hv2 .hv2-ab-life { background: #8a3c26; }
   .cs-proto { height: 560px; }
   .cs-row--outcome { padding: 32px 20px; }
   .cs-metrics strong { font-size: 42px; }
+  .cs-row__grid--next { margin-top: 40px; }
+  .cs-phones { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 14px; padding: 24px 16px; }
+  .cs-cards { grid-template-columns: 1fr; }
+  .cs-cards article { padding: 22px 20px; }
+  .cs-row--dark { padding: 32px 20px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .cs-rail a, .cs-rail a::before { transition: none; }

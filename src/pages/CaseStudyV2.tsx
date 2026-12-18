@@ -6,6 +6,8 @@ import { BlockRenderer } from "@/components/ProjectBlocks";
 import { LazyVideo } from "@/components/LazyVideo";
 import { Rise } from "@/components/home/shared";
 import { V2Contact, V2Nav, hasV2CaseStudy } from "@/components/v2/V2Chrome";
+import { talentAxisV2 } from "@/components/v2/TalentAxisV2";
+import type { CaseChapter, CustomStudy } from "@/components/v2/caseTypes";
 import "@/styles/home-v2.css";
 
 /* v2 case study, in the reference's structure: big title, hero, a sticky
@@ -373,18 +375,57 @@ const ChapterRow = ({ c }: { c: Chapter }) => (
   </section>
 );
 
+/* Hand-written studies: each segment's text, then its visuals, in order. */
+const CUSTOM: Record<string, CustomStudy> = { talentaxis: talentAxisV2 };
+
+const CustomRow = ({ c }: { c: CaseChapter }) => (
+  <section
+    id={c.id}
+    className={`cs-row${c.outcome ? " cs-row--outcome" : ""}${c.dark ? " cs-row--dark" : ""}`}
+    aria-label={c.outcome ? "Outcome" : c.title}
+  >
+    {c.segments.map((s, i) => (
+      <Fragment key={i}>
+        {!c.bare && (i === 0 || s.body) && (
+          <Rise className={`cs-row__grid${i > 0 ? " cs-row__grid--next" : ""}`}>
+            <div className="cs-row__head">
+              {i === 0 && <h2>{c.outcome ? "Outcome" : c.title}</h2>}
+              {i === 0 && c.outcome && <p className="cs-note">{c.title}</p>}
+              {s.label && <p className="cs-step">{s.label}</p>}
+            </div>
+            <div className="cs-body">{s.body}</div>
+          </Rise>
+        )}
+        {s.wide && <div className="cs-wide">{s.wide}</div>}
+      </Fragment>
+    ))}
+  </section>
+);
+
 /* ─── Page ────────────────────────────────────────────── */
 
 const CaseStudyV2 = () => {
   const { slug = "" } = useParams();
   const project = projects[slug];
-  const chapters = useMemo(() => (project ? chaptersFor(project) : []), [project]);
+  const custom = CUSTOM[slug];
+  const chapters = useMemo(() => (project && !custom ? chaptersFor(project) : []), [project, custom]);
+  // What the contents rail lists, in page order.
+  const railItems = useMemo(
+    () =>
+      custom
+        ? [...custom.chapters.filter((c) => !c.outcome), ...custom.chapters.filter((c) => c.outcome)].map((c) => ({
+            id: c.id,
+            title: c.outcome ? "Outcome" : c.title,
+          }))
+        : [...chapters.filter((c) => !c.outcome), ...chapters.filter((c) => c.outcome).map((c) => ({ ...c, title: "Outcome" }))],
+    [custom, chapters]
+  );
   const [active, setActive] = useState("cs-summary");
 
   useEffect(() => window.scrollTo(0, 0), [slug]);
 
   useEffect(() => {
-    const ids = ["cs-summary", ...chapters.map((c) => c.id)];
+    const ids = ["cs-summary", ...railItems.map((c) => c.id)];
     const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((e) => e.isIntersecting && setActive(e.target.id));
@@ -396,7 +437,7 @@ const CaseStudyV2 = () => {
       if (el) io.observe(el);
     });
     return () => io.disconnect();
-  }, [chapters]);
+  }, [railItems]);
 
   // Locked, hand-built or missing studies stay on the current pages for now.
   if (!project || !hasV2CaseStudy(slug)) return <Navigate to={`/projects/${slug}`} replace />;
@@ -408,7 +449,7 @@ const CaseStudyV2 = () => {
     { k: "Timeline", v: [project.duration, project.timeline].filter(Boolean).join(" · ") },
     { k: "Platforms", v: project.platforms },
   ].filter((f) => f.v);
-  const links = (project.links ?? []).filter((l) => l.text && l.url);
+  const links = [...(project.links ?? []), ...(custom?.links ?? [])].filter((l) => l.text && l.url);
   const outcome = chapters.filter((c) => c.outcome);
   const rest = chapters.filter((c) => !c.outcome);
 
@@ -431,7 +472,7 @@ const CaseStudyV2 = () => {
             </Link>
             <nav>
               <ol>
-                {[{ id: "cs-summary", title: "Summary" }, ...rest, ...outcome.map((c) => ({ ...c, title: "Outcome" }))].map((c) => (
+                {[{ id: "cs-summary", title: "Summary" }, ...railItems].map((c) => (
                   <li key={c.id}>
                     <a href={`#${c.id}`} className={active === c.id ? "is-active" : undefined} onClick={(e) => {
                       e.preventDefault();
@@ -479,12 +520,25 @@ const CaseStudyV2 = () => {
               </Rise>
             </section>
 
-            {rest.map((c) => (
-              <ChapterRow key={c.id} c={c} />
-            ))}
-            {outcome.map((c) => (
-              <ChapterRow key={c.id} c={c} />
-            ))}
+            {custom ? (
+              <>
+                {custom.chapters.filter((c) => !c.outcome).map((c) => (
+                  <CustomRow key={c.id} c={c} />
+                ))}
+                {custom.chapters.filter((c) => c.outcome).map((c) => (
+                  <CustomRow key={c.id} c={c} />
+                ))}
+              </>
+            ) : (
+              <>
+                {rest.map((c) => (
+                  <ChapterRow key={c.id} c={c} />
+                ))}
+                {outcome.map((c) => (
+                  <ChapterRow key={c.id} c={c} />
+                ))}
+              </>
+            )}
           </div>
         </div>
       </main>

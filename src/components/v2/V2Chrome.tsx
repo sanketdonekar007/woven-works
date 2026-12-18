@@ -12,9 +12,10 @@ export const RESUME = "/Sanket_Donekar_UX_Designer_CV.pdf";
 export const LINKEDIN = "https://www.linkedin.com/in/sanketworks/";
 /* Block-based, unlocked case studies have a v2 page; the hand-built and
    password-protected ones still open the current pages. */
+const HAND_WRITTEN_V2 = new Set(["talentaxis"]); // studies with their own v2 content (CaseStudyV2's CUSTOM)
 export const hasV2CaseStudy = (slug: string) => {
   const p = projects[slug];
-  return !!p && !p.isProtected && !!p.blocks?.length;
+  return !!p && !p.isProtected && (!!p.blocks?.length || HAND_WRITTEN_V2.has(slug));
 };
 export const caseHref = (slug: string) => (hasV2CaseStudy(slug) ? `/v2/projects/${slug}` : `/projects/${slug}`);
 
