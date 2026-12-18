@@ -286,6 +286,10 @@ export interface ProjectData {
     blocks?: ProjectBlock[];
 }
 
+/* Case studies that are written but not published: no card links to them and
+   their addresses show "not found" on both the original site and v2. */
+export const UNPUBLISHED = new Set(["manasclinic"]);
+
 export const projects: Record<string, ProjectData> = {
     // CheckAlt and AccuRest live in src/private and are left out of the production build.
     ...privateProjects,

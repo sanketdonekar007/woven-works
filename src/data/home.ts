@@ -17,18 +17,7 @@ export const projects = [
     category: "HR Tech · AI · Mobile",
     featured: true,
   },
-  {
-    slug: "manasclinic",
-    year: "2026",
-    metric: "3 desks · 1 record · In development",
-    title: "Manas Clinic, Psychiatry Practice System",
-    description:
-      "I designed the system for a one-doctor psychiatry clinic: reception, the doctor's room and the medical store work from one record, and each desk sees only its part.",
-    image: "/covers/manas.webp",
-    alt: "Manas Clinic doctor's day with a risk alert and a prescription",
-    category: "HealthTech · Mental health · Web + Mobile",
-    featured: true,
-  },
+  // Manas Clinic is kept off both home pages until it is ready to publish.
   {
     slug: "tutoronboarding",
     year: "2025",

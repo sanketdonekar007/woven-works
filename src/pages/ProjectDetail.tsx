@@ -2,7 +2,7 @@
 import { useParams, Link } from "react-router-dom";
 import { useEffect, useState, useRef } from "react";
 import { RevealOnScroll } from "../components/RevealOnScroll";
-import { projects } from "@/data/projects";
+import { projects, UNPUBLISHED } from "@/data/projects";
 import { BlockRenderer } from "@/components/ProjectBlocks";
 import { ExternalLink, ChevronLeft } from "lucide-react";
 import { ThemeToggle } from "@/components/ThemeToggle";
@@ -11,7 +11,7 @@ import { ManasCaseStudy, ManasSidebar } from "@/components/ManasCaseStudy";
 
 const ProjectDetail = () => {
   const { projectId } = useParams();
-  const project = projectId ? projects[projectId] : null;
+  const project = projectId && !UNPUBLISHED.has(projectId) ? projects[projectId] : null;
 
   const [activeSection, setActiveSection] = useState<number>(-1);
   const sectionRefs = useRef<(HTMLDivElement | null)[]>([]);

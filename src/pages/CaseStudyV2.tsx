@@ -1,7 +1,7 @@
 import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
-import { projects, type ProjectBlock, type ProjectData } from "@/data/projects";
+import { projects, UNPUBLISHED, type ProjectBlock, type ProjectData } from "@/data/projects";
 import { BlockRenderer } from "@/components/ProjectBlocks";
 import { LazyVideo } from "@/components/LazyVideo";
 import { Rise } from "@/components/home/shared";
@@ -406,7 +406,7 @@ const CustomRow = ({ c }: { c: CaseChapter }) => (
 
 const CaseStudyV2 = () => {
   const { slug = "" } = useParams();
-  const project = projects[slug];
+  const project = UNPUBLISHED.has(slug) ? undefined : projects[slug];
   const custom = CUSTOM[slug];
   const chapters = useMemo(() => (project && !custom ? chaptersFor(project) : []), [project, custom]);
   // What the contents rail lists, in page order.
