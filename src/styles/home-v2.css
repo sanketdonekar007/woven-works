@@ -113,10 +113,10 @@
 .hv2-hero { overflow: hidden; }
 .hv2-art {
   position: relative; height: 490px; overflow: hidden;
-  /* The garden painting at 20%: an 80% black wash over it, so the screens stay the focus. */
+  /* The garden painting at 30%: a 70% black wash over it, so the screens stay the focus. */
   background-color: #000;
   background-image:
-    linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)),
+    linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
     url("/v2/manifesto-garden.webp");
   background-size: cover, cover;
   background-position: center, 50% 45%;
