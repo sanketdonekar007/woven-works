@@ -413,7 +413,7 @@ export const projects: Record<string, ProjectData> = {
     */
     redberylwebsite: {
         id: "redberylwebsite",
-        title: "RedBeryl. Website Redesign",
+        title: "RedBeryl, Website Redesign",
         navTitle: "RedBeryl Website Redesign",
         subtitle: "Reframing a growing technology company around products, AI capabilities, and proof",
         headerImage: "/redberyl/new-homepage.png",
