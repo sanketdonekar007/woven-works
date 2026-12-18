@@ -1,93 +1,240 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Plus, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Play, Plus, X } from "lucide-react";
 import { V2Footer, V2Nav } from "@/components/v2/V2Chrome";
-import { playItems, type Media, type PlayItem } from "@/data/playgroundV2";
+import { playItems, type FilmItem, type Media, type PlayItem, type ProjectItem } from "@/data/playgroundV2";
+import { projects as projectData } from "@/data/projects";
+import { useReducedMotion } from "@/components/home/shared";
 import "@/styles/home-v2.css";
 
-/* v2 playground: a masonry wall of work and experiments. Each card opens a
-   modal with that set's screens in a scrolling two-column gallery. */
+/* v2 playground: side projects and AI films in a masonry wall.
+   A project opens as a scrolling write-up; a film plays in a viewer. */
 
 const finePointer = () => window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
-/* Small per-card size variation so the columns feel hand-placed, not gridded. */
+/* Small per-card size variation so the columns feel hand-placed. */
 const scaleFor = (i: number) => 0.9 + ((i * 37) % 8) / 100;
 
-const MediaEl = ({ m, alt, eager = false, controls = false }: { m: Media; alt: string; eager?: boolean; controls?: boolean }) =>
+/* Film cards keep a sensible shape: no taller than 4:5, no wider than 16:9. */
+const cardRatio = (r: number) => Math.min(16 / 9, Math.max(4 / 5, r));
+
+type ProjectMeta = {
+  title: string;
+  subtitle?: string;
+  intro?: string;
+  role?: string;
+  type?: string;
+  industry?: string;
+  duration?: string;
+  timeline?: string;
+  platforms?: string;
+  quote?: string;
+  accentColor?: string;
+  links?: { text: string; url: string }[];
+};
+const metaFor = (slug: string) => (projectData as Record<string, ProjectMeta>)[slug];
+const shortTitle = (t: string) => t.split(/[,.]|-(?=[A-Z])/)[0].trim();
+
+/* ─── Smooth wheel scrolling inside the modal ─────────── */
+
+/* Wheel input eases toward its target instead of jumping; keyboard, touch and
+   scrollbar dragging stay native. */
+const useSmoothWheel = (ref: React.RefObject<HTMLElement>, enabled: boolean, resetKey: unknown) => {
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || !enabled) return;
+    let target = el.scrollTop;
+    let current = el.scrollTop;
+    let frame = 0;
+
+    const max = () => el.scrollHeight - el.clientHeight;
+    const tick = () => {
+      current += (target - current) * 0.12;
+      if (Math.abs(target - current) < 0.5) current = target;
+      el.scrollTop = current;
+      frame = current === target ? 0 : requestAnimationFrame(tick);
+    };
+    const onWheel = (e: WheelEvent) => {
+      if (e.ctrlKey) return; // pinch zoom
+      e.preventDefault();
+      const unit = e.deltaMode === 1 ? 32 : e.deltaMode === 2 ? el.clientHeight : 1;
+      if (!frame) current = target = el.scrollTop;
+      target = Math.max(0, Math.min(max(), target + e.deltaY * unit));
+      if (!frame) frame = requestAnimationFrame(tick);
+    };
+    const onScroll = () => {
+      if (!frame) current = target = el.scrollTop; // scrolled by keys, touch or scrollbar
+    };
+
+    el.addEventListener("wheel", onWheel, { passive: false });
+    el.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      cancelAnimationFrame(frame);
+      el.removeEventListener("wheel", onWheel);
+      el.removeEventListener("scroll", onScroll);
+    };
+  }, [ref, enabled, resetKey]);
+};
+
+/* ─── Cards ───────────────────────────────────────────── */
+
+const MediaEl = ({ m, alt, eager = false }: { m: Media; alt: string; eager?: boolean }) =>
   m.kind === "video" ? (
-    <video
-      src={m.poster ? m.src : `${m.src}#t=1`}
-      poster={m.poster}
-      muted={!controls}
-      loop={!controls}
-      playsInline
-      controls={controls}
-      // Without a poster, load metadata so the card shows a frame from 1s in.
-      preload={controls || !m.poster ? "metadata" : "none"}
-      aria-label={alt}
-    />
+    <video src={m.poster ? m.src : `${m.src}#t=1`} poster={m.poster} controls playsInline preload="metadata" aria-label={alt} />
   ) : (
     <img src={m.src} alt={alt} loading={eager ? "eager" : "lazy"} draggable={false} />
   );
 
-/* ─── Card ────────────────────────────────────────────── */
-
 const Card = ({ item, index, onOpen }: { item: PlayItem; index: number; onOpen: () => void }) => {
   const ref = useRef<HTMLButtonElement>(null);
   const video = () => ref.current?.querySelector("video");
+  const isFilm = item.type === "film";
+  const title = isFilm ? item.title : shortTitle(metaFor(item.slug)?.title ?? item.id);
 
   return (
     <button
       ref={ref}
       type="button"
-      className="hv2-pcard"
+      className={`hv2-pcard${isFilm ? " hv2-pcard--film" : ""}`}
       style={{ "--card-scale": scaleFor(index) } as React.CSSProperties}
       onClick={onOpen}
       onMouseEnter={() => finePointer() && video()?.play().catch(() => {})}
       onMouseLeave={() => video()?.pause()}
-      aria-label={`Open ${item.title}`}
+      aria-label={isFilm ? `Play ${item.title}` : `Open ${title}`}
       aria-haspopup="dialog"
     >
-      <span className="hv2-pcard__media">
-        <MediaEl m={item.cover} alt="" />
+      <span className="hv2-pcard__media" style={isFilm ? { aspectRatio: String(cardRatio(item.ratio)) } : undefined}>
+        {isFilm ? (
+          <video
+            src={item.poster ? item.video : `${item.video}#t=1`}
+            poster={item.poster}
+            muted
+            loop
+            playsInline
+            preload={item.poster ? "none" : "metadata"}
+            aria-hidden
+          />
+        ) : (
+          <img src={item.cover.src} alt="" loading="lazy" draggable={false} />
+        )}
       </span>
-      <span className="hv2-pcard__overlay" aria-hidden>
-        <span className="hv2-pcard__title">{item.title}</span>
-        <span className="hv2-circle">
-          <Plus size={14} />
+      {isFilm && (
+        <span className="hv2-pcard__tag" aria-hidden>
+          {item.label}
         </span>
+      )}
+      <span className="hv2-pcard__overlay" aria-hidden>
+        <span className="hv2-pcard__title">{title}</span>
+        <span className="hv2-circle">{isFilm ? <Play size={12} fill="currentColor" /> : <Plus size={14} />}</span>
       </span>
     </button>
   );
 };
 
-/* ─── Modal with a scrolling gallery ──────────────────── */
+/* ─── Modal content ───────────────────────────────────── */
 
-const Preview = ({
-  item,
-  onClose,
-  onStep,
-}: {
-  item: PlayItem | null;
-  onClose: () => void;
-  onStep: (dir: 1 | -1) => void;
-}) => {
+const ProjectView = ({ item }: { item: ProjectItem }) => {
+  const m = metaFor(item.slug);
+  if (!m) return null;
+  const when = [m.duration, m.timeline].filter(Boolean).join(" · ");
+  const facts = [
+    { k: "Role", v: m.role },
+    { k: "Type", v: [m.type, m.industry].filter(Boolean).join(" · ") },
+    { k: "Timeline", v: when },
+    { k: "Platforms", v: m.platforms },
+  ].filter((f) => f.v);
+  const links = (m.links ?? []).filter((l) => l.text && l.url);
+
+  return (
+    <div className="hv2-proj" style={{ "--accent": m.accentColor ?? "var(--rust)" } as React.CSSProperties}>
+      <header className="hv2-proj__head">
+        <span className="hv2-eyebrow">
+          <i className="hv2-tick" aria-hidden />
+          Side project
+        </span>
+        <h2>{m.title}</h2>
+        {m.subtitle && <p className="hv2-proj__sub">{m.subtitle}</p>}
+        {m.intro && <p className="hv2-proj__intro">{m.intro}</p>}
+        <dl className="hv2-proj__facts">
+          {facts.map((f) => (
+            <div key={f.k}>
+              <dt>{f.k}</dt>
+              <dd>{f.v}</dd>
+            </div>
+          ))}
+        </dl>
+        {m.quote && <blockquote className="hv2-proj__quote">“{m.quote}”</blockquote>}
+        <div className="hv2-actions">
+          <Link to={`/projects/${item.slug}`} className="hv2-btn hv2-btn--sm">
+            Read the full case study <ArrowUpRight size={16} />
+          </Link>
+          {links.map((l) => (
+            <a key={l.url} href={l.url} target="_blank" rel="noopener noreferrer" className="hv2-btn hv2-btn--light hv2-btn--sm">
+              {l.text} <ArrowUpRight size={16} />
+            </a>
+          ))}
+        </div>
+      </header>
+
+      {item.chapters.map((c, ci) => (
+        <section key={c.title} className="hv2-proj__chapter" aria-label={c.title}>
+          <h3>
+            <span>{String(ci + 1).padStart(2, "0")}</span>
+            {c.title}
+          </h3>
+          <div className={`hv2-gallery${c.media.length === 1 ? " hv2-gallery--single" : ""}`}>
+            {c.media.map((md, i) => (
+              <figure key={md.src}>
+                <MediaEl m={md} alt={`${shortTitle(m.title)}, ${c.title}, ${i + 1}`} eager={ci === 0 && i < 2} />
+              </figure>
+            ))}
+          </div>
+        </section>
+      ))}
+    </div>
+  );
+};
+
+const FilmView = ({ item }: { item: FilmItem }) => {
+  const ref = useRef<HTMLVideoElement>(null);
+  useEffect(() => {
+    // Opened by a click, so playback with sound is allowed.
+    ref.current?.play().catch(() => {});
+  }, [item.id]);
+  return (
+    <figure className="hv2-film">
+      <div className="hv2-film__frame" style={{ aspectRatio: String(item.ratio) }}>
+        <video ref={ref} key={item.id} src={item.video} poster={item.poster} controls playsInline preload="auto" />
+      </div>
+      <figcaption>
+        <b>{item.title}</b>
+        <span>{item.label}</span>
+      </figcaption>
+    </figure>
+  );
+};
+
+/* ─── Modal ───────────────────────────────────────────── */
+
+const Preview = ({ item, onClose, onStep }: { item: PlayItem | null; onClose: () => void; onStep: (dir: 1 | -1) => void }) => {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const scrollerRef = useRef<HTMLDivElement>(null);
+  const reduced = useReducedMotion();
+  const isFilm = item?.type === "film";
+
+  useSmoothWheel(scrollerRef, !!item && !isFilm && !reduced, item?.id);
 
   useEffect(() => {
     const d = dialogRef.current;
     if (!d) return;
     if (item && !d.open) d.showModal();
     if (!item && d.open) d.close();
-    // Keep the page behind still while the preview is open.
     document.documentElement.style.overflow = item ? "hidden" : "";
     return () => {
       document.documentElement.style.overflow = "";
     };
   }, [item]);
 
-  // A new set starts at the top of the scroller.
   useEffect(() => {
     scrollerRef.current?.scrollTo(0, 0);
   }, [item?.id]);
@@ -95,44 +242,35 @@ const Preview = ({
   return (
     <dialog
       ref={dialogRef}
-      className="hv2-preview"
-      aria-label={item?.title}
+      className={`hv2-preview${isFilm ? " hv2-preview--film" : ""}`}
+      aria-label={item ? (item.type === "film" ? item.title : metaFor(item.slug)?.title) : undefined}
       onClose={onClose}
       onClick={(e) => e.target === e.currentTarget && onClose()}
       onKeyDown={(e) => {
+        if ((e.target as HTMLElement).tagName === "VIDEO") return; // arrows seek inside the player
         if (e.key === "ArrowRight") onStep(1);
         if (e.key === "ArrowLeft") onStep(-1);
       }}
     >
       {item && (
         <>
-          <article className="hv2-preview__panel">
+          <article key={item.id} className="hv2-preview__panel">
             <button type="button" className="hv2-circle hv2-circle--lg hv2-preview__close" onClick={onClose} aria-label="Close preview">
               <X size={20} />
             </button>
-            <div ref={scrollerRef} className="hv2-preview__scroller">
-              <header className="hv2-preview__head">
-                <h2>{item.title}</h2>
-                {item.caseStudy && (
-                  <Link to={`/projects/${item.caseStudy}`} className="hv2-btn hv2-btn--light hv2-btn--sm">
-                    Read the case study <ArrowUpRight size={16} />
-                  </Link>
-                )}
-              </header>
-              <div className={`hv2-gallery${item.gallery.length === 1 ? " hv2-gallery--single" : ""}`}>
-                {item.gallery.map((m, i) => (
-                  <figure key={m.src}>
-                    <MediaEl m={m} alt={`${item.title}, image ${i + 1}`} eager={i < 4} controls={m.kind === "video"} />
-                  </figure>
-                ))}
+            {item.type === "film" ? (
+              <FilmView item={item} />
+            ) : (
+              <div ref={scrollerRef} className="hv2-preview__scroller">
+                <ProjectView item={item} />
               </div>
-            </div>
+            )}
           </article>
           <div className="hv2-preview__nav">
-            <button type="button" className="hv2-circle hv2-circle--lg" onClick={() => onStep(-1)} aria-label="Previous project">
+            <button type="button" className="hv2-circle hv2-circle--lg" onClick={() => onStep(-1)} aria-label="Previous">
               <ArrowLeft size={20} />
             </button>
-            <button type="button" className="hv2-circle hv2-circle--lg" onClick={() => onStep(1)} aria-label="Next project">
+            <button type="button" className="hv2-circle hv2-circle--lg" onClick={() => onStep(1)} aria-label="Next">
               <ArrowRight size={20} />
             </button>
           </div>
@@ -161,7 +299,7 @@ const PlaygroundV2 = () => {
       <V2Nav />
 
       <main>
-        <section className="hv2-pgrid-page" aria-label="Design work and experiments">
+        <section className="hv2-pgrid-page" aria-label="Side projects and AI films">
           <h1 className="hv2-sr">Playground</h1>
           <div className="hv2-pgrid">
             {playItems.map((item, i) => (
