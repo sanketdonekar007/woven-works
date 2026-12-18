@@ -4,14 +4,23 @@ import { aiExperiments } from "@/data/aiExperiments";
    A project opens as a scrolling write-up (details come from its case study
    in data/projects.ts); a film opens in a player. */
 
-export type Media = { src: string; kind: "image" | "video"; poster?: string };
+export type Media = { src: string; kind: "image" | "video"; poster?: string; caption?: string };
+
+export type Chapter = {
+  title: string;
+  note: string; // one or two lines on what the frames below show
+  media: Media[];
+  layout?: "phones"; // phone screenshots shown small, side by side
+};
 
 export type ProjectItem = {
   type: "project";
   id: string;
   slug: string; // case study slug in data/projects.ts
   cover: Media;
-  chapters: { title: string; media: Media[] }[];
+  coverRatio: number; // card shape on the wall (width / height)
+  coverFocus?: string; // object-position for the crop
+  chapters: Chapter[];
 };
 
 export type FilmItem = {
@@ -26,8 +35,8 @@ export type FilmItem = {
 
 export type PlayItem = ProjectItem | FilmItem;
 
-const img = (src: string): Media => ({ src, kind: "image" });
-const vid = (src: string, poster?: string): Media => ({ src, kind: "video", poster });
+const img = (src: string, caption?: string): Media => ({ src, kind: "image", caption });
+const vid = (src: string, caption?: string): Media => ({ src, kind: "video", caption });
 const FN = "/finance";
 const LU = "/lovable-uploads";
 
@@ -37,26 +46,84 @@ const projects: ProjectItem[] = [
     id: "bajajpay",
     slug: "bajajpay",
     cover: img(`${FN}/cover-phones.webp`),
+    coverRatio: 4 / 3,
+    coverFocus: "50% 20%",
     chapters: [
-      { title: "Problem and research", media: [img(`${FN}/problem.png`), img(`${FN}/research.png`), img(`${FN}/audit.png`)] },
-      { title: "Flow and wireframes", media: [img(`${FN}/flow.png`), img(`${FN}/wireframes.png`)] },
       {
-        title: "Screens",
-        media: ["s-home-due", "s-bill-details", "s-payment", "s-success-keep", "s-reminder", "s-autopay-offer", "s-autopay-on", "s-failed", "s-not-out"].map((n) => img(`${FN}/${n}.png`)),
+        title: "The problem",
+        note: "People pay their first bill here, then go back to the UPI app they already use. The loss happens in the quiet weeks between payments.",
+        media: [img(`${FN}/problem.png`, "He pays on day 0, then nothing reaches him until the board's SMS does.")],
       },
-      { title: "Visual system", media: [img(`${FN}/foundations.png`), img(`${FN}/visual-design.png`), img(`${FN}/supporting-states.png`)] },
-      { title: "Before and after", media: [img(`${FN}/before-after.png`), img(`${FN}/metrics.png`)] },
+      {
+        title: "Research and audit",
+        note: "With no analytics access, I worked from the live app, its documented behaviour and competitor teardowns.",
+        media: [
+          img(`${FN}/research.png`, "Four insights, each tied to the screen it drove."),
+          img(`${FN}/audit.png`, "The live app already knows the due date and the early-pay price. It sits below the promos."),
+        ],
+      },
+      {
+        title: "Flow and wireframes",
+        note: "One billing cycle with three outcomes: paid, failed, and waiting for the bill.",
+        media: [
+          img(`${FN}/flow.png`, "The alert budget and the autopay rules are written onto the flow."),
+          img(`${FN}/wireframes.png`, "Six states, each with the three decisions behind it."),
+        ],
+      },
+      {
+        title: "Key screens",
+        note: "Keep the biller after a successful payment, send one alert when the bill is out, offer autopay only after the habit shows, and make a failed payment say what happened to the money.",
+        layout: "phones",
+        media: [
+          img(`${FN}/s-success-keep.png`, "Keep it for next month"),
+          img(`${FN}/s-reminder.png`, "One alert, when it's out"),
+          img(`${FN}/s-home-due.png`, "Found again on home"),
+          img(`${FN}/s-autopay-offer.png`, "Autopay, offered once earned"),
+          img(`${FN}/s-failed.png`, "Failure says where the money is"),
+        ],
+      },
+      {
+        title: "Foundations",
+        note: "Calm finance: big numbers and short supporting text, because people scan bills rather than read them.",
+        media: [img(`${FN}/foundations.png`)],
+      },
+      {
+        title: "Before and after",
+        note: "The same live screens, before and after, plus how I'd know it worked.",
+        media: [
+          img(`${FN}/before-after.png`),
+          img(`${FN}/metrics.png`, "Test and holdout cohorts over two billing cycles, with the kill criterion named before launch."),
+        ],
+      },
     ],
   },
   {
     type: "project",
     id: "whatsapp",
     slug: "whatsapp",
-    cover: img(`${LU}/whatsapp-feature.jpg`),
+    cover: img(`${LU}/whatsapp-header.jpg`),
+    coverRatio: 16 / 10,
     chapters: [
-      { title: "The concept", media: [img(`${LU}/whatsapp-header.jpg`), img(`${LU}/whatsapp-feature.jpg`)] },
-      { title: "Prototype", media: [vid(`${LU}/whatsapp-mp4.mp4`)] },
-      { title: "Edge and error states", media: [img(`${LU}/whatsapp-edge-error.png`)] },
+      {
+        title: "The idea",
+        note: "A voice note becomes text, but only when you ask for it. It's for people who can't play audio in a meeting, on a loud commute, or because they can't hear it, and for anyone hunting for one address inside a two-minute note.",
+        media: [img(`${LU}/whatsapp-header.jpg`, "Voice in, text out, inside the same bubble.")],
+      },
+      {
+        title: "How it works",
+        note: "Transcription stays hidden until you play or reveal it, runs on the device so end-to-end encryption holds, and lets you search inside the note.",
+        media: [img(`${LU}/whatsapp-gif.gif`, "Play to expand, search inline, matches highlighted.")],
+      },
+      {
+        title: "Prototype",
+        note: "The flow inside the existing WhatsApp chat, with no new screens to learn.",
+        media: [vid(`${LU}/whatsapp-mp4.mp4`)],
+      },
+      {
+        title: "Edge and error states",
+        note: "Offline mode, too much background noise, and a missing language pack.",
+        media: [img(`${LU}/whatsapp-edge-error.png`)],
+      },
     ],
   },
   {
@@ -64,10 +131,28 @@ const projects: ProjectItem[] = [
     id: "langlang",
     slug: "langlang",
     cover: img(`${LU}/langlang.png`),
+    coverRatio: 7 / 5,
     chapters: [
-      { title: "The app", media: [img(`${LU}/langlang-header.png`), img(`${LU}/lang-ui.gif`), img(`${LU}/lang-onboarding.gif`), img(`${LU}/langlang.png`)] },
-      { title: "Structure and flows", media: [img(`${LU}/ia-lang.png`), img(`${LU}/userflow-lang.png`), img(`${LU}/journey-lang.png`)] },
-      { title: "Edge and empty states", media: [img(`${LU}/langlang-edge-empty.png`)] },
+      {
+        title: "Who it's for",
+        note: "Adult learners quit when streaks turn into anxiety. I mapped what they feel and how other apps keep them coming back.",
+        media: [img(`${LU}/empathy-lang.png`, "Empathy map"), img(`${LU}/comp-lang.png`, "Habit loops and onboarding drop-off across competitors.")],
+      },
+      {
+        title: "Structure and flows",
+        note: "The reframe is cumulative milestone rings instead of daily streaks, carried through the app's structure and main flows.",
+        media: [img(`${LU}/ia-lang.png`, "Information architecture"), img(`${LU}/userflow-lang.png`, "User flow")],
+      },
+      {
+        title: "Onboarding and UI",
+        note: "Onboarding that sets a goal before the first lesson, then the screens built on it.",
+        media: [img(`${LU}/lang-onboarding.gif`, "Onboarding"), img(`${LU}/lang-ui.gif`, "High-fidelity screens")],
+      },
+      {
+        title: "Edge and empty states",
+        note: "Empty onboarding, offline drill fallbacks, and progress reset warnings.",
+        media: [img(`${LU}/langlang-edge-empty.png`)],
+      },
     ],
   },
 ];

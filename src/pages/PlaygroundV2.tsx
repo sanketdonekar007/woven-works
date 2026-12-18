@@ -15,8 +15,8 @@ const finePointer = () => window.matchMedia("(hover: hover) and (pointer: fine)"
 /* Small per-card size variation so the columns feel hand-placed. */
 const scaleFor = (i: number) => 0.9 + ((i * 37) % 8) / 100;
 
-/* Film cards keep a sensible shape: no taller than 4:5, no wider than 16:9. */
-const cardRatio = (r: number) => Math.min(16 / 9, Math.max(4 / 5, r));
+/* Cards stay short: never taller than square, never wider than 16:9. */
+const cardRatio = (r: number) => Math.min(16 / 9, Math.max(1, r));
 
 type ProjectMeta = {
   title: string;
@@ -103,7 +103,7 @@ const Card = ({ item, index, onOpen }: { item: PlayItem; index: number; onOpen: 
       aria-label={isFilm ? `Play ${item.title}` : `Open ${title}`}
       aria-haspopup="dialog"
     >
-      <span className="hv2-pcard__media" style={isFilm ? { aspectRatio: String(cardRatio(item.ratio)) } : undefined}>
+      <span className="hv2-pcard__media" style={{ aspectRatio: String(cardRatio(isFilm ? item.ratio : item.coverRatio)) }}>
         {isFilm ? (
           <video
             src={item.poster ? item.video : `${item.video}#t=1`}
@@ -115,7 +115,7 @@ const Card = ({ item, index, onOpen }: { item: PlayItem; index: number; onOpen: 
             aria-hidden
           />
         ) : (
-          <img src={item.cover.src} alt="" loading="lazy" draggable={false} />
+          <img src={item.cover.src} alt="" loading="lazy" draggable={false} style={{ objectPosition: item.coverFocus }} />
         )}
       </span>
       {isFilm && (
@@ -182,10 +182,12 @@ const ProjectView = ({ item }: { item: ProjectItem }) => {
             <span>{String(ci + 1).padStart(2, "0")}</span>
             {c.title}
           </h3>
-          <div className={`hv2-gallery${c.media.length === 1 ? " hv2-gallery--single" : ""}`}>
+          <p className="hv2-proj__note">{c.note}</p>
+          <div className={`hv2-gallery${c.layout === "phones" ? " hv2-gallery--phones" : ""}`}>
             {c.media.map((md, i) => (
               <figure key={md.src}>
-                <MediaEl m={md} alt={`${shortTitle(m.title)}, ${c.title}, ${i + 1}`} eager={ci === 0 && i < 2} />
+                <MediaEl m={md} alt={md.caption ?? `${shortTitle(m.title)}, ${c.title}, ${i + 1}`} eager={ci === 0 && i < 2} />
+                {md.caption && <figcaption>{md.caption}</figcaption>}
               </figure>
             ))}
           </div>

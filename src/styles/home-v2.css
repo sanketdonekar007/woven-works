@@ -449,7 +449,8 @@
   transition: transform 240ms var(--ease-out);
 }
 .hv2-pcard__media { display: block; }
-.hv2-pcard__media img, .hv2-pcard__media video { display: block; width: 100%; height: auto; }
+.hv2-pcard__media { position: relative; overflow: hidden; }
+.hv2-pcard__media img, .hv2-pcard__media video { display: block; width: 100%; height: 100%; object-fit: cover; }
 .hv2-pcard__overlay {
   position: absolute; inset: auto 0 0 0; display: flex; align-items: flex-end; justify-content: space-between; gap: 12px;
   padding: 40px 14px 12px; color: #fff; pointer-events: none;
@@ -495,10 +496,18 @@
 .hv2-preview__scroller { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 20px; scrollbar-width: thin; }
 .hv2-preview__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; padding: 4px 60px 20px 2px; }
 .hv2-preview__head h2 { font-size: 24px; font-weight: 400; line-height: 1.25; letter-spacing: -0.01em; }
-.hv2-gallery { columns: 2; column-gap: 12px; }
-.hv2-gallery--single { columns: 1; }
-.hv2-gallery figure { margin: 0 0 12px; break-inside: avoid; overflow: hidden; background: var(--mist); }
-.hv2-gallery img, .hv2-gallery video { display: block; width: 100%; height: auto; }
+/* One frame per row, so each frame reads at full width. */
+.hv2-gallery { display: grid; gap: 20px; }
+.hv2-gallery figure { margin: 0; }
+.hv2-gallery img, .hv2-gallery video { display: block; width: 100%; height: auto; background: var(--mist); }
+.hv2-gallery figcaption { margin: 10px 20px 0; font-size: 14px; line-height: 1.5; color: var(--ink-3); }
+/* Phone screens: small, side by side, in one band */
+.hv2-gallery--phones {
+  grid-template-columns: repeat(auto-fit, minmax(130px, 168px)); justify-content: center; gap: 24px 18px;
+  padding: 28px 20px; background: var(--mist); border-radius: 4px;
+}
+.hv2-gallery--phones img { border-radius: 14px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12); }
+.hv2-gallery--phones figcaption { margin: 10px 0 0; font-size: 13px; text-align: center; }
 .hv2-gallery video { background: #061321; }
 .hv2-preview__nav { display: flex; gap: 8px; }
 .hv2-preview__nav .hv2-circle { color: #fff; }
@@ -524,6 +533,7 @@
 .hv2-proj__head .hv2-actions { margin-top: 28px; }
 .hv2-proj__chapter { padding: 40px 4px 4px; }
 .hv2-proj__chapter h3 { display: flex; align-items: baseline; gap: 12px; margin: 0 20px 16px; font-size: 22px; font-weight: 400; letter-spacing: -0.01em; }
+.hv2-proj__note { max-width: 680px; margin: -4px 20px 20px; font-size: 16px; line-height: 1.6; color: var(--ink-2); }
 .hv2-proj__chapter h3 span { font-size: 13px; font-weight: 600; letter-spacing: 0.08em; color: var(--accent); }
 
 /* Film viewer: the video itself is the panel */
@@ -547,7 +557,9 @@
   .hv2-preview__scroller { padding: 12px; }
   .hv2-preview__head { padding: 2px 52px 12px 2px; }
   .hv2-preview__head h2 { font-size: 19px; }
-  .hv2-gallery { columns: 1; }
+  .hv2-gallery--phones { grid-template-columns: repeat(2, minmax(0, 150px)); padding: 20px 12px; }
+  .hv2-proj__note { margin: -4px 4px 16px; font-size: 15px; }
+  .hv2-gallery figcaption { margin-inline: 4px; }
   .hv2-proj__head { padding: 16px 8px 4px; }
   .hv2-proj__head h2 { font-size: 28px; }
   .hv2-proj__sub { font-size: 17px; }
@@ -556,7 +568,6 @@
   .hv2-proj__chapter h3 { margin: 0 4px 12px; font-size: 19px; }
   .hv2-film__frame { height: auto; width: calc(100vw - 24px); max-height: calc(100dvh - 160px); }
   .hv2-preview--film .hv2-preview__close { top: 8px; right: 8px; }
-  .hv2-gallery figure { margin-bottom: 10px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .hv2-pcard { transition: none; }
