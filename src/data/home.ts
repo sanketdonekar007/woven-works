@@ -21,6 +21,7 @@ export const projects = [
   {
     slug: "tutoronboarding",
     year: "2025",
+    question: "How do you verify a tutor without losing them halfway through?",
     metric: "8-step verification · Shipped",
     title: "Locate Tutors, Onboarding & Verification",
     description:
