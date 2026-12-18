@@ -159,7 +159,7 @@ const QuoteDeck = () => {
           return (
             <figure
               key={r.name}
-              className={`hv2-qcard${d === 0 ? " is-active" : ""}`}
+              className={`hv2-qcard${d === 0 ? " is-active" : ""}${Math.abs(d) === 2 ? " is-edge" : ""}`}
               style={style}
               onClick={() => d !== 0 && setActive(i)}
               aria-hidden={d !== 0}
