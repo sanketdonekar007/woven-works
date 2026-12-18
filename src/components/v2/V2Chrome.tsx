@@ -3,7 +3,6 @@ import { Link, useLocation } from "react-router-dom";
 import { ArrowUpRight, Check, Copy, X } from "lucide-react";
 import { Rise } from "@/components/home/shared";
 import { projects } from "@/data/projects";
-import { ThemeToggle } from "@/components/ThemeToggle";
 
 /* Nav and closing contact block shared by the v2 pages. */
 
@@ -21,23 +20,17 @@ export const caseHref = (slug: string) => (hasV2CaseStudy(slug) ? `/v2/projects/
 
 export const DRIBBBLE = "https://dribbble.com/sanket_works";
 
-/* Placeholder until a 30–60s intro video is recorded: swap the file and title. */
-export const INTRO_VIDEO = { src: "/videos/vstate/order-process.mp4", title: "A quick look at how I work" };
+/* The intro video isn't recorded yet: the dialog says so instead of playing a stand-in. */
+export const INTRO_VIDEO = { title: "A quick look at how I work" };
 
 export const IntroVideoDialog = ({ open, onClose }: { open: boolean; onClose: () => void }) => {
   const ref = useRef<HTMLDialogElement>(null);
-  const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
     const d = ref.current;
     if (!d) return;
-    if (open && !d.open) {
-      d.showModal();
-      videoRef.current?.play().catch(() => {});
-    } else if (!open && d.open) {
-      d.close();
-    }
-    if (!open) videoRef.current?.pause();
+    if (open && !d.open) d.showModal();
+    else if (!open && d.open) d.close();
   }, [open]);
 
   return (
@@ -48,14 +41,14 @@ export const IntroVideoDialog = ({ open, onClose }: { open: boolean; onClose: ()
       onClose={onClose}
       onClick={(e) => e.target === e.currentTarget && onClose()}
     >
-      <div className="hv2-player">
-        <header>
-          <h3>{INTRO_VIDEO.title}</h3>
-          <button type="button" onClick={onClose} aria-label="Close video">
-            <X size={20} />
-          </button>
-        </header>
-        <video ref={videoRef} src={INTRO_VIDEO.src} controls playsInline preload="none" />
+      <div className="hv2-soon">
+        <button type="button" className="hv2-soon__close" onClick={onClose} aria-label="Close">
+          <X size={20} />
+        </button>
+        <span className="hv2-soon__tag">Video</span>
+        <h3>Coming soon</h3>
+        <p>{INTRO_VIDEO.title}, in a short video. Check back soon.</p>
+        <button type="button" className="hv2-btn hv2-btn--sm" onClick={onClose}>Got it</button>
       </div>
     </dialog>
   );
@@ -105,7 +98,6 @@ export const V2Nav = () => {
         <li><a href={RESUME} target="_blank" rel="noopener noreferrer">Resume</a></li>
       </ul>
       <div className="hv2-nav__end">
-        <ThemeToggle />
         <Link to="/v2#contact" className="hv2-nav__cta" onClick={inPage("contact")}>Let's talk</Link>
       </div>
     </nav>

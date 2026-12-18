@@ -58,13 +58,24 @@ const ClassicExtras = () => {
   );
 };
 
+/* v2 is light only. Forcing the theme there leaves the visitor's saved choice
+   for the original portfolio untouched. */
+const Themed = ({ children }: { children: React.ReactNode }) => {
+  const isV2 = useIsV2();
+  return (
+    <ThemeProvider attribute="class" defaultTheme="dark" storageKey="portfolio-theme" forcedTheme={isV2 ? "light" : undefined}>
+      {children}
+    </ThemeProvider>
+  );
+};
+
 const App = () => (
-  <ThemeProvider attribute="class" defaultTheme="dark" storageKey="portfolio-theme">
+  <BrowserRouter>
+    <Themed>
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
         <Toaster />
         <Sonner />
-        <BrowserRouter>
           <ScrollToTop />
           <ClassicExtras />
           <TypeShell>
@@ -80,10 +91,10 @@ const App = () => (
               <Route path="*" element={<NotFound />} />
             </Routes>
           </TypeShell>
-        </BrowserRouter>
       </TooltipProvider>
     </QueryClientProvider>
-  </ThemeProvider>
+    </Themed>
+  </BrowserRouter>
 );
 
 export default App;

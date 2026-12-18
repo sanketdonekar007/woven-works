@@ -152,9 +152,6 @@ const AboutV2 = () => {
 
         {/* Outside work */}
         <section className="hv2-ab-life" aria-labelledby="hv2-ab-life">
-          <div className="hv2-ab-life__bg" aria-hidden>
-            <img src={photos[0].src} alt="" loading="lazy" />
-          </div>
           <div className="hv2-wrap">
             <h2 id="hv2-ab-life">Away from the screen, I play cricket, perform on stage, and keep building things for fun.</h2>
           </div>

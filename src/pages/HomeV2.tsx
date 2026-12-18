@@ -367,9 +367,6 @@ const HomeV2 = () => {
         {/* Playground */}
         <section id="playground" className="hv2-play" aria-labelledby="hv2-play-title">
           <div className="hv2-play__panel">
-            <div className="hv2-play__bg" aria-hidden>
-              <img src={STACK.front} alt="" loading="lazy" />
-            </div>
             <div className="hv2-stack" aria-hidden>
               <div className="hv2-stack__inner">
                 <div className="hv2-stack__item hv2-stack__item--backTop"><img src={STACK.backTop} alt="" loading="lazy" /></div>
