@@ -423,7 +423,10 @@ const CaseStudyV2 = () => {
   const [active, setActive] = useState("cs-summary");
   const navRef = useRef<HTMLElement>(null);
 
-  useEffect(() => window.scrollTo(0, 0), [slug]);
+  // Braces matter: scrollTo returns a Promise in current Chrome, and an effect must not return one.
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [slug]);
 
   useEffect(() => {
     const ids = ["cs-summary", ...railItems.map((c) => c.id)];
@@ -449,8 +452,9 @@ const CaseStudyV2 = () => {
     nav.scrollTo({ top, behavior: "smooth" });
   }, [active]);
 
-  // Locked, hand-built or missing studies stay on the current pages for now.
-  if (!project || !hasV2CaseStudy(slug)) return <Navigate to={`/projects/${slug}`} replace />;
+  // Unknown studies go back to the v2 home; locked or not-yet-converted ones open the current pages.
+  if (!project) return <Navigate to="/v2" replace />;
+  if (!hasV2CaseStudy(slug)) return <Navigate to={`/projects/${slug}`} replace />;
 
   const facts = [
     { k: "Role", v: project.role },

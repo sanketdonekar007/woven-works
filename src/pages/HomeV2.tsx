@@ -7,7 +7,7 @@ import { lockedProjects } from "@/data/lockedProjects";
 import { PasswordProtectedProject } from "@/components/PasswordProtectedProject";
 import { HeroRotatingWord } from "@/components/home/HeroRotatingWord";
 import { Rise, useMediaQuery, useReducedMotion } from "@/components/home/shared";
-import { INTRO_VIDEO, IntroVideoDialog, V2Contact, V2Nav, RESUME, caseHref } from "@/components/v2/V2Chrome";
+import { INTRO_VIDEO, IntroVideoDialog, V2Contact, V2Nav, RESUME, caseHref, scrollToSection } from "@/components/v2/V2Chrome";
 import "@/styles/home-v2.css";
 
 /* Preview of the light home page at /v2. Content is reused from the current
@@ -191,11 +191,22 @@ const HomeV2 = () => {
   const { hash } = useLocation();
   const [videoOpen, setVideoOpen] = useState(false);
 
-  // Links like /v2#work arrive from other pages: scroll to the section, else start at the top.
+  // Links like /v2#work: arriving from another page jumps straight to the section (a long smooth
+  // scroll from the top would cross the whole page); a change of hash on this page scrolls smoothly.
+  const arriving = useRef(true);
   useEffect(() => {
+    const first = arriving.current;
+    arriving.current = false;
     const el = hash ? document.getElementById(hash.slice(1)) : null;
-    if (el) requestAnimationFrame(() => el.scrollIntoView({ behavior: reduced ? "auto" : "smooth" }));
-    else window.scrollTo(0, 0);
+    const behavior: ScrollBehavior = first || reduced ? "auto" : "smooth";
+    const go = () => (el ? el.scrollIntoView({ behavior, block: "start" }) : window.scrollTo({ top: 0, behavior }));
+    const raf = requestAnimationFrame(go);
+    // Images above the section may still be loading on arrival and push it down: land once more.
+    const settle = first && el ? window.setTimeout(() => el.scrollIntoView({ block: "start" }), 500) : 0;
+    return () => {
+      cancelAnimationFrame(raf);
+      window.clearTimeout(settle);
+    };
   }, [hash, reduced]);
 
   const rows: Project[][] = [];
@@ -246,7 +257,15 @@ const HomeV2 = () => {
               B2B SaaS, service design and scalable product experiences, from research to developer handoff.
             </p>
             <div className="hv2-actions">
-              <a href="#work" className="hv2-btn">See selected work</a>
+              <a
+                href="#work"
+                className="hv2-btn"
+                onClick={(e) => {
+                  if (scrollToSection("work")) e.preventDefault();
+                }}
+              >
+                See selected work
+              </a>
               <Link to="/v2/about" className="hv2-btn hv2-btn--light">More about me</Link>
             </div>
           </Rise>

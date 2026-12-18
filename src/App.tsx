@@ -4,7 +4,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
+import { BrowserRouter, Navigate, Routes, Route, useLocation } from "react-router-dom";
 import Index from "./pages/Index";
 import HomeV2 from "./pages/HomeV2";
 import AboutV2 from "./pages/AboutV2";
@@ -54,6 +54,7 @@ const App = () => (
               <Route path="/v2/playground" element={<PlaygroundV2 />} />
               <Route path="/v2/about" element={<AboutV2 />} />
               <Route path="/v2/projects/:slug" element={<CaseStudyV2 />} />
+              <Route path="/v2/*" element={<Navigate to="/v2" replace />} />
               <Route path="/about" element={<About />} />
               <Route path="/projects/:projectId" element={<ProjectDetail />} />
               <Route path="*" element={<NotFound />} />

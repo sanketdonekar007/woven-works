@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Crosshair, Download, FlaskConical, Map as MapIcon, PenTool, Play } from "lucide-react";
 import { Rise } from "@/components/home/shared";
 import { INTRO_VIDEO, IntroVideoDialog, V2Contact, V2Nav, LINKEDIN, RESUME } from "@/components/v2/V2Chrome";
@@ -40,7 +40,6 @@ const LinkedInIcon = () => (
 
 const AboutV2 = () => {
   const [videoOpen, setVideoOpen] = useState(false);
-  useEffect(() => window.scrollTo(0, 0), []);
 
   return (
     <div className="hv2">

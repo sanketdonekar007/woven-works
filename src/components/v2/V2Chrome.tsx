@@ -61,6 +61,31 @@ export const IntroVideoDialog = ({ open, onClose }: { open: boolean; onClose: ()
   );
 };
 
+/* Scrolls to a section on the current page. Returns false when it isn't here,
+   so a link can fall back to navigating to the page that has it. */
+export const scrollToSection = (id: string) => {
+  const el = document.getElementById(id);
+  if (!el) return false;
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  el.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+  if (window.location.pathname === "/v2") window.history.replaceState(window.history.state, "", `#${id}`);
+  return true;
+};
+
+/* Home and the logo, clicked on the home page itself: back to the top. */
+const toTop = (e: React.MouseEvent<HTMLAnchorElement>) => {
+  if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0 || window.location.pathname !== "/v2") return;
+  e.preventDefault();
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
+  window.history.replaceState(window.history.state, "", "/v2");
+};
+
+const inPage = (id: string) => (e: React.MouseEvent<HTMLAnchorElement>) => {
+  if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return; // new tab and the like
+  if (scrollToSection(id)) e.preventDefault();
+};
+
 export const V2Nav = () => {
   const { pathname } = useLocation();
   const onHome = pathname === "/v2";
@@ -69,19 +94,19 @@ export const V2Nav = () => {
 
   return (
     <nav className="hv2-nav" aria-label="Main">
-      <Link to="/v2" className="hv2-logo" aria-label="Sanket Donekar, home">
+      <Link to="/v2" className="hv2-logo" aria-label="Sanket Donekar, home" onClick={toTop}>
         Sanket<b>.</b>
       </Link>
       <ul>
-        <li><Link to="/v2" className={onHome ? "is-active" : ""}>Home</Link></li>
-        <li><Link to="/v2#work">Work</Link></li>
+        <li><Link to="/v2" className={onHome ? "is-active" : ""} onClick={toTop}>Home</Link></li>
+        <li><Link to="/v2#work" onClick={inPage("work")}>Work</Link></li>
         <li><Link to="/v2/playground" className={onPlay ? "is-active" : ""}>Playground</Link></li>
         <li><Link to="/v2/about" className={onAbout ? "is-active" : ""}>About</Link></li>
         <li><a href={RESUME} target="_blank" rel="noopener noreferrer">Resume</a></li>
       </ul>
       <div className="hv2-nav__end">
         <ThemeToggle />
-        <Link to="/v2#contact" className="hv2-nav__cta">Let's talk</Link>
+        <Link to="/v2#contact" className="hv2-nav__cta" onClick={inPage("contact")}>Let's talk</Link>
       </div>
     </nav>
   );
