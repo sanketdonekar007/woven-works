@@ -18,7 +18,9 @@ const HERO_PHRASES = ["complex systems.", "enterprise workflows.", "compliance j
 type Project = (typeof projects)[number];
 
 const isBig = (p: Project) => "big" in p && !!p.big;
-const featured = projects.filter((p) => p.featured);
+/* On v2 the RedBeryl website lives in the playground instead of the case study list. */
+const IN_PLAYGROUND = new Set(["redberylwebsite"]);
+const featured = projects.filter((p) => p.featured && !IN_PLAYGROUND.has(p.slug));
 /* Same sequence as the current home page: the big case studies first, then the rest. */
 const ordered = [...featured.filter(isBig), ...featured.filter((p) => !isBig(p))];
 
@@ -74,7 +76,7 @@ const initials = (name: string) =>
 
 /* ─── Case study card ─────────────────────────────────── */
 
-const CaseCard = ({ project, size }: { project: Project; size: "large" | "small" }) => {
+const CaseCard = ({ project, size }: { project: Project; size: "large" | "small" | "wide" }) => {
   const { isLocked, accent } = meta(project.slug);
   const blurb = "question" in project && project.question ? project.question : project.description;
   return (
@@ -303,7 +305,7 @@ const HomeV2 = () => {
               {rows.map((pair, r) => (
                 <div key={r} className="hv2-row">
                   {pair.map((p, i) => (
-                    <CaseCard key={p.slug} project={p} size={(r + i) % 2 === 0 ? "large" : "small"} />
+                    <CaseCard key={p.slug} project={p} size={pair.length === 1 ? "wide" : (r + i) % 2 === 0 ? "large" : "small"} />
                   ))}
                 </div>
               ))}

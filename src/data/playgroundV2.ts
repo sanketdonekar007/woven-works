@@ -337,6 +337,37 @@ const projects: ProjectItem[] = [
       },
     ],
   },
+  {
+    type: "project",
+    id: "redberylwebsite",
+    slug: "redberylwebsite",
+    eyebrow: "Website redesign",
+    cover: img("/redberyl/new-homepage.png"),
+    coverRatio: 16 / 10,
+    coverFocus: "50% 0%",
+    chapters: [
+      {
+        title: "Where it started",
+        note: "The old site read like a catalogue of IT services. Seven owned products sat inside a carousel, one offer at a time.",
+        media: [img("/redberyl/old-homepage.png", "The previous homepage.")],
+      },
+      {
+        title: "A product-led homepage",
+        note: "The seven products now show up as one connected ecosystem, each with plain-language value and a direct path to a demo.",
+        media: [img("/redberyl/new-homepage.png", "The redesigned homepage.")],
+      },
+      {
+        title: "Navigation that scales",
+        note: "Mega-menus for Products, Services, Industries, AI Solutions and Company, with a short description beside every destination so visitors recognise it before they click.",
+        media: [{ src: "/redberyl/navigation-prototype-final.webm", kind: "video", poster: "/redberyl/navigation-prototype-final-poster.png" }],
+      },
+      {
+        title: "The site, end to end",
+        note: "A walkthrough of the built site: from the product overview through to capability maps, case studies and contact.",
+        media: [{ src: "/redberyl/website-walkthrough-final.webm", kind: "video", poster: "/redberyl/website-walkthrough-final-poster.png" }],
+      },
+    ],
+  },
 ];
 
 const films: FilmItem[] = aiExperiments
@@ -353,6 +384,6 @@ const films: FilmItem[] = aiExperiments
   }));
 
 /* Mixed so the columns alternate between projects and films. */
-export const playItems: PlayItem[] = [films[0], projects[0], films[1], films[2], projects[1], films[3], projects[4], films[4], projects[2], projects[3], films[5]].filter(
+export const playItems: PlayItem[] = [films[0], projects[0], films[1], projects[5], films[2], projects[1], films[3], projects[4], films[4], projects[2], projects[3], films[5]].filter(
   Boolean
 ) as PlayItem[];

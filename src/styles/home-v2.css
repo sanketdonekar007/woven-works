@@ -179,6 +179,10 @@
     linear-gradient(180deg, color-mix(in srgb, var(--accent) 10%, var(--mist)) 0%, var(--mist) 100%);
 }
 .hv2-card--large .hv2-card__media { aspect-ratio: 624 / 840; }
+/* A lone card in the last row spans it, so the row never ends half empty. */
+.hv2-card--wide { width: 100%; }
+.hv2-card--wide .hv2-card__media { aspect-ratio: 2 / 1; }
+.hv2-card--wide .hv2-card__shot { width: min(48%, 620px); }
 .hv2-card__shot {
   width: 88%; padding: 5px; background: #fff; border-radius: 10px;
   box-shadow: 0 30px 60px -28px rgba(9, 23, 23, 0.55);
@@ -713,8 +717,9 @@ html.dark .hv2-toast svg { color: #4ade80; }
   }
   .hv2-rows::-webkit-scrollbar { display: none; }
   .hv2-row { display: contents; }
-  .hv2-card--large, .hv2-card--small { flex: 0 0 min(420px, calc(100vw - 96px)); width: auto; scroll-snap-align: start; }
-  .hv2-card--large .hv2-card__media, .hv2-card__media { aspect-ratio: 4 / 5; }
+  .hv2-card--large, .hv2-card--small, .hv2-card--wide { flex: 0 0 min(420px, calc(100vw - 96px)); width: auto; scroll-snap-align: start; }
+  .hv2-card--large .hv2-card__media, .hv2-card--wide .hv2-card__media, .hv2-card__media { aspect-ratio: 4 / 5; }
+  .hv2-card--wide .hv2-card__shot { width: 88%; }
   .hv2-card__copy h3 { font-size: 20px; }
 
   .hv2-about { padding: 72px 0; }
