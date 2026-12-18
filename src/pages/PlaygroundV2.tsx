@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Play, Plus, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, MousePointerClick, Play, Plus, X } from "lucide-react";
 import { V2Contact, V2Nav, caseHref } from "@/components/v2/V2Chrome";
-import { playItems, type FilmItem, type Media, type PlayItem, type ProjectItem, type ProjectMeta } from "@/data/playgroundV2";
+import { playItems, type FilmItem, type Interactive, type Media, type PlayItem, type ProjectItem, type ProjectMeta, type Prototype } from "@/data/playgroundV2";
 import { projects as projectData } from "@/data/projects";
 import { useReducedMotion } from "@/components/home/shared";
 import "@/styles/home-v2.css";
@@ -127,6 +127,70 @@ const Card = ({ item, onOpen }: { item: PlayItem; onOpen: () => void }) => {
 
 /* ─── Modal content ───────────────────────────────────── */
 
+const protoSrc = (p: Prototype) =>
+  p.kind === "html"
+    ? p.url
+    : `https://www.figma.com/embed?embed_host=share&url=${encodeURIComponent(`${p.url}&scaling=${p.fitWidth ? "scale-down-width" : "scale-down"}&content-scaling=fixed`)}`;
+
+/* Clickable prototype. The player loads on request: a Figma embed is heavy and
+   would otherwise start for every project the visitor only skims. */
+const TryIt = ({ data, index, accentTitle }: { data: Interactive; index: number; accentTitle: string }) => {
+  const [active, setActive] = useState(0);
+  const [loaded, setLoaded] = useState(false);
+  const flow = data.flows[active] ?? data.flows[0];
+  const many = data.flows.length > 1;
+
+  return (
+    <section className="hv2-proj__chapter hv2-try" aria-label="Try the prototype">
+      <h3>
+        <span>{String(index).padStart(2, "0")}</span>
+        Try the prototype
+      </h3>
+      <p className="hv2-proj__note">{data.note}</p>
+      <div className="hv2-try__stage">
+        {many && (
+          <div className="hv2-try__tabs" role="tablist" aria-label="Prototype flows">
+            {data.flows.map((f, i) => (
+              <button
+                key={f.url}
+                type="button"
+                role="tab"
+                aria-selected={i === active}
+                className="hv2-try__tab"
+                onClick={() => setActive(i)}
+              >
+                {f.label}
+              </button>
+            ))}
+          </div>
+        )}
+        <div className={`hv2-try__frame hv2-try__frame--${flow.device}`}>
+          {loaded ? (
+            <iframe
+              key={flow.url}
+              src={protoSrc(flow)}
+              title={`${accentTitle}, ${flow.label} prototype`}
+              allowFullScreen
+              loading="lazy"
+            />
+          ) : (
+            <button type="button" className="hv2-try__start" onClick={() => setLoaded(true)}>
+              <span className="hv2-circle hv2-circle--lg" aria-hidden>
+                <MousePointerClick size={20} />
+              </span>
+              <b>Load the prototype</b>
+              <small>{many ? flow.label : flow.kind === "html" ? "Runs right here" : "Runs in Figma's player"}</small>
+            </button>
+          )}
+        </div>
+        <a href={flow.url} target="_blank" rel="noopener noreferrer" className="hv2-try__out">
+          {flow.kind === "figma" ? "Open in Figma" : "Open in a new tab"} <ArrowUpRight size={14} />
+        </a>
+      </div>
+    </section>
+  );
+};
+
 const ProjectView = ({ item }: { item: ProjectItem }) => {
   const m = metaFor(item);
   if (!m) return null;
@@ -193,6 +257,10 @@ const ProjectView = ({ item }: { item: ProjectItem }) => {
           </div>
         </section>
       ))}
+
+      {item.interactive && (
+        <TryIt data={item.interactive} index={item.chapters.length + 1} accentTitle={shortTitle(m.title)} />
+      )}
     </div>
   );
 };

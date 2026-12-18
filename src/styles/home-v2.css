@@ -540,6 +540,38 @@ main:has(.hv2-ab-life) + .hv2-contact { padding-top: 80px; }
 .hv2-proj__note { max-width: 680px; margin: -4px 20px 20px; font-size: 16px; line-height: 1.6; color: var(--ink-2); }
 .hv2-proj__chapter h3 span { font-size: 13px; font-weight: 600; letter-spacing: 0.08em; color: var(--accent); }
 
+/* "Try the prototype": a clickable flow in a framed stage */
+.hv2-try__stage { display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 20px; background: var(--mist); }
+.hv2-try__tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.hv2-try__tab {
+  padding: 7px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface);
+  font: inherit; font-size: 14px; color: var(--ink-2); cursor: pointer;
+  transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out), border-color 160ms var(--ease-out);
+}
+.hv2-try__tab[aria-selected="true"] { border-color: var(--accent); background: var(--accent); color: #fff; }
+.hv2-try__tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) {
+  .hv2-try__tab:not([aria-selected="true"]):hover { color: var(--ink); border-color: var(--ink-3); }
+}
+/* The frame keeps the device's shape and never grows past the visible modal. */
+.hv2-try__frame { --r: 16 / 10; position: relative; width: min(100%, calc((100dvh - 260px) * (var(--r)))); aspect-ratio: var(--r); background: #0d0d0d; box-shadow: 0 14px 40px rgba(0, 0, 0, 0.2); }
+.hv2-try__frame--mobile { --r: 9 / 16; max-width: 400px; }
+.hv2-try__frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.hv2-try__start {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+  padding: 20px; border: 0; background: radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--accent) 45%, #111), #0d0d0d 70%);
+  font: inherit; color: #fff; cursor: pointer; text-align: center;
+}
+.hv2-try__start .hv2-circle { margin-bottom: 6px; color: #fff; transition: transform 200ms var(--ease-out); }
+.hv2-try__start b { font-size: 17px; font-weight: 500; }
+.hv2-try__start small { font-size: 13px; color: rgba(255, 255, 255, 0.65); }
+.hv2-try__start:focus-visible { outline: 2px solid #fff; outline-offset: -6px; }
+@media (hover: hover) and (pointer: fine) { .hv2-try__start:hover .hv2-circle { transform: scale(1.08); } }
+.hv2-try__start:active .hv2-circle { transform: scale(0.96); }
+.hv2-try__out { display: inline-flex; align-items: center; gap: 4px; font-size: 14px; color: var(--ink-2); text-decoration: underline; text-underline-offset: 3px; }
+.hv2-try__out:hover { color: var(--ink); }
+@media (prefers-reduced-motion: reduce) { .hv2-try__tab, .hv2-try__start .hv2-circle { transition: none; } }
+
 /* Film viewer: the video itself is the panel */
 .hv2-preview--film .hv2-preview__panel {
   flex: 0 1 auto; width: auto; max-width: 100%; align-items: center;
@@ -558,6 +590,8 @@ main:has(.hv2-ab-life) + .hv2-contact { padding-top: 80px; }
   .hv2-pgrid { --pgap: 10px; columns: 2; }
   .hv2-preview[open] { padding: 16px 12px 12px; }
   .hv2-preview__scroller { padding: 12px; }
+  .hv2-try__stage { padding: 14px 10px; }
+  .hv2-try__frame--desktop { --r: 4 / 3; }
   .hv2-preview__head { padding: 2px 52px 12px 2px; }
   .hv2-preview__head h2 { font-size: 19px; }
   .hv2-gallery--phones { grid-template-columns: repeat(2, minmax(0, 150px)); padding: 20px 12px; }

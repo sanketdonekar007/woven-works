@@ -13,6 +13,19 @@ export type Chapter = {
   layout?: "phones" | "tall"; // phones: small, side by side; tall: long frames at reading width
 };
 
+/* A clickable prototype shown in the modal's "Try it" section.
+   figma: a figma.com/proto link, embedded through Figma's player (the file must be viewable by link).
+   html: a page self-hosted under public/. */
+export type Prototype = {
+  label: string;
+  kind: "figma" | "html";
+  url: string;
+  device: "desktop" | "mobile"; // sets the frame shape
+  fitWidth?: boolean; // long scrolling pages: fill the width and scroll, instead of shrinking the whole page to fit
+};
+
+export type Interactive = { note: string; flows: Prototype[] };
+
 /* Details for a project with no case study in data/projects.ts. */
 export type ProjectMeta = {
   title: string;
@@ -41,6 +54,7 @@ export type ProjectItem = {
   coverFocus?: string; // object-position for the crop
   coverZoom?: number; // scales the cover inside its card, around coverFocus
   chapters: Chapter[];
+  interactive?: Interactive; // clickable prototype, shown after the chapters
 };
 
 export type FilmItem = {
@@ -71,6 +85,14 @@ const projects: ProjectItem[] = [
     coverRatio: 4 / 3,
     coverFocus: "50% 38%",
     coverZoom: 1.04,
+    interactive: {
+      note: "Pay a bill end to end, keep it for next month, then branch into the failed payment and bill-not-out-yet states.",
+      flows: [
+        { label: "First payment, then the habit", kind: "figma", url: "https://www.figma.com/proto/v6nRT70XoidMNHfU3xHsE9/Finance?node-id=56-449&page-id=56%3A448&starting-point-node-id=56%3A449", device: "mobile" },
+        { label: "Failed payment", kind: "figma", url: "https://www.figma.com/proto/v6nRT70XoidMNHfU3xHsE9/Finance?node-id=56-812&page-id=56%3A448&starting-point-node-id=56%3A812", device: "mobile" },
+        { label: "Bill not out yet", kind: "figma", url: "https://www.figma.com/proto/v6nRT70XoidMNHfU3xHsE9/Finance?node-id=56-874&page-id=56%3A448&starting-point-node-id=56%3A874", device: "mobile" },
+      ],
+    },
     chapters: [
       {
         title: "The problem",
@@ -156,6 +178,17 @@ const projects: ProjectItem[] = [
     slug: "langlang",
     cover: img(`${LU}/langlang.png`),
     coverRatio: 7 / 5,
+    interactive: {
+      note: "Go through onboarding, then one of the contextual learning loops.",
+      flows: [
+        {
+          label: "Onboarding and lessons",
+          kind: "figma",
+          url: "https://www.figma.com/proto/fRknjvjk4azBRZy62ZKH4n/LangLang---Language-Learning-App?node-id=1-429&starting-point-node-id=1%3A429",
+          device: "mobile",
+        },
+      ],
+    },
     chapters: [
       {
         title: "Who it's for",
@@ -198,6 +231,12 @@ const projects: ProjectItem[] = [
     primary: { text: "Open the flipbook", href: `${IV}/flipbook.html` },
     cover: img(`${IV}/card.webp`),
     coverRatio: 4 / 3,
+    interactive: {
+      note: "Turn the pages of the issue as it was presented. Option B is one click away in the top bar.",
+      flows: [
+        { label: "Flipbook", kind: "html", url: `${IV}/flipbook.html`, device: "desktop" },
+      ],
+    },
     chapters: [
       {
         title: "Finding the angle",
@@ -254,6 +293,17 @@ const projects: ProjectItem[] = [
     cover: img(`${GE}/patakha.webp`),
     coverRatio: 4 / 3,
     coverFocus: "50% 0%",
+    interactive: {
+      note: "Each direction has its own clickable flow on desktop and mobile, through the category, product and review sections.",
+      flows: [
+        { label: "Sohra, desktop", kind: "figma", url: "https://www.figma.com/proto/g9bpb3L1vEgyDw6z1W4ExE/Gradient-Eye-Assignment?node-id=39-377&starting-point-node-id=39%3A377", device: "desktop", fitWidth: true },
+        { label: "Sohra, mobile", kind: "figma", url: "https://www.figma.com/proto/g9bpb3L1vEgyDw6z1W4ExE/Gradient-Eye-Assignment?node-id=39-700&starting-point-node-id=39%3A700", device: "mobile", fitWidth: true },
+        { label: "Patakha, desktop", kind: "figma", url: "https://www.figma.com/proto/g9bpb3L1vEgyDw6z1W4ExE/Gradient-Eye-Assignment?node-id=49-2633&starting-point-node-id=49%3A2633", device: "desktop", fitWidth: true },
+        { label: "Patakha, mobile", kind: "figma", url: "https://www.figma.com/proto/g9bpb3L1vEgyDw6z1W4ExE/Gradient-Eye-Assignment?node-id=49-3033&starting-point-node-id=49%3A3033", device: "mobile", fitWidth: true },
+        { label: "Saanjh, desktop", kind: "figma", url: "https://www.figma.com/proto/g9bpb3L1vEgyDw6z1W4ExE/Gradient-Eye-Assignment?node-id=52-3135&starting-point-node-id=52%3A3135", device: "desktop", fitWidth: true },
+        { label: "Saanjh, mobile", kind: "figma", url: "https://www.figma.com/proto/g9bpb3L1vEgyDw6z1W4ExE/Gradient-Eye-Assignment?node-id=52-3591&starting-point-node-id=52%3A3591", device: "mobile", fitWidth: true },
+      ],
+    },
     chapters: [
       {
         title: "Sohra, quiet everyday wear",
