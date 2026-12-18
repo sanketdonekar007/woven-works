@@ -90,6 +90,10 @@ const EmailBar = () => {
 /* Closing contact block, as in the reference: shared by every v2 page. */
 export const V2Contact = () => (
   <section id="contact" className="hv2-contact" aria-labelledby="hv2-contact-title">
+    {/* Light theme only: a painted field behind the card, softened so the card stays the focus. */}
+    <div className="hv2-contact__art" aria-hidden>
+      <img src="/v2/footer-field.webp" alt="" loading="lazy" decoding="async" draggable={false} />
+    </div>
     <Rise className="hv2-contact__card">
       <div>
         <h2 id="hv2-contact-title">Looking for a designer who brings clarity to complex products?</h2>
