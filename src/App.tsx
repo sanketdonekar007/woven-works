@@ -27,6 +27,15 @@ const ScrollToTop = () => {
   return null;
 };
 
+/* The "Trip" type system styles every route except the v2 preview,
+   which brings its own type (Hanken Grotesk) and must not inherit Trip's
+   heading font, weights and size remaps. */
+const TypeShell = ({ children }: { children: React.ReactNode }) => {
+  const { pathname } = useLocation();
+  const isV2 = pathname === "/v2" || pathname.startsWith("/v2/");
+  return <div data-ts={isV2 ? undefined : "trip"}>{children}</div>;
+};
+
 const App = () => (
   <ThemeProvider attribute="class" defaultTheme="dark" storageKey="portfolio-theme">
     <QueryClientProvider client={queryClient}>
@@ -36,7 +45,7 @@ const App = () => (
         <Sonner />
         <BrowserRouter>
           <ScrollToTop />
-          <div data-ts="trip">
+          <TypeShell>
             <Routes>
               <Route path="/" element={<Index />} />
               <Route path="/v2" element={<HomeV2 />} />
@@ -46,7 +55,7 @@ const App = () => (
               <Route path="*" element={<NotFound />} />
             </Routes>
             <SnakeGame />
-          </div>
+          </TypeShell>
         </BrowserRouter>
       </TooltipProvider>
     </QueryClientProvider>

@@ -4,9 +4,12 @@ import { ArrowLeft } from "lucide-react";
 import { AIPlayground } from "@/components/home/AIPlayground";
 import { Rise } from "@/components/home/shared";
 import { V2Footer, V2Nav } from "@/components/v2/V2Chrome";
+import { projects } from "@/data/home";
 import "@/styles/home-v2.css";
 
-/* v2 playground: AI experiments for now; motion tests and prototypes can join later. */
+/* v2 playground: short briefs (side projects) and AI experiments. */
+
+const sideProjects = projects.filter((p) => !p.featured);
 
 const PlaygroundV2 = () => {
   useEffect(() => {
@@ -38,6 +41,24 @@ const PlaygroundV2 = () => {
             <p>Prototypes, motion and ideas built with AI tools.</p>
           </div>
           <AIPlayground />
+        </section>
+
+        <section className="hv2-wrap hv2-side-head" aria-labelledby="hv2-side-title">
+          <Rise>
+            <h2 id="hv2-side-title" className="hv2-h2">Short briefs, real constraints.</h2>
+            <p className="hv2-lede">Concept sprints and assignments on retention, voice and learning habits, outside client work.</p>
+          </Rise>
+          <div className="hv2-side">
+            {sideProjects.map((p) => (
+              <Link key={p.slug} to={`/projects/${p.slug}`} className="hv2-side__card">
+                <div className="hv2-side__media">
+                  <img src={p.image} alt={p.alt} loading="lazy" />
+                </div>
+                <h3>{p.title}</h3>
+                <p>{p.category}</p>
+              </Link>
+            ))}
+          </div>
         </section>
 
         <div className="hv2-wrap hv2-page-back">

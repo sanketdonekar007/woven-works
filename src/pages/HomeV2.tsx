@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Copy, Lock } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Copy, Lock, Play, X } from "lucide-react";
 import { projects, reviews, skillChips } from "@/data/home";
 import { projects as projectData } from "@/data/projects";
 import { lockedProjects } from "@/data/lockedProjects";
@@ -17,8 +17,22 @@ const HERO_PHRASES = ["complex systems.", "enterprise workflows.", "compliance j
 
 type Project = (typeof projects)[number];
 
+const isBig = (p: Project) => "big" in p && !!p.big;
 const featured = projects.filter((p) => p.featured);
-const sideProjects = projects.filter((p) => !p.featured);
+/* Same sequence as the current home page: the big case studies first, then the rest. */
+const ordered = [...featured.filter(isBig), ...featured.filter((p) => !isBig(p))];
+
+/* Placeholder until a 30–60s intro video is recorded: swap the file and title. */
+const INTRO_VIDEO = { src: "/videos/vstate/order-process.mp4", title: "A quick look at how I work" };
+
+/* Playground artwork: a stack of screens, front card in the middle. */
+const STACK = {
+  backTop: "/playground/golden-deer-poster.webp",
+  middleTop: "/lovable-uploads/langlang.png",
+  front: "/finance/cover-phones.webp",
+  middleBottom: "/lovable-uploads/whatsapp-feature.jpg",
+  backBottom: "/redberyl/new-homepage.png",
+};
 
 /* Hero collage: positions on one 1800 × 490 canvas, repeated twice for the drift. */
 const TILES: { src: string; kind: "wide" | "tall"; x: number; y: number }[] = [
@@ -81,10 +95,6 @@ const CaseCard = ({ project, size }: { project: Project; size: "large" | "small"
           </span>
         </div>
         <div className="hv2-card__copy">
-          <span className="hv2-card__meta">
-            {project.category.split(" · ").slice(0, 2).join(" · ")}
-            {"year" in project && project.year ? ` · ${project.year}` : ""}
-          </span>
           <h3>{project.title}</h3>
           <p style={{ display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden" }}>{blurb}</p>
         </div>
@@ -216,11 +226,51 @@ const EmailBar = () => {
   );
 };
 
+/* ─── Intro video dialog ──────────────────────────────── */
+
+const VideoDialog = ({ open, onClose }: { open: boolean; onClose: () => void }) => {
+  const ref = useRef<HTMLDialogElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const d = ref.current;
+    if (!d) return;
+    if (open && !d.open) {
+      d.showModal();
+      videoRef.current?.play().catch(() => {});
+    } else if (!open && d.open) {
+      d.close();
+    }
+    if (!open) videoRef.current?.pause();
+  }, [open]);
+
+  return (
+    <dialog
+      ref={ref}
+      className="hv2-dialog"
+      aria-label={INTRO_VIDEO.title}
+      onClose={onClose}
+      onClick={(e) => e.target === e.currentTarget && onClose()}
+    >
+      <div className="hv2-player">
+        <header>
+          <h3>{INTRO_VIDEO.title}</h3>
+          <button type="button" onClick={onClose} aria-label="Close video">
+            <X size={20} />
+          </button>
+        </header>
+        <video ref={videoRef} src={INTRO_VIDEO.src} controls playsInline preload="none" />
+      </div>
+    </dialog>
+  );
+};
+
 /* ─── Page ────────────────────────────────────────────── */
 
 const HomeV2 = () => {
   const reduced = useReducedMotion();
   const { hash } = useLocation();
+  const [videoOpen, setVideoOpen] = useState(false);
 
   // Links like /v2#work arrive from other pages: scroll to the section, else start at the top.
   useEffect(() => {
@@ -230,7 +280,7 @@ const HomeV2 = () => {
   }, [hash, reduced]);
 
   const rows: Project[][] = [];
-  for (let i = 0; i < featured.length; i += 2) rows.push(featured.slice(i, i + 2));
+  for (let i = 0; i < ordered.length; i += 2) rows.push(ordered.slice(i, i + 2));
 
   const canvas = (copy: number) => (
     <div className="hv2-art__canvas" aria-hidden={copy > 0 || undefined}>
@@ -337,18 +387,21 @@ const HomeV2 = () => {
               </p>
               <div className="hv2-actions">
                 <Link to="/about" className="hv2-btn">About me</Link>
-                <a href={RESUME} target="_blank" rel="noopener noreferrer" className="hv2-btn hv2-btn--light">
-                  Resume
-                </a>
+                <button type="button" className="hv2-btn hv2-btn--light" onClick={() => setVideoOpen(true)}>
+                  Play video
+                </button>
               </div>
             </Rise>
             <div className="hv2-portrait-wrap">
-              <Link to="/about" className="hv2-portrait" aria-label="About Sanket">
-                <img src="/lovable-uploads/sanket-portrait.jpg" alt="Sanket Donekar" loading="lazy" />
-                <span className="hv2-portrait__tag">Hi, I'm Sanket</span>
-              </Link>
+              <button type="button" className="hv2-portrait" onClick={() => setVideoOpen(true)} aria-label={`Play video: ${INTRO_VIDEO.title}`}>
+                <img src="/lovable-uploads/sanket-portrait.jpg" alt="" loading="lazy" />
+                <span className="hv2-play-icon" aria-hidden>
+                  <Play size={26} fill="currentColor" />
+                </span>
+              </button>
             </div>
           </div>
+          <VideoDialog open={videoOpen} onClose={() => setVideoOpen(false)} />
         </section>
 
         {/* Manifesto */}
@@ -374,28 +427,24 @@ const HomeV2 = () => {
         {/* Playground */}
         <section id="playground" className="hv2-play" aria-labelledby="hv2-play-title">
           <div className="hv2-play__panel">
+            <div className="hv2-play__bg" aria-hidden>
+              <img src={STACK.front} alt="" loading="lazy" />
+            </div>
             <div className="hv2-stack" aria-hidden>
-              <div className="hv2-stack__item hv2-stack__item--back"><img src={sideProjects[2]?.image} alt="" loading="lazy" /></div>
-              <div className="hv2-stack__item hv2-stack__item--mid"><img src={sideProjects[1]?.image} alt="" loading="lazy" /></div>
-              <div className="hv2-stack__item hv2-stack__item--front"><img src={sideProjects[0]?.image} alt="" loading="lazy" /></div>
+              <div className="hv2-stack__inner">
+                <div className="hv2-stack__item hv2-stack__item--backTop"><img src={STACK.backTop} alt="" loading="lazy" /></div>
+                <div className="hv2-stack__item hv2-stack__item--backBottom"><img src={STACK.backBottom} alt="" loading="lazy" /></div>
+                <div className="hv2-stack__item hv2-stack__item--midTop"><img src={STACK.middleTop} alt="" loading="lazy" /></div>
+                <div className="hv2-stack__item hv2-stack__item--midBottom"><img src={STACK.middleBottom} alt="" loading="lazy" /></div>
+                <img className="hv2-stack__glow" src={STACK.front} alt="" loading="lazy" />
+                <div className="hv2-stack__item hv2-stack__item--front"><img src={STACK.front} alt="" loading="lazy" /></div>
+              </div>
             </div>
             <Rise className="hv2-play__copy">
               <h2 id="hv2-play-title" className="hv2-h2">Short briefs and things I build to learn.</h2>
               <p className="hv2-lede">Concept sprints, design assignments, and AI experiments with Claude Code, motion and prototypes.</p>
               <Link to="/v2/playground" className="hv2-btn hv2-btn--white">Enter the playground</Link>
             </Rise>
-          </div>
-
-          <div className="hv2-wrap hv2-side">
-            {sideProjects.map((p) => (
-              <Link key={p.slug} to={`/projects/${p.slug}`} className="hv2-side__card">
-                <div className="hv2-side__media">
-                  <img src={p.image} alt={p.alt} loading="lazy" />
-                </div>
-                <h3>{p.title}</h3>
-                <p>{p.category}</p>
-              </Link>
-            ))}
           </div>
 
         </section>
