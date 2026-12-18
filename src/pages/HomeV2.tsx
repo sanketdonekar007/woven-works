@@ -199,6 +199,8 @@ const EmailBar = () => {
       <div className="hv2-email__bar">
         <span className="hv2-glow hv2-glow--a" aria-hidden />
         <span className="hv2-glow hv2-glow--b" aria-hidden />
+        <span className="hv2-glow hv2-glow--c" aria-hidden />
+        <span className="hv2-glow hv2-glow--d" aria-hidden />
         <span className="hv2-email__text">
           <span className="hv2-email__label">Copy email</span>
           <span className="hv2-email__addr">{EMAIL}</span>

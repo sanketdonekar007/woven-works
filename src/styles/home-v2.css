@@ -349,11 +349,20 @@
   background: linear-gradient(180deg, var(--green-deep) 0%, var(--green) 100%);
   box-shadow: 0 13px 20px -6px rgba(10, 40, 46, 0.8), 0 32px 50px rgba(19, 52, 59, 0.37);
 }
-.hv2-glow { position: absolute; z-index: -1; border-radius: 50%; filter: blur(22px); pointer-events: none; animation: hv2-glow 10s ease-in-out infinite paused; }
-.hv2-glow--a { width: 260px; height: 70px; left: -60px; top: -20px; background: rgba(169, 75, 48, 0.75); }
-.hv2-glow--b { width: 220px; height: 60px; right: -40px; bottom: -24px; background: rgba(90, 170, 180, 0.6); animation-duration: 8s; }
-.hv2-email__bar:hover .hv2-glow { animation-play-state: running; }
-@keyframes hv2-glow { 50% { transform: translate3d(70px, 10px, 0) scale(1.1); } }
+/* Colour glows drift across the bar on their own loops, so the gradient is
+   always slowly moving. Only transform animates (composited, cheap). */
+.hv2-glow {
+  position: absolute; z-index: -1; border-radius: 50%; filter: blur(20px); pointer-events: none;
+  transform: rotate(-24deg); will-change: transform;
+}
+.hv2-glow--a { width: 300px; height: 74px; left: -90px; top: -26px;   background: rgba(169, 75, 48, 0.85); animation: hv2-glow-a 9s ease-in-out infinite alternate; }
+.hv2-glow--b { width: 240px; height: 66px; right: -60px; bottom: -26px; background: rgba(90, 170, 180, 0.7); animation: hv2-glow-b 11s ease-in-out infinite alternate; }
+.hv2-glow--c { width: 200px; height: 60px; left: 30%; bottom: -34px;  background: rgba(232, 150, 90, 0.55); animation: hv2-glow-c 7s ease-in-out infinite alternate; }
+.hv2-glow--d { width: 220px; height: 58px; right: 18%; top: -30px;    background: rgba(70, 120, 200, 0.45); animation: hv2-glow-d 13s ease-in-out infinite alternate; }
+@keyframes hv2-glow-a { from { transform: translate3d(0, 0, 0) rotate(-24deg); } to { transform: translate3d(170px, 18px, 0) rotate(-14deg) scale(1.12); } }
+@keyframes hv2-glow-b { from { transform: translate3d(0, 0, 0) rotate(-24deg); } to { transform: translate3d(-160px, -16px, 0) rotate(-14deg) scale(1.12); } }
+@keyframes hv2-glow-c { from { transform: translate3d(0, 0, 0) rotate(-24deg); } to { transform: translate3d(140px, -22px, 0) rotate(-12deg) scale(1.1); } }
+@keyframes hv2-glow-d { from { transform: translate3d(0, 0, 0) rotate(-24deg); } to { transform: translate3d(-130px, 20px, 0) rotate(-14deg) scale(1.1); } }
 .hv2-email__text { display: flex; flex-direction: column; justify-content: center; min-width: 0; padding-block: 14px; text-align: left; font-weight: 300; line-height: 1.5; }
 .hv2-email__label { font-size: 12px; opacity: 0.8; }
 .hv2-email__addr { font-size: 24px; overflow-wrap: anywhere; user-select: text; }
